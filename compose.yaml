@@ -31,6 +31,7 @@ x-node: &node
     - node_modules_api:/app/apps/api/node_modules
     - node_modules_web:/app/apps/web/node_modules
     - node_modules_shared:/app/packages/shared/node_modules
+    - node_modules_calc:/app/packages/calc/node_modules
     - pnpm_store:/pnpm
 
 services:
@@ -88,7 +89,7 @@ services:
       db: { condition: service_healthy }
       s3: { condition: service_started }
       redis: { condition: service_healthy }
-    command: sh -c "pnpm --filter @mimic/shared build && pnpm --filter api dev"
+    command: sh -c "pnpm --filter @mimic/shared build && pnpm --filter @mimic/calc build && pnpm --filter api dev"
     ports: ["3001:3001"]
 
   # 与 api 同一份代码、独立进程：消费 Redis 队列里的后台任务。
@@ -105,7 +106,7 @@ services:
 
   web:
     <<: *node
-    command: sh -c "pnpm --filter @mimic/shared build && pnpm --filter web dev"
+    command: sh -c "pnpm --filter @mimic/shared build && pnpm --filter @mimic/calc build && pnpm --filter web dev"
     ports: ["3000:3000"]
     depends_on: [api]
 
@@ -118,3 +119,4 @@ volumes:
   node_modules_api:
   node_modules_web:
   node_modules_shared:
+  node_modules_calc:
