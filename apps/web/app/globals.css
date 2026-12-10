@@ -11,3 +11,25 @@ td input { width: 100%; box-sizing: border-box; }
 .actions { white-space: nowrap; display: flex; gap: .4rem; align-items: center; }
 .muted { color: #777; }
 .error { color: #b00020; font-size: .9rem; }
+
+/* ---- 阶段 1 ---- */
+.topbar { display: flex; gap: 1rem; align-items: center; padding: .6rem 1rem; background: #fff; border-bottom: 1px solid #e5e5e5; }
+.topbar a { color: inherit; text-decoration: none; }
+.spacer { flex: 1; }
+.badge { display: inline-block; padding: .05rem .5rem; border-radius: 999px; background: #eee; font-size: .8rem; }
+.badge.ok { background: #d9f2e1; color: #11643a; }
+.card { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.card h1, .card h2 { margin-top: 0; }
+.stack { display: flex; flex-direction: column; gap: .7rem; }
+.stack label { display: flex; flex-direction: column; gap: .25rem; }
+.top-gap { margin-top: 1rem; }
+.login { max-width: 360px; margin: 4rem auto; }
+.steps { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 0 0 1rem; color: #888; }
+.steps .current { color: #111; font-weight: 600; }
+.steps .done { color: #11643a; }
+.summary { display: grid; grid-template-columns: 8rem 1fr; gap: .4rem 1rem; margin: 0; }
+.summary dt { color: #777; }
+.summary dd { margin: 0; }
+select, textarea { padding: .4rem .5rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+ul.error { margin: 0; padding-left: 1.2rem; }
+a { color: #1a56db; }

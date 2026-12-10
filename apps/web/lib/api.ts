@@ -1,22 +1,7 @@
-// 阶段 0：前端自己声明类型。阶段 1 起改为从 packages/shared 引用，保证与后端一致。
-export type Client = {
-  id: string;
-  name: string;
-  email: string;
-  phone: string | null;
-  createdAt: string;
-  updatedAt: string;
-};
+// 浏览器端的 API 调用：全部走同源的 /api/*（Next.js 代理会从 httpOnly cookie 取出 JWT 转发给 NestJS）。
+// 浏览器永远拿不到 token，也不需要 CORS。
 
-export type ClientInput = { name: string; email: string; phone?: string };
-
-// 服务端（容器内）与浏览器访问后端的地址不同：
-//   Server Component → http://api:3001（Docker 网络）
-//   浏览器          → http://localhost:3001（宿主机映射端口）
-export const serverApiUrl = () => process.env.API_URL ?? 'http://localhost:3001';
-export const browserApiUrl = () => process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
-
-// 把后端的错误响应转成可读文案（class-validator 的 message 可能是数组）
+/** 把后端的错误响应转成可读文案（zod 校验失败时 message 是数组） */
 export async function toErrorMessage(res: Response): Promise<string> {
   try {
     const body = await res.json();
@@ -24,4 +9,19 @@ export async function toErrorMessage(res: Response): Promise<string> {
   } catch {
     return res.statusText;
   }
+}
+
+type Result<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
+
+/** 调用 /api/<path>。成功返回 data，失败返回可直接展示的错误文案；401 时跳回登录页。 */
+export async function api<T = unknown>(method: string, path: string, body?: unknown): Promise<Result<T>> {
+  const res = await fetch(`/api${path}`, {
+    method,
+    headers: body === undefined ? undefined : { 'content-type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (res.status === 401 && typeof window !== 'undefined') window.location.href = '/login';
+  if (!res.ok) return { ok: false, status: res.status, error: await toErrorMessage(res) };
+  const data = res.status === 204 ? (undefined as T) : ((await res.json()) as T);
+  return { ok: true, data };
 }

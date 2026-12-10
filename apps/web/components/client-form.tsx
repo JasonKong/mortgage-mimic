@@ -2,7 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
-import { browserApiUrl, toErrorMessage } from '@/lib/api';
+import { clientCreateSchema } from '@mimic/shared';
+import { api } from '@/lib/api';
 
 export function ClientForm() {
   const router = useRouter();
@@ -14,21 +15,20 @@ export function ClientForm() {
     const form = e.currentTarget;
     const data = new FormData(form);
     const phone = String(data.get('phone') ?? '').trim();
+    // 与后端共用同一份 schema：不合法的输入在浏览器里就被拦下
+    const parsed = clientCreateSchema.safeParse({
+      name: data.get('name'),
+      email: data.get('email'),
+      ...(phone ? { phone } : {}),
+    });
+    if (!parsed.success) return setError(parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('；'));
     setBusy(true);
     setError(null);
-    const res = await fetch(`${browserApiUrl()}/clients`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        name: String(data.get('name')).trim(),
-        email: String(data.get('email')).trim(),
-        ...(phone ? { phone } : {}),
-      }),
-    });
+    const res = await api('POST', '/clients', parsed.data);
     setBusy(false);
-    if (!res.ok) return setError(await toErrorMessage(res));
+    if (!res.ok) return setError(res.error);
     form.reset();
-    router.refresh(); // 让 Server Component 重新取数
+    router.refresh();
   }
 
   return (
