@@ -92,9 +92,10 @@ call POST "/clients/$ALICE/profile/incomes" "$B2" '{"type":"RENTAL","description
 call PATCH "/clients/$ALICE/profile/incomes/$INC" "$B1" '{"amountCents":130000}'; expect "部分更新收入" 200
 expect_eq "只改了金额，描述不变" "$(echo "$BODY_OUT" | json "d['description']")" Flat
 call PATCH "/clients/$BOB/profile/incomes/$INC" "$B2" '{"amountCents":1}'; expect "用别的客户的 itemId 越权 → 404" 404
-call GET "/clients/$ALICE/profile/household" "$B1"; AMY=$(echo "$BODY_OUT" | json "[h['id'] for h in d if h['name']=='Amy Anderson'][0]")
-call PATCH "/clients/$ALICE/profile/household/$AMY" "$B1" '{"name":"Amy A."}'; expect "更新家庭成员" 200
+call GET "/clients/$ALICE/profile/household" "$B1"; AMY=$(echo "$BODY_OUT" | json "[h['id'] for h in d if h['relationship']=='CHILD'][0]")
+call PATCH "/clients/$ALICE/profile/household/$AMY" "$B1" '{"name":"Temp Name"}'; expect "更新家庭成员" 200
 expect_eq "未传的 isDependant 没被默认值重置" "$(echo "$BODY_OUT" | json "d['isDependant']")" True
+call PATCH "/clients/$ALICE/profile/household/$AMY" "$B1" '{"name":"Amy Anderson"}'  # 还原，保证脚本可重复运行
 call POST "/clients/$ALICE/profile/household" "$B1" '{"name":"Pat","relationship":"PARENT","dateOfBirth":"1960-02-03"}'
 expect "新增家庭成员（带日期）" 201; PAT=$(echo "$BODY_OUT" | json "d['id']")
 expect_eq "isDependant 缺省为 false" "$(echo "$BODY_OUT" | json "d['isDependant']")" False
@@ -125,6 +126,45 @@ call POST "/applications/$APP/submit" "$B1"; expect "不能重复提交 409" 409
 call DELETE "/applications/$APP" "$B1"; expect "已提交的不能删除 409" 409
 call POST "/clients/$ALICE/applications" "$B1" '{"notes":"temp"}'; TMP=$(echo "$BODY_OUT" | json "d['id']")
 call DELETE "/applications/$TMP" "$B1"; expect "删除草稿" 204
+
+echo "# 文件上传（预签名直传）"
+PAYLOAD="%PDF-1.4 smoke test payload"; SIZE=${#PAYLOAD}
+DOC_BODY="{\"kind\":\"ID\",\"filename\":\"passport scan (1).pdf\",\"contentType\":\"application/pdf\",\"sizeBytes\":$SIZE}"
+call POST "/clients/$ALICE/documents" "$B2" "$DOC_BODY"; expect "其他经纪人登记文档 → 404" 404
+call POST "/clients/$ALICE/documents" "$SAM" "$DOC_BODY"; expect "其他客户登记文档 → 404" 404
+call POST "/clients/$ALICE/documents" "$B1" '{"kind":"ID","filename":"a.zip","contentType":"application/zip","sizeBytes":10}'; expect "不允许的文件类型 400" 400
+call POST "/clients/$ALICE/documents" "$B1" '{"kind":"ID","filename":"big.pdf","contentType":"application/pdf","sizeBytes":10485761}'; expect "超过 10MB 400" 400
+call POST "/clients/$ALICE/documents" "$B1" "{\"kind\":\"ID\",\"filename\":\"x.pdf\",\"contentType\":\"application/pdf\",\"sizeBytes\":10,\"applicationId\":\"$(echo 00000000-0000-4000-8000-000000000000)\"}"; expect "applicationId 不属于该客户 400" 400
+call POST "/clients/$ALICE/documents" "$B1" "$DOC_BODY"; expect "登记文档（broker）" 201
+DOC=$(echo "$BODY_OUT" | json "d['document']['id']"); UP=$(echo "$BODY_OUT" | json "d['upload']['url']")
+expect_eq "文档初始状态 PENDING_UPLOAD" "$(echo "$BODY_OUT" | json "d['document']['status']")" PENDING_UPLOAD
+case "$UP" in http://localhost:9090/*) echo "  ok   预签名 URL 指向浏览器可访问的地址";; *) echo "  FAIL 预签名 URL host 不对: $UP"; fails=$((fails+1));; esac; total=$((total+1))
+call POST "/documents/$DOC/complete" "$B1"; expect "还没上传就确认 → 422" 422
+call GET "/documents/$DOC/download-url" "$B1"; expect "未上传完成不能下载 404" 404
+PUT_STATUS=$(curl -s -o /dev/null -w '%{http_code}' -X PUT "$UP" -H 'Content-Type: application/pdf' --data-binary "$PAYLOAD")
+expect_eq "直传对象存储" "$PUT_STATUS" 200
+call POST "/documents/$DOC/complete" "$B2"; expect "其他经纪人确认 → 404" 404
+call POST "/documents/$DOC/complete" "$B1"; expect "确认上传" 200
+expect_eq "状态变为 UPLOADED" "$(echo "$BODY_OUT" | json "d['status']")" UPLOADED
+call GET "/documents/$DOC/download-url" "$B1"; expect "取下载链接" 200
+DL=$(echo "$BODY_OUT" | json "d['url']")
+expect_eq "下载内容与上传一致" "$(curl -s "$DL")" "$PAYLOAD"
+call GET "/documents/$DOC/download-url" "$B2"; expect "其他经纪人取下载链接 → 404" 404
+call GET "/documents/$DOC/download-url" "$SAM"; expect "其他客户取下载链接 → 404" 404
+call GET "/clients/$ALICE/documents" "$B1"; expect "列出文档" 200
+call POST "/clients/$SAMC/documents" "$SAM" "$DOC_BODY"; expect "客户给自己上传材料" 201; SDOC=$(echo "$BODY_OUT" | json "d['document']['id']")
+call DELETE "/documents/$SDOC" "$SAM"; expect "客户不能删除文档 403" 403
+call DELETE "/documents/$SDOC" "$B1"; expect "经纪人删除文档（含未上传的）" 204
+# 攻击场景：声明 27 字节，实际传 5 字节 → 确认时必须被拒绝并清理
+call POST "/clients/$ALICE/documents" "$B1" "$DOC_BODY"; BAD=$(echo "$BODY_OUT" | json "d['document']['id']"); BADUP=$(echo "$BODY_OUT" | json "d['upload']['url']")
+curl -s -o /dev/null -X PUT "$BADUP" -H 'Content-Type: application/pdf' --data-binary "tiny!"
+call POST "/documents/$BAD/complete" "$B1"; expect "大小与声明不符 → 422" 422
+call GET "/documents/$BAD/download-url" "$B1"; expect "不符的记录已被清理 404" 404
+# 浏览器直传需要对象存储允许跨域预检
+CORS=$(curl -s -D - -o /dev/null -X OPTIONS "$UP" -H 'Origin: http://localhost:3000' -H 'Access-Control-Request-Method: PUT' -H 'Access-Control-Request-Headers: content-type' | tr -d '\r' | grep -i '^access-control-allow-origin' || true)
+total=$((total+1)); if [ -n "$CORS" ]; then echo "  ok   对象存储允许跨域预检 ($CORS)"; else echo "  FAIL 对象存储没有返回 CORS 头，浏览器无法直传"; fails=$((fails+1)); fi
+call DELETE "/documents/$DOC" "$B1"; expect "删除已上传文档" 204
+call GET "/documents/$DOC/download-url" "$B1"; expect "删除后无法下载 404" 404
 
 # ==== MODULE ASSERTIONS ====
 
