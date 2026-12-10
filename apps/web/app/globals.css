@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #fafafa; color: #222; }
+main { max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 1rem; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+input { padding: .4rem .5rem; border: 1px solid #ccc; border-radius: 4px; }
+button { padding: .4rem .8rem; border: 1px solid #888; border-radius: 4px; background: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #eee; }
+td input { width: 100%; box-sizing: border-box; }
+.actions { white-space: nowrap; display: flex; gap: .4rem; align-items: center; }
+.muted { color: #777; }
+.error { color: #b00020; font-size: .9rem; }
