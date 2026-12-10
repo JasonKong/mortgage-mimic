@@ -3,6 +3,7 @@ import type {
   ApplicationDto, AuthUser, ClientDto, DocumentDto, NoteDto, TaskDto,
 } from '@mimic/shared';
 import { ApplicationsSection } from '@/components/applications-section';
+import { CapacityCard } from '@/components/capacity-card';
 import { ClientDeleteButton } from '@/components/client-delete-button';
 import { ClientDetails } from '@/components/client-details';
 import { InviteButton } from '@/components/invite-button';
@@ -45,6 +46,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
       <ProfileSection clientId={id} kind="incomes" items={profile.incomes} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="assets" items={profile.assets} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="liabilities" items={profile.liabilities} canEdit={canEdit} />
+      {canEdit && <CapacityCard clientId={id} />}
       <ApplicationsSection clientId={id} applications={applications} canEdit={canEdit} />
       <DocumentsSection clientId={id} documents={documents} canDelete={canEdit} />
       {canEdit && <NotesSection clientId={id} notes={notes} />}

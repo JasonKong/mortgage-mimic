@@ -48,3 +48,10 @@ a { color: #1a56db; }
 .timeline .when { color: #777; font-size: .8rem; }
 .unread { font-weight: 600; background: #f4f8ff; }
 .done-task { text-decoration: line-through; color: #888; }
+
+/* 阶段 3 */
+.reasons { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .8rem; color: #8a5a00; }
+.compare th, .compare td { text-align: center; }
+.compare tbody th { text-align: left; font-weight: 500; color: #555; }
+.compare td.best { background: #e8f6ea; font-weight: 600; }
+label { font-size: .9rem; }

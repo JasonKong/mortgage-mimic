@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import {
-  formatMoney, manualTransitions, type ApplicationDto, type AuditEventDto, type AuthUser,
+  formatMoney, manualTransitions, type ApplicationDto, type AuditEventDto, type AuthUser, type ProductMatchesDto,
 } from '@mimic/shared';
 import { ApplicationWizard } from '@/components/application-wizard';
+import { ProductMatches } from '@/components/product-matches';
 import { Timeline } from '@/components/timeline';
 import { TransitionPanel } from '@/components/transition-panel';
 import { label } from '@/lib/labels';
-import { apiGet } from '@/lib/server-api';
+import { apiGet, apiTry } from '@/lib/server-api';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +18,9 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
   const editable = app.status === 'DRAFT' && staff;
   // 审计时间线含内部操作，客户不可见（API 也会拒绝）
   const history = staff ? await apiGet<AuditEventDto[]>(`/applications/${appId}/history`) : [];
+
+  // 产品匹配：申请信息不全时 API 返回 422，界面提示去补全，而不是报错
+  const matches = staff ? await apiTry<ProductMatchesDto>(`/applications/${appId}/product-matches`) : null;
 
   return (
     <>
@@ -38,6 +42,9 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
           </dl>
         </div>
       )}
+      {matches && (matches.ok
+        ? <ProductMatches data={matches.data} />
+        : <div className="card"><h2>产品匹配</h2><p className="muted">{matches.message}</p></div>)}
       {staff && app.status !== 'DRAFT' && <TransitionPanel applicationId={appId} options={manualTransitions(app.status)} />}
       {staff && (
         <div className="card">

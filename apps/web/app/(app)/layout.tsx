@@ -17,6 +17,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         {staff && <Link href="/clients">客户</Link>}
         {staff && <Link href="/board">看板</Link>}
         {staff && <Link href="/tasks">待办</Link>}
+        {staff && <Link href="/products">产品</Link>}
+        {staff && <Link href="/calculator">计算器</Link>}
         <span className="spacer" />
         <NotificationBell />
         <span>{me.name} <span className="badge">{label(me.role)}</span></span>

@@ -20,5 +20,7 @@ export const LABELS: Record<string, string> = {
   // 文档
   ID: '身份证明', PAYSLIP: '工资单', BANK_STATEMENT: '银行流水', PENDING_UPLOAD: '待上传', UPLOADED: '已上传',
   OTHER: '其他',
+  // 产品
+  FIXED: '固定', VARIABLE: '浮动',
 };
 export const label = (v: string | null | undefined) => (v ? (LABELS[v] ?? v) : '—');

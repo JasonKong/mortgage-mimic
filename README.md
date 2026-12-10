@@ -16,6 +16,7 @@
 | 校验 | zod 4（`packages/shared`，前后端共用） |
 | 认证 | 自建 JWT（scrypt 密码哈希）+ Next.js 代理（httpOnly cookie） |
 | 对象存储 | S3 兼容（本地用 adobe/s3mock），预签名 URL 直传 |
+| 计算 | `packages/calc`：decimal.js，月供/摊还/LVR/DTI/还款能力/规则引擎（前后端共用） |
 | 异步任务 | Redis + BullMQ，独立 worker 进程；开发邮箱 Mailpit（http://localhost:8026） |
 | 语言 | TypeScript 6 |
 | 包管理 | pnpm 10 workspace |
@@ -59,8 +60,8 @@ make seed       # 应用 migration 并写入开发种子数据（首次；可重
 | `make psql` | 进入数据库 |
 | `make seed` | `prisma migrate deploy` + 种子数据（可重复执行，会重置 Alice 的档案与申请） |
 | `make migrate` | 开发环境 `prisma migrate dev`（需要交互终端，见下方说明） |
-| `make test` | 单元测试（shared + api） |
-| `make smoke` | 重置种子后跑端到端冒烟（约 190 项断言，含 worker 异步结果与一次约 65 秒的提醒去重等待，需先 `make up`） |
+| `make test` | 单元测试（shared + calc + api） |
+| `make smoke` | 重置种子后跑端到端冒烟（约 230 项断言，含 worker 异步结果与一次约 65 秒的提醒去重等待，需先 `make up`） |
 | `make shared` | 改了 `packages/shared` 后重建并重启 api/web |
 | `make clean` | 删除所有容器与卷（**数据会丢**） |
 
@@ -97,6 +98,7 @@ make seed       # 应用 migration 并写入开发种子数据（首次；可重
 | 客户 | `/clients` `/clients/:id`（增删改查） | 写：ADMIN/BROKER |
 | 档案 | `/clients/:id/profile` · `/clients/:id/profile/{household,incomes,assets,liabilities}[/:itemId]` | 写：ADMIN/BROKER |
 | 申请 | `/clients/:id/applications` · `/applications/:id` · `POST /applications/:id/submit` | 写：ADMIN/BROKER |
+| 产品 | `GET /products` · `PATCH /products/:id`(仅 ADMIN) · `GET /applications/:id/product-matches` · `GET /clients/:id/capacity?rateBps=` | ADMIN/BROKER |
 | 状态流转 | `GET /applications?status=&q=`（看板）· `POST /applications/:id/transition` | 写：ADMIN/BROKER |
 | 审计 | `GET /applications/:id/history` · `GET /clients/:id/audit` | ADMIN/BROKER |
 | 备注/待办 | `/clients/:id/notes` · `/clients/:id/tasks` · `GET /tasks` · `PATCH/DELETE /tasks/:id` | ADMIN/BROKER |

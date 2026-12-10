@@ -36,12 +36,12 @@ migrate:         ## 执行 Prisma migration（开发）
 seed:            ## 写入开发种子数据（可重复执行）
 	$(TOOLS_DB) sh -c 'cd apps/api && pnpm exec prisma migrate deploy && pnpm exec prisma db seed'
 
-shared:          ## 重新构建共享包（改了 packages/shared 后执行，并重启 api/web）
-	$(TOOLS) pnpm --filter @mimic/shared build
+shared:          ## 改了 packages/shared 或 packages/calc 后重建并重启 api/web
+	$(TOOLS) sh -c 'pnpm --filter @mimic/shared build && pnpm --filter @mimic/calc build'
 	docker compose restart api web
 
-test:            ## 单元测试（shared + api）
-	$(TOOLS) sh -c 'pnpm --filter @mimic/shared test && pnpm --filter api test'
+test:            ## 单元测试（shared + calc + api）
+	$(TOOLS) sh -c 'pnpm --filter @mimic/shared test && pnpm --filter @mimic/calc test && pnpm --filter api test'
 
 smoke: seed      ## 重置种子数据后跑端到端冒烟（需要 make up）
 	./scripts/smoke.sh
