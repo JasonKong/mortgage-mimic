@@ -1,0 +1,42 @@
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { CreateClientDto } from './dto/create-client.dto';
+import { UpdateClientDto } from './dto/update-client.dto';
+
+@Injectable()
+export class ClientsService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  create(dto: CreateClientDto) {
+    return this.prisma.client.create({ data: dto }).catch(this.mapError);
+  }
+
+  findAll() {
+    return this.prisma.client.findMany({ orderBy: { createdAt: 'desc' } });
+  }
+
+  async findOne(id: string) {
+    const client = await this.prisma.client.findUnique({ where: { id } });
+    if (!client) throw new NotFoundException(`Client ${id} not found`);
+    return client;
+  }
+
+  async update(id: string, dto: UpdateClientDto) {
+    await this.findOne(id);
+    return this.prisma.client.update({ where: { id }, data: dto }).catch(this.mapError);
+  }
+
+  async remove(id: string) {
+    await this.findOne(id);
+    await this.prisma.client.delete({ where: { id } });
+  }
+
+  // 把数据库唯一约束冲突转成 409，其余错误原样抛出
+  private mapError = (e: unknown): never => {
+    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
+      throw new ConflictException('Email already in use');
+    }
+    throw e;
+  };
+}
