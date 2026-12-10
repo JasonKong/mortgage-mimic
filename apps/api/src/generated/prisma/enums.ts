@@ -9,7 +9,97 @@
 * 🟢 You can import this file directly.
 */
 
+export const Role = {
+  ADMIN: 'ADMIN',
+  BROKER: 'BROKER',
+  CLIENT: 'CLIENT'
+} as const
+
+export type Role = (typeof Role)[keyof typeof Role]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const Relationship = {
+  SPOUSE: 'SPOUSE',
+  CHILD: 'CHILD',
+  PARENT: 'PARENT',
+  OTHER: 'OTHER'
+} as const
+
+export type Relationship = (typeof Relationship)[keyof typeof Relationship]
+
+
+export const IncomeType = {
+  SALARY: 'SALARY',
+  SELF_EMPLOYED: 'SELF_EMPLOYED',
+  RENTAL: 'RENTAL',
+  OTHER: 'OTHER'
+} as const
+
+export type IncomeType = (typeof IncomeType)[keyof typeof IncomeType]
+
+
+export const Frequency = {
+  WEEKLY: 'WEEKLY',
+  FORTNIGHTLY: 'FORTNIGHTLY',
+  MONTHLY: 'MONTHLY',
+  ANNUAL: 'ANNUAL'
+} as const
+
+export type Frequency = (typeof Frequency)[keyof typeof Frequency]
+
+
+export const AssetType = {
+  PROPERTY: 'PROPERTY',
+  SAVINGS: 'SAVINGS',
+  INVESTMENTS: 'INVESTMENTS',
+  VEHICLE: 'VEHICLE',
+  OTHER: 'OTHER'
+} as const
+
+export type AssetType = (typeof AssetType)[keyof typeof AssetType]
+
+
+export const LiabilityType = {
+  MORTGAGE: 'MORTGAGE',
+  CREDIT_CARD: 'CREDIT_CARD',
+  PERSONAL_LOAN: 'PERSONAL_LOAN',
+  CAR_LOAN: 'CAR_LOAN',
+  STUDENT_LOAN: 'STUDENT_LOAN',
+  OTHER: 'OTHER'
+} as const
+
+export type LiabilityType = (typeof LiabilityType)[keyof typeof LiabilityType]
+
+
+export const ApplicationPurpose = {
+  PURCHASE: 'PURCHASE',
+  REFINANCE: 'REFINANCE'
+} as const
+
+export type ApplicationPurpose = (typeof ApplicationPurpose)[keyof typeof ApplicationPurpose]
+
+
+export const ApplicationStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED'
+} as const
+
+export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus]
+
+
+export const DocumentKind = {
+  ID: 'ID',
+  PAYSLIP: 'PAYSLIP',
+  BANK_STATEMENT: 'BANK_STATEMENT',
+  OTHER: 'OTHER'
+} as const
+
+export type DocumentKind = (typeof DocumentKind)[keyof typeof DocumentKind]
+
+
+export const DocumentStatus = {
+  PENDING_UPLOAD: 'PENDING_UPLOAD',
+  UPLOADED: 'UPLOADED'
+} as const
+
+export type DocumentStatus = (typeof DocumentStatus)[keyof typeof DocumentStatus]

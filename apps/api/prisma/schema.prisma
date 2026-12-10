@@ -8,14 +8,204 @@ datasource db {
   provider = "postgresql"
 }
 
-// 客户：经纪人服务的对象（阶段 1 起会关联家庭成员、收入、负债、贷款申请）
+// 枚举值与 packages/shared/src/enums.ts 保持一致
+enum Role {
+  ADMIN
+  BROKER
+  CLIENT
+}
+
+enum Relationship {
+  SPOUSE
+  CHILD
+  PARENT
+  OTHER
+}
+
+enum IncomeType {
+  SALARY
+  SELF_EMPLOYED
+  RENTAL
+  OTHER
+}
+
+enum Frequency {
+  WEEKLY
+  FORTNIGHTLY
+  MONTHLY
+  ANNUAL
+}
+
+enum AssetType {
+  PROPERTY
+  SAVINGS
+  INVESTMENTS
+  VEHICLE
+  OTHER
+}
+
+enum LiabilityType {
+  MORTGAGE
+  CREDIT_CARD
+  PERSONAL_LOAN
+  CAR_LOAN
+  STUDENT_LOAN
+  OTHER
+}
+
+enum ApplicationPurpose {
+  PURCHASE
+  REFINANCE
+}
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+}
+
+enum DocumentKind {
+  ID
+  PAYSLIP
+  BANK_STATEMENT
+  OTHER
+}
+
+enum DocumentStatus {
+  PENDING_UPLOAD
+  UPLOADED
+}
+
+// 登录账号：管理员 / 经纪人 / 客户（客户门户）
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+
+  brokerClients Client[] @relation("BrokerClients") // 作为经纪人名下的客户
+  clientProfile Client?  @relation("ClientLogin")   // 作为客户登录时对应的客户档案
+
+  @@map("users")
+}
+
+// 客户档案：金额一律存「整数分」
 model Client {
   id        String   @id @default(uuid())
   name      String
   email     String   @unique
   phone     String?
+  brokerId  String
+  userId    String?  @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  broker       User              @relation("BrokerClients", fields: [brokerId], references: [id])
+  user         User?             @relation("ClientLogin", fields: [userId], references: [id])
+  household    HouseholdMember[]
+  incomes      Income[]
+  assets       Asset[]
+  liabilities  Liability[]
+  applications Application[]
+  documents    Document[]
+
+  @@index([brokerId])
   @@map("clients")
+}
+
+model HouseholdMember {
+  id           String       @id @default(uuid())
+  clientId     String
+  name         String
+  relationship Relationship
+  dateOfBirth  DateTime?    @db.Date
+  isDependant  Boolean      @default(false)
+  client       Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@map("household_members")
+}
+
+model Income {
+  id          String     @id @default(uuid())
+  clientId    String
+  type        IncomeType
+  description String
+  amountCents Int
+  frequency   Frequency
+  client      Client     @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@map("incomes")
+}
+
+model Asset {
+  id          String    @id @default(uuid())
+  clientId    String
+  type        AssetType
+  description String
+  valueCents  Int
+  client      Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@map("assets")
+}
+
+model Liability {
+  id                    String        @id @default(uuid())
+  clientId              String
+  type                  LiabilityType
+  description           String
+  balanceCents          Int
+  limitCents            Int?
+  monthlyRepaymentCents Int
+  client                Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@map("liabilities")
+}
+
+// 贷款申请：草稿阶段字段全部可空，提交时由 zod 校验必填项
+model Application {
+  id                 String              @id @default(uuid())
+  clientId           String
+  status             ApplicationStatus   @default(DRAFT)
+  purpose            ApplicationPurpose?
+  propertyAddress    String?
+  propertyValueCents Int?
+  depositCents       Int?
+  loanAmountCents    Int?
+  termYears          Int?
+  notes              String?
+  submittedAt        DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  client    Client     @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  documents Document[]
+
+  @@index([clientId])
+  @@map("applications")
+}
+
+// 文件元数据；文件本体在对象存储（S3 兼容）里，storageKey 指向它
+model Document {
+  id            String         @id @default(uuid())
+  clientId      String
+  applicationId String?
+  kind          DocumentKind
+  filename      String
+  contentType   String
+  sizeBytes     Int
+  storageKey    String         @unique
+  status        DocumentStatus @default(PENDING_UPLOAD)
+  uploadedById  String
+  createdAt     DateTime       @default(now())
+
+  client      Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@index([clientId])
+  @@map("documents")
 }

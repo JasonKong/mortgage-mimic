@@ -25,6 +25,7 @@
     "@nestjs/schematics": "^12.0.17",
     "@types/node": "^22.20.8",
     "prisma": "7.10.1",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   }
 }

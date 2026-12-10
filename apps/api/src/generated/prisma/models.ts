@@ -8,5 +8,12 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/User'
 export type * from './models/Client'
+export type * from './models/HouseholdMember'
+export type * from './models/Income'
+export type * from './models/Asset'
+export type * from './models/Liability'
+export type * from './models/Application'
+export type * from './models/Document'
 export type * from './commonInputTypes'
