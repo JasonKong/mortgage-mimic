@@ -1,0 +1,63 @@
+# 所有服务共用同一个 Node 镜像；源码 bind mount，node_modules 放命名卷。
+x-node: &node
+  build:
+    context: .
+    dockerfile: docker/node.Dockerfile
+  image: mortgage-mimic-node:22
+  working_dir: /app
+  environment: &node-env
+    DATABASE_URL: postgresql://mimic:mimic@db:5432/mimic?schema=public
+    API_PORT: "3001"
+    WEB_ORIGIN: http://localhost:3000
+    NEXT_PUBLIC_API_URL: http://localhost:3001
+    API_URL: http://api:3001
+  volumes: &node-volumes
+    - .:/app
+    - node_modules_root:/app/node_modules
+    - node_modules_api:/app/apps/api/node_modules
+    - node_modules_web:/app/apps/web/node_modules
+    - node_modules_shared:/app/packages/shared/node_modules
+    - pnpm_store:/pnpm
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: mimic
+      POSTGRES_PASSWORD: mimic
+      POSTGRES_DB: mimic
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mimic -d mimic"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # 一次性命令容器：make pnpm ARGS="..." / make sh
+  tools:
+    <<: *node
+    profiles: ["tools"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *node
+    command: pnpm --filter api dev
+    ports: ["3001:3001"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    <<: *node
+    command: pnpm --filter web dev
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  pnpm_store:
+  node_modules_root:
+  node_modules_api:
+  node_modules_web:
+  node_modules_shared:
