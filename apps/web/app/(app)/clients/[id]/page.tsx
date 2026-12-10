@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import type {
-  ApplicationDto, AuthUser, ClientDto, DocumentDto,
+  ApplicationDto, AuthUser, ClientDto, DocumentDto, NoteDto, TaskDto,
 } from '@mimic/shared';
 import { ApplicationsSection } from '@/components/applications-section';
 import { ClientDeleteButton } from '@/components/client-delete-button';
 import { ClientDetails } from '@/components/client-details';
+import { InviteButton } from '@/components/invite-button';
+import { NotesSection } from '@/components/notes-section';
+import { TasksList } from '@/components/tasks-list';
 import { DocumentsSection } from '@/components/documents-section';
 import { ProfileSection } from '@/components/profile-section';
 import { apiGet } from '@/lib/server-api';
@@ -28,17 +31,24 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
     apiGet<DocumentDto[]>(`/clients/${id}/documents`),
   ]);
   const canEdit = me.role !== 'CLIENT';
+  // 备注与待办是内部协作数据，只有员工能取（API 对客户角色返回 403）
+  const [notes, tasks] = canEdit
+    ? await Promise.all([apiGet<NoteDto[]>(`/clients/${id}/notes`), apiGet<TaskDto[]>(`/clients/${id}/tasks`)])
+    : [[], []];
 
   return (
     <>
       {canEdit && <p><Link href="/clients">← 全部客户</Link></p>}
       <ClientDetails client={client} canEdit={canEdit} />
+      {canEdit && !client.userId && <p><InviteButton clientId={id} email={client.email} /></p>}
       <ProfileSection clientId={id} kind="household" items={profile.household} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="incomes" items={profile.incomes} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="assets" items={profile.assets} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="liabilities" items={profile.liabilities} canEdit={canEdit} />
       <ApplicationsSection clientId={id} applications={applications} canEdit={canEdit} />
       <DocumentsSection clientId={id} documents={documents} canDelete={canEdit} />
+      {canEdit && <NotesSection clientId={id} notes={notes} />}
+      {canEdit && <div className="card"><h2>待办</h2><TasksList tasks={tasks} clientId={id} /></div>}
       {canEdit && (
         <p className="top-gap"><ClientDeleteButton id={id} name={client.name} redirectTo="/clients" /></p>
       )}

@@ -33,3 +33,18 @@ td input { width: 100%; box-sizing: border-box; }
 select, textarea { padding: .4rem .5rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
 ul.error { margin: 0; padding-left: 1.2rem; }
 a { color: #1a56db; }
+
+/* 阶段 2 */
+.badge.warn { background: #fff3cd; color: #8a5a00; }
+.bell { position: relative; text-decoration: none; }
+.bell .count { background: #d33; color: #fff; border-radius: 9px; font-size: .7rem; padding: 0 .35rem; margin-left: .2rem; }
+.board { display: flex; gap: .75rem; overflow-x: auto; align-items: flex-start; }
+.board .col { min-width: 190px; flex: 1; background: #f0f0f0; border-radius: 6px; padding: .5rem; }
+.board .col h3 { margin: 0 0 .5rem; font-size: .85rem; display: flex; justify-content: space-between; }
+.board .item { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: .5rem; margin-bottom: .5rem; font-size: .85rem; }
+.board .item a { text-decoration: none; font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { border-left: 2px solid #ccc; padding: 0 0 .8rem .8rem; margin-left: .3rem; }
+.timeline .when { color: #777; font-size: .8rem; }
+.unread { font-weight: 600; background: #f4f8ff; }
+.done-task { text-decoration: line-through; color: #888; }

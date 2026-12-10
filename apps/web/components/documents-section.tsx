@@ -85,7 +85,10 @@ export function DocumentsSection({
                 <td>{label(d.kind)}</td>
                 <td>{d.filename}</td>
                 <td>{fmtSize(d.sizeBytes)}</td>
-                <td><span className={`badge ${d.status === 'UPLOADED' ? 'ok' : ''}`}>{label(d.status)}</span></td>
+                <td><span className={`badge ${d.status === 'UPLOADED' ? 'ok' : ''}`}>{label(d.status)}</span>
+                  {d.contentVerified === true && <span className="badge ok" title={`SHA-256 ${d.sha256}`}>已校验</span>}
+                  {d.contentVerified === false && <span className="badge warn" title="文件内容与声明的类型不一致">⚠ 内容与类型不符</span>}
+                </td>
                 <td className="actions">
                   {d.status === 'UPLOADED' && <button onClick={() => download(d.id)}>下载</button>}
                   {canDelete && <button onClick={() => remove(d.id)}>删除</button>}

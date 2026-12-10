@@ -8,7 +8,7 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const target = path.join('/');
 
   // 注册没有对应界面，且响应里带 token，不允许经代理暴露给浏览器
-  if (target.startsWith('auth/login') || target.startsWith('auth/register')) {
+  if (target.startsWith('auth/login') || target.startsWith('auth/register') || target.startsWith('auth/accept-invite')) {
     return Response.json({ message: 'Not found' }, { status: 404 });
   }
   const token = req.cookies.get(TOKEN_COOKIE)?.value;

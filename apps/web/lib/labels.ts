@@ -1,5 +1,8 @@
 // 枚举值 → 中文展示文案。枚举本身定义在 @mimic/shared，这里只管显示。
+import { APPLICATION_STATUS_LABELS } from '@mimic/shared';
+
 export const LABELS: Record<string, string> = {
+  ...APPLICATION_STATUS_LABELS,
   // 角色
   ADMIN: '管理员', BROKER: '经纪人', CLIENT: '客户',
   // 家庭关系
