@@ -214,6 +214,9 @@ export type ClientWhereInput = {
   liabilities?: Prisma.LiabilityListRelationFilter
   applications?: Prisma.ApplicationListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
+  notes?: Prisma.NoteListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
+  invitations?: Prisma.InvitationListRelationFilter
 }
 
 export type ClientOrderByWithRelationInput = {
@@ -233,6 +236,9 @@ export type ClientOrderByWithRelationInput = {
   liabilities?: Prisma.LiabilityOrderByRelationAggregateInput
   applications?: Prisma.ApplicationOrderByRelationAggregateInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
+  notes?: Prisma.NoteOrderByRelationAggregateInput
+  tasks?: Prisma.TaskOrderByRelationAggregateInput
+  invitations?: Prisma.InvitationOrderByRelationAggregateInput
 }
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +261,9 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   liabilities?: Prisma.LiabilityListRelationFilter
   applications?: Prisma.ApplicationListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
+  notes?: Prisma.NoteListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
+  invitations?: Prisma.InvitationListRelationFilter
 }, "id" | "email" | "userId">
 
 export type ClientOrderByWithAggregationInput = {
@@ -300,6 +309,9 @@ export type ClientCreateInput = {
   liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateInput = {
@@ -317,6 +329,9 @@ export type ClientUncheckedCreateInput = {
   liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientUpdateInput = {
@@ -334,6 +349,9 @@ export type ClientUpdateInput = {
   liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateInput = {
@@ -351,6 +369,9 @@ export type ClientUncheckedUpdateInput = {
   liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateManyInput = {
@@ -599,6 +620,48 @@ export type ClientUpdateOneRequiredWithoutDocumentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutDocumentsInput, Prisma.ClientUpdateWithoutDocumentsInput>, Prisma.ClientUncheckedUpdateWithoutDocumentsInput>
 }
 
+export type ClientCreateNestedOneWithoutNotesInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutNotesInput, Prisma.ClientUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutNotesInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneRequiredWithoutNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutNotesInput, Prisma.ClientUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutNotesInput
+  upsert?: Prisma.ClientUpsertWithoutNotesInput
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutNotesInput, Prisma.ClientUpdateWithoutNotesInput>, Prisma.ClientUncheckedUpdateWithoutNotesInput>
+}
+
+export type ClientCreateNestedOneWithoutTasksInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutTasksInput, Prisma.ClientUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutTasksInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneRequiredWithoutTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutTasksInput, Prisma.ClientUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutTasksInput
+  upsert?: Prisma.ClientUpsertWithoutTasksInput
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutTasksInput, Prisma.ClientUpdateWithoutTasksInput>, Prisma.ClientUncheckedUpdateWithoutTasksInput>
+}
+
+export type ClientCreateNestedOneWithoutInvitationsInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutInvitationsInput, Prisma.ClientUncheckedCreateWithoutInvitationsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutInvitationsInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneRequiredWithoutInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutInvitationsInput, Prisma.ClientUncheckedCreateWithoutInvitationsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutInvitationsInput
+  upsert?: Prisma.ClientUpsertWithoutInvitationsInput
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutInvitationsInput, Prisma.ClientUpdateWithoutInvitationsInput>, Prisma.ClientUncheckedUpdateWithoutInvitationsInput>
+}
+
 export type ClientCreateWithoutBrokerInput = {
   id?: string
   name: string
@@ -613,6 +676,9 @@ export type ClientCreateWithoutBrokerInput = {
   liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutBrokerInput = {
@@ -629,6 +695,9 @@ export type ClientUncheckedCreateWithoutBrokerInput = {
   liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutBrokerInput = {
@@ -655,6 +724,9 @@ export type ClientCreateWithoutUserInput = {
   liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutUserInput = {
@@ -671,6 +743,9 @@ export type ClientUncheckedCreateWithoutUserInput = {
   liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutUserInput = {
@@ -733,6 +808,9 @@ export type ClientUpdateWithoutUserInput = {
   liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutUserInput = {
@@ -749,6 +827,9 @@ export type ClientUncheckedUpdateWithoutUserInput = {
   liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutHouseholdInput = {
@@ -765,6 +846,9 @@ export type ClientCreateWithoutHouseholdInput = {
   liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutHouseholdInput = {
@@ -781,6 +865,9 @@ export type ClientUncheckedCreateWithoutHouseholdInput = {
   liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutHouseholdInput = {
@@ -813,6 +900,9 @@ export type ClientUpdateWithoutHouseholdInput = {
   liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutHouseholdInput = {
@@ -829,6 +919,9 @@ export type ClientUncheckedUpdateWithoutHouseholdInput = {
   liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutIncomesInput = {
@@ -845,6 +938,9 @@ export type ClientCreateWithoutIncomesInput = {
   liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutIncomesInput = {
@@ -861,6 +957,9 @@ export type ClientUncheckedCreateWithoutIncomesInput = {
   liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutIncomesInput = {
@@ -893,6 +992,9 @@ export type ClientUpdateWithoutIncomesInput = {
   liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutIncomesInput = {
@@ -909,6 +1011,9 @@ export type ClientUncheckedUpdateWithoutIncomesInput = {
   liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutAssetsInput = {
@@ -925,6 +1030,9 @@ export type ClientCreateWithoutAssetsInput = {
   liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutAssetsInput = {
@@ -941,6 +1049,9 @@ export type ClientUncheckedCreateWithoutAssetsInput = {
   liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutAssetsInput = {
@@ -973,6 +1084,9 @@ export type ClientUpdateWithoutAssetsInput = {
   liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutAssetsInput = {
@@ -989,6 +1103,9 @@ export type ClientUncheckedUpdateWithoutAssetsInput = {
   liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutLiabilitiesInput = {
@@ -1005,6 +1122,9 @@ export type ClientCreateWithoutLiabilitiesInput = {
   assets?: Prisma.AssetCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutLiabilitiesInput = {
@@ -1021,6 +1141,9 @@ export type ClientUncheckedCreateWithoutLiabilitiesInput = {
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutLiabilitiesInput = {
@@ -1053,6 +1176,9 @@ export type ClientUpdateWithoutLiabilitiesInput = {
   assets?: Prisma.AssetUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutLiabilitiesInput = {
@@ -1069,6 +1195,9 @@ export type ClientUncheckedUpdateWithoutLiabilitiesInput = {
   assets?: Prisma.AssetUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutApplicationsInput = {
@@ -1085,6 +1214,9 @@ export type ClientCreateWithoutApplicationsInput = {
   assets?: Prisma.AssetCreateNestedManyWithoutClientInput
   liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutApplicationsInput = {
@@ -1101,6 +1233,9 @@ export type ClientUncheckedCreateWithoutApplicationsInput = {
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutClientInput
   liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutApplicationsInput = {
@@ -1133,6 +1268,9 @@ export type ClientUpdateWithoutApplicationsInput = {
   assets?: Prisma.AssetUpdateManyWithoutClientNestedInput
   liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutApplicationsInput = {
@@ -1149,6 +1287,9 @@ export type ClientUncheckedUpdateWithoutApplicationsInput = {
   assets?: Prisma.AssetUncheckedUpdateManyWithoutClientNestedInput
   liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutDocumentsInput = {
@@ -1165,6 +1306,9 @@ export type ClientCreateWithoutDocumentsInput = {
   assets?: Prisma.AssetCreateNestedManyWithoutClientInput
   liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutDocumentsInput = {
@@ -1181,6 +1325,9 @@ export type ClientUncheckedCreateWithoutDocumentsInput = {
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutClientInput
   liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutDocumentsInput = {
@@ -1213,6 +1360,9 @@ export type ClientUpdateWithoutDocumentsInput = {
   assets?: Prisma.AssetUpdateManyWithoutClientNestedInput
   liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutDocumentsInput = {
@@ -1229,6 +1379,285 @@ export type ClientUncheckedUpdateWithoutDocumentsInput = {
   assets?: Prisma.AssetUncheckedUpdateManyWithoutClientNestedInput
   liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutNotesInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
+  user?: Prisma.UserCreateNestedOneWithoutClientProfileInput
+  household?: Prisma.HouseholdMemberCreateNestedManyWithoutClientInput
+  incomes?: Prisma.IncomeCreateNestedManyWithoutClientInput
+  assets?: Prisma.AssetCreateNestedManyWithoutClientInput
+  liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutNotesInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  brokerId: string
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  household?: Prisma.HouseholdMemberUncheckedCreateNestedManyWithoutClientInput
+  incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutClientInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutClientInput
+  liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutNotesInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutNotesInput, Prisma.ClientUncheckedCreateWithoutNotesInput>
+}
+
+export type ClientUpsertWithoutNotesInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutNotesInput, Prisma.ClientUncheckedUpdateWithoutNotesInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutNotesInput, Prisma.ClientUncheckedCreateWithoutNotesInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutNotesInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutNotesInput, Prisma.ClientUncheckedUpdateWithoutNotesInput>
+}
+
+export type ClientUpdateWithoutNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
+  user?: Prisma.UserUpdateOneWithoutClientProfileNestedInput
+  household?: Prisma.HouseholdMemberUpdateManyWithoutClientNestedInput
+  incomes?: Prisma.IncomeUpdateManyWithoutClientNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutClientNestedInput
+  liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brokerId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  household?: Prisma.HouseholdMemberUncheckedUpdateManyWithoutClientNestedInput
+  incomes?: Prisma.IncomeUncheckedUpdateManyWithoutClientNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutClientNestedInput
+  liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutTasksInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
+  user?: Prisma.UserCreateNestedOneWithoutClientProfileInput
+  household?: Prisma.HouseholdMemberCreateNestedManyWithoutClientInput
+  incomes?: Prisma.IncomeCreateNestedManyWithoutClientInput
+  assets?: Prisma.AssetCreateNestedManyWithoutClientInput
+  liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutTasksInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  brokerId: string
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  household?: Prisma.HouseholdMemberUncheckedCreateNestedManyWithoutClientInput
+  incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutClientInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutClientInput
+  liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutTasksInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutTasksInput, Prisma.ClientUncheckedCreateWithoutTasksInput>
+}
+
+export type ClientUpsertWithoutTasksInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutTasksInput, Prisma.ClientUncheckedUpdateWithoutTasksInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutTasksInput, Prisma.ClientUncheckedCreateWithoutTasksInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutTasksInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutTasksInput, Prisma.ClientUncheckedUpdateWithoutTasksInput>
+}
+
+export type ClientUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
+  user?: Prisma.UserUpdateOneWithoutClientProfileNestedInput
+  household?: Prisma.HouseholdMemberUpdateManyWithoutClientNestedInput
+  incomes?: Prisma.IncomeUpdateManyWithoutClientNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutClientNestedInput
+  liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brokerId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  household?: Prisma.HouseholdMemberUncheckedUpdateManyWithoutClientNestedInput
+  incomes?: Prisma.IncomeUncheckedUpdateManyWithoutClientNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutClientNestedInput
+  liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutInvitationsInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
+  user?: Prisma.UserCreateNestedOneWithoutClientProfileInput
+  household?: Prisma.HouseholdMemberCreateNestedManyWithoutClientInput
+  incomes?: Prisma.IncomeCreateNestedManyWithoutClientInput
+  assets?: Prisma.AssetCreateNestedManyWithoutClientInput
+  liabilities?: Prisma.LiabilityCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutInvitationsInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  brokerId: string
+  userId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  household?: Prisma.HouseholdMemberUncheckedCreateNestedManyWithoutClientInput
+  incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutClientInput
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutClientInput
+  liabilities?: Prisma.LiabilityUncheckedCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutClientInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutInvitationsInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutInvitationsInput, Prisma.ClientUncheckedCreateWithoutInvitationsInput>
+}
+
+export type ClientUpsertWithoutInvitationsInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutInvitationsInput, Prisma.ClientUncheckedUpdateWithoutInvitationsInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutInvitationsInput, Prisma.ClientUncheckedCreateWithoutInvitationsInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutInvitationsInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutInvitationsInput, Prisma.ClientUncheckedUpdateWithoutInvitationsInput>
+}
+
+export type ClientUpdateWithoutInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
+  user?: Prisma.UserUpdateOneWithoutClientProfileNestedInput
+  household?: Prisma.HouseholdMemberUpdateManyWithoutClientNestedInput
+  incomes?: Prisma.IncomeUpdateManyWithoutClientNestedInput
+  assets?: Prisma.AssetUpdateManyWithoutClientNestedInput
+  liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brokerId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  household?: Prisma.HouseholdMemberUncheckedUpdateManyWithoutClientNestedInput
+  incomes?: Prisma.IncomeUncheckedUpdateManyWithoutClientNestedInput
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutClientNestedInput
+  liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateManyBrokerInput = {
@@ -1255,6 +1684,9 @@ export type ClientUpdateWithoutBrokerInput = {
   liabilities?: Prisma.LiabilityUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutBrokerInput = {
@@ -1271,6 +1703,9 @@ export type ClientUncheckedUpdateWithoutBrokerInput = {
   liabilities?: Prisma.LiabilityUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutClientNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutClientNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateManyWithoutBrokerInput = {
@@ -1295,6 +1730,9 @@ export type ClientCountOutputType = {
   liabilities: number
   applications: number
   documents: number
+  notes: number
+  tasks: number
+  invitations: number
 }
 
 export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1304,6 +1742,9 @@ export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   liabilities?: boolean | ClientCountOutputTypeCountLiabilitiesArgs
   applications?: boolean | ClientCountOutputTypeCountApplicationsArgs
   documents?: boolean | ClientCountOutputTypeCountDocumentsArgs
+  notes?: boolean | ClientCountOutputTypeCountNotesArgs
+  tasks?: boolean | ClientCountOutputTypeCountTasksArgs
+  invitations?: boolean | ClientCountOutputTypeCountInvitationsArgs
 }
 
 /**
@@ -1358,6 +1799,27 @@ export type ClientCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Type
   where?: Prisma.DocumentWhereInput
 }
 
+/**
+ * ClientCountOutputType without action
+ */
+export type ClientCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NoteWhereInput
+}
+
+/**
+ * ClientCountOutputType without action
+ */
+export type ClientCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
+/**
+ * ClientCountOutputType without action
+ */
+export type ClientCountOutputTypeCountInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvitationWhereInput
+}
+
 
 export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1376,6 +1838,9 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   liabilities?: boolean | Prisma.Client$liabilitiesArgs<ExtArgs>
   applications?: boolean | Prisma.Client$applicationsArgs<ExtArgs>
   documents?: boolean | Prisma.Client$documentsArgs<ExtArgs>
+  notes?: boolean | Prisma.Client$notesArgs<ExtArgs>
+  tasks?: boolean | Prisma.Client$tasksArgs<ExtArgs>
+  invitations?: boolean | Prisma.Client$invitationsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
@@ -1426,6 +1891,9 @@ export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   liabilities?: boolean | Prisma.Client$liabilitiesArgs<ExtArgs>
   applications?: boolean | Prisma.Client$applicationsArgs<ExtArgs>
   documents?: boolean | Prisma.Client$documentsArgs<ExtArgs>
+  notes?: boolean | Prisma.Client$notesArgs<ExtArgs>
+  tasks?: boolean | Prisma.Client$tasksArgs<ExtArgs>
+  invitations?: boolean | Prisma.Client$invitationsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1448,6 +1916,9 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     liabilities: Prisma.$LiabilityPayload<ExtArgs>[]
     applications: Prisma.$ApplicationPayload<ExtArgs>[]
     documents: Prisma.$DocumentPayload<ExtArgs>[]
+    notes: Prisma.$NotePayload<ExtArgs>[]
+    tasks: Prisma.$TaskPayload<ExtArgs>[]
+    invitations: Prisma.$InvitationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1860,6 +2331,9 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
   liabilities<T extends Prisma.Client$liabilitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$liabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   applications<T extends Prisma.Client$applicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documents<T extends Prisma.Client$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notes<T extends Prisma.Client$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tasks<T extends Prisma.Client$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invitations<T extends Prisma.Client$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2458,6 +2932,78 @@ export type Client$documentsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.DocumentScalarFieldEnum | Prisma.DocumentScalarFieldEnum[]
+}
+
+/**
+ * Client.notes
+ */
+export type Client$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Note
+   */
+  select?: Prisma.NoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Note
+   */
+  omit?: Prisma.NoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NoteInclude<ExtArgs> | null
+  where?: Prisma.NoteWhereInput
+  orderBy?: Prisma.NoteOrderByWithRelationInput | Prisma.NoteOrderByWithRelationInput[]
+  cursor?: Prisma.NoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NoteScalarFieldEnum | Prisma.NoteScalarFieldEnum[]
+}
+
+/**
+ * Client.tasks
+ */
+export type Client$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * Client.invitations
+ */
+export type Client$invitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invitation
+   */
+  select?: Prisma.InvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invitation
+   */
+  omit?: Prisma.InvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvitationInclude<ExtArgs> | null
+  where?: Prisma.InvitationWhereInput
+  orderBy?: Prisma.InvitationOrderByWithRelationInput | Prisma.InvitationOrderByWithRelationInput[]
+  cursor?: Prisma.InvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvitationScalarFieldEnum | Prisma.InvitationScalarFieldEnum[]
 }
 
 /**

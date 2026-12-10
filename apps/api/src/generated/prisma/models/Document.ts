@@ -46,6 +46,9 @@ export type DocumentMinAggregateOutputType = {
   status: $Enums.DocumentStatus | null
   uploadedById: string | null
   createdAt: Date | null
+  sha256: string | null
+  contentVerified: boolean | null
+  processedAt: Date | null
 }
 
 export type DocumentMaxAggregateOutputType = {
@@ -60,6 +63,9 @@ export type DocumentMaxAggregateOutputType = {
   status: $Enums.DocumentStatus | null
   uploadedById: string | null
   createdAt: Date | null
+  sha256: string | null
+  contentVerified: boolean | null
+  processedAt: Date | null
 }
 
 export type DocumentCountAggregateOutputType = {
@@ -74,6 +80,9 @@ export type DocumentCountAggregateOutputType = {
   status: number
   uploadedById: number
   createdAt: number
+  sha256: number
+  contentVerified: number
+  processedAt: number
   _all: number
 }
 
@@ -98,6 +107,9 @@ export type DocumentMinAggregateInputType = {
   status?: true
   uploadedById?: true
   createdAt?: true
+  sha256?: true
+  contentVerified?: true
+  processedAt?: true
 }
 
 export type DocumentMaxAggregateInputType = {
@@ -112,6 +124,9 @@ export type DocumentMaxAggregateInputType = {
   status?: true
   uploadedById?: true
   createdAt?: true
+  sha256?: true
+  contentVerified?: true
+  processedAt?: true
 }
 
 export type DocumentCountAggregateInputType = {
@@ -126,6 +141,9 @@ export type DocumentCountAggregateInputType = {
   status?: true
   uploadedById?: true
   createdAt?: true
+  sha256?: true
+  contentVerified?: true
+  processedAt?: true
   _all?: true
 }
 
@@ -227,6 +245,9 @@ export type DocumentGroupByOutputType = {
   status: $Enums.DocumentStatus
   uploadedById: string
   createdAt: Date
+  sha256: string | null
+  contentVerified: boolean | null
+  processedAt: Date | null
   _count: DocumentCountAggregateOutputType | null
   _avg: DocumentAvgAggregateOutputType | null
   _sum: DocumentSumAggregateOutputType | null
@@ -264,6 +285,9 @@ export type DocumentWhereInput = {
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFilter<"Document"> | string
   createdAt?: Prisma.DateTimeFilter<"Document"> | Date | string
+  sha256?: Prisma.StringNullableFilter<"Document"> | string | null
+  contentVerified?: Prisma.BoolNullableFilter<"Document"> | boolean | null
+  processedAt?: Prisma.DateTimeNullableFilter<"Document"> | Date | string | null
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   application?: Prisma.XOR<Prisma.ApplicationNullableScalarRelationFilter, Prisma.ApplicationWhereInput> | null
 }
@@ -280,6 +304,9 @@ export type DocumentOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sha256?: Prisma.SortOrderInput | Prisma.SortOrder
+  contentVerified?: Prisma.SortOrderInput | Prisma.SortOrder
+  processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
   application?: Prisma.ApplicationOrderByWithRelationInput
 }
@@ -299,6 +326,9 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFilter<"Document"> | string
   createdAt?: Prisma.DateTimeFilter<"Document"> | Date | string
+  sha256?: Prisma.StringNullableFilter<"Document"> | string | null
+  contentVerified?: Prisma.BoolNullableFilter<"Document"> | boolean | null
+  processedAt?: Prisma.DateTimeNullableFilter<"Document"> | Date | string | null
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   application?: Prisma.XOR<Prisma.ApplicationNullableScalarRelationFilter, Prisma.ApplicationWhereInput> | null
 }, "id" | "storageKey">
@@ -315,6 +345,9 @@ export type DocumentOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sha256?: Prisma.SortOrderInput | Prisma.SortOrder
+  contentVerified?: Prisma.SortOrderInput | Prisma.SortOrder
+  processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DocumentCountOrderByAggregateInput
   _avg?: Prisma.DocumentAvgOrderByAggregateInput
   _max?: Prisma.DocumentMaxOrderByAggregateInput
@@ -337,6 +370,9 @@ export type DocumentScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumDocumentStatusWithAggregatesFilter<"Document"> | $Enums.DocumentStatus
   uploadedById?: Prisma.StringWithAggregatesFilter<"Document"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Document"> | Date | string
+  sha256?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
+  contentVerified?: Prisma.BoolNullableWithAggregatesFilter<"Document"> | boolean | null
+  processedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Document"> | Date | string | null
 }
 
 export type DocumentCreateInput = {
@@ -349,6 +385,9 @@ export type DocumentCreateInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutDocumentsInput
   application?: Prisma.ApplicationCreateNestedOneWithoutDocumentsInput
 }
@@ -365,6 +404,9 @@ export type DocumentUncheckedCreateInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
 }
 
 export type DocumentUpdateInput = {
@@ -377,6 +419,9 @@ export type DocumentUpdateInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutDocumentsNestedInput
   application?: Prisma.ApplicationUpdateOneWithoutDocumentsNestedInput
 }
@@ -393,6 +438,9 @@ export type DocumentUncheckedUpdateInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DocumentCreateManyInput = {
@@ -407,6 +455,9 @@ export type DocumentCreateManyInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
 }
 
 export type DocumentUpdateManyMutationInput = {
@@ -419,6 +470,9 @@ export type DocumentUpdateManyMutationInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DocumentUncheckedUpdateManyInput = {
@@ -433,6 +487,9 @@ export type DocumentUncheckedUpdateManyInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DocumentListRelationFilter = {
@@ -457,6 +514,9 @@ export type DocumentCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sha256?: Prisma.SortOrder
+  contentVerified?: Prisma.SortOrder
+  processedAt?: Prisma.SortOrder
 }
 
 export type DocumentAvgOrderByAggregateInput = {
@@ -475,6 +535,9 @@ export type DocumentMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sha256?: Prisma.SortOrder
+  contentVerified?: Prisma.SortOrder
+  processedAt?: Prisma.SortOrder
 }
 
 export type DocumentMinOrderByAggregateInput = {
@@ -489,6 +552,9 @@ export type DocumentMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   uploadedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sha256?: Prisma.SortOrder
+  contentVerified?: Prisma.SortOrder
+  processedAt?: Prisma.SortOrder
 }
 
 export type DocumentSumOrderByAggregateInput = {
@@ -587,6 +653,10 @@ export type EnumDocumentStatusFieldUpdateOperationsInput = {
   set?: $Enums.DocumentStatus
 }
 
+export type NullableBoolFieldUpdateOperationsInput = {
+  set?: boolean | null
+}
+
 export type DocumentCreateWithoutClientInput = {
   id?: string
   kind: $Enums.DocumentKind
@@ -597,6 +667,9 @@ export type DocumentCreateWithoutClientInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
   application?: Prisma.ApplicationCreateNestedOneWithoutDocumentsInput
 }
 
@@ -611,6 +684,9 @@ export type DocumentUncheckedCreateWithoutClientInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
 }
 
 export type DocumentCreateOrConnectWithoutClientInput = {
@@ -654,6 +730,9 @@ export type DocumentScalarWhereInput = {
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFilter<"Document"> | string
   createdAt?: Prisma.DateTimeFilter<"Document"> | Date | string
+  sha256?: Prisma.StringNullableFilter<"Document"> | string | null
+  contentVerified?: Prisma.BoolNullableFilter<"Document"> | boolean | null
+  processedAt?: Prisma.DateTimeNullableFilter<"Document"> | Date | string | null
 }
 
 export type DocumentCreateWithoutApplicationInput = {
@@ -666,6 +745,9 @@ export type DocumentCreateWithoutApplicationInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutDocumentsInput
 }
 
@@ -680,6 +762,9 @@ export type DocumentUncheckedCreateWithoutApplicationInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
 }
 
 export type DocumentCreateOrConnectWithoutApplicationInput = {
@@ -719,6 +804,9 @@ export type DocumentCreateManyClientInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
 }
 
 export type DocumentUpdateWithoutClientInput = {
@@ -731,6 +819,9 @@ export type DocumentUpdateWithoutClientInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   application?: Prisma.ApplicationUpdateOneWithoutDocumentsNestedInput
 }
 
@@ -745,6 +836,9 @@ export type DocumentUncheckedUpdateWithoutClientInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DocumentUncheckedUpdateManyWithoutClientInput = {
@@ -758,6 +852,9 @@ export type DocumentUncheckedUpdateManyWithoutClientInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DocumentCreateManyApplicationInput = {
@@ -771,6 +868,9 @@ export type DocumentCreateManyApplicationInput = {
   status?: $Enums.DocumentStatus
   uploadedById: string
   createdAt?: Date | string
+  sha256?: string | null
+  contentVerified?: boolean | null
+  processedAt?: Date | string | null
 }
 
 export type DocumentUpdateWithoutApplicationInput = {
@@ -783,6 +883,9 @@ export type DocumentUpdateWithoutApplicationInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutDocumentsNestedInput
 }
 
@@ -797,6 +900,9 @@ export type DocumentUncheckedUpdateWithoutApplicationInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type DocumentUncheckedUpdateManyWithoutApplicationInput = {
@@ -810,6 +916,9 @@ export type DocumentUncheckedUpdateManyWithoutApplicationInput = {
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentVerified?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -826,6 +935,9 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   status?: boolean
   uploadedById?: boolean
   createdAt?: boolean
+  sha256?: boolean
+  contentVerified?: boolean
+  processedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   application?: boolean | Prisma.Document$applicationArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
@@ -842,6 +954,9 @@ export type DocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   status?: boolean
   uploadedById?: boolean
   createdAt?: boolean
+  sha256?: boolean
+  contentVerified?: boolean
+  processedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   application?: boolean | Prisma.Document$applicationArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
@@ -858,6 +973,9 @@ export type DocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   status?: boolean
   uploadedById?: boolean
   createdAt?: boolean
+  sha256?: boolean
+  contentVerified?: boolean
+  processedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   application?: boolean | Prisma.Document$applicationArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
@@ -874,9 +992,12 @@ export type DocumentSelectScalar = {
   status?: boolean
   uploadedById?: boolean
   createdAt?: boolean
+  sha256?: boolean
+  contentVerified?: boolean
+  processedAt?: boolean
 }
 
-export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "applicationId" | "kind" | "filename" | "contentType" | "sizeBytes" | "storageKey" | "status" | "uploadedById" | "createdAt", ExtArgs["result"]["document"]>
+export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "applicationId" | "kind" | "filename" | "contentType" | "sizeBytes" | "storageKey" | "status" | "uploadedById" | "createdAt" | "sha256" | "contentVerified" | "processedAt", ExtArgs["result"]["document"]>
 export type DocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   application?: boolean | Prisma.Document$applicationArgs<ExtArgs>
@@ -908,6 +1029,9 @@ export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     status: $Enums.DocumentStatus
     uploadedById: string
     createdAt: Date
+    sha256: string | null
+    contentVerified: boolean | null
+    processedAt: Date | null
   }, ExtArgs["result"]["document"]>
   composites: {}
 }
@@ -1344,6 +1468,9 @@ export interface DocumentFieldRefs {
   readonly status: Prisma.FieldRef<"Document", 'DocumentStatus'>
   readonly uploadedById: Prisma.FieldRef<"Document", 'String'>
   readonly createdAt: Prisma.FieldRef<"Document", 'DateTime'>
+  readonly sha256: Prisma.FieldRef<"Document", 'String'>
+  readonly contentVerified: Prisma.FieldRef<"Document", 'Boolean'>
+  readonly processedAt: Prisma.FieldRef<"Document", 'DateTime'>
 }
     
 

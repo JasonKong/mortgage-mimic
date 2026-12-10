@@ -81,10 +81,25 @@ export type ApplicationPurpose = (typeof ApplicationPurpose)[keyof typeof Applic
 
 export const ApplicationStatus = {
   DRAFT: 'DRAFT',
-  SUBMITTED: 'SUBMITTED'
+  SUBMITTED: 'SUBMITTED',
+  DOCUMENT_REVIEW: 'DOCUMENT_REVIEW',
+  SUBMITTED_TO_LENDER: 'SUBMITTED_TO_LENDER',
+  CONDITIONALLY_APPROVED: 'CONDITIONALLY_APPROVED',
+  APPROVED: 'APPROVED',
+  DECLINED: 'DECLINED',
+  SETTLED: 'SETTLED'
 } as const
 
 export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus]
+
+
+export const NotificationKind = {
+  APPLICATION_STATUS: 'APPLICATION_STATUS',
+  TASK_DUE: 'TASK_DUE',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type NotificationKind = (typeof NotificationKind)[keyof typeof NotificationKind]
 
 
 export const DocumentKind = {

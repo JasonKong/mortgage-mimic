@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {
-  ALLOWED_CONTENT_TYPES, APPLICATION_PURPOSES, ASSET_TYPES, DOCUMENT_KINDS, FREQUENCIES,
+  ALLOWED_CONTENT_TYPES, APPLICATION_PURPOSES, APPLICATION_STATUSES, ASSET_TYPES, DOCUMENT_KINDS, FREQUENCIES,
   INCOME_TYPES, LIABILITY_TYPES, MAX_UPLOAD_BYTES, RELATIONSHIPS,
 } from './enums';
 
@@ -79,6 +79,35 @@ export const applicationSubmitSchema = z
     message: 'Loan amount cannot exceed property value',
   });
 
+// 申请状态流转：目标不能是 DRAFT；DRAFT → SUBMITTED 走专门的提交接口
+export const transitionSchema = z.object({
+  to: z.enum(APPLICATION_STATUSES).exclude(['DRAFT']),
+  note: z.string().trim().max(500).optional(),
+});
+export const applicationListQuerySchema = z.object({
+  status: z.enum(APPLICATION_STATUSES).optional(),
+  q: z.string().trim().max(100).optional(),
+});
+
+// ---- 备注 / 待办 ----
+export const noteCreateSchema = z.object({ body: text(2000), applicationId: z.uuid().optional() });
+export const taskCreateSchema = z.object({
+  title: text(200),
+  dueAt: z.iso.datetime().optional(), // UTC ISO 字符串，前端用 new Date(x).toISOString() 生成
+  applicationId: z.uuid().optional(),
+});
+export const taskUpdateSchema = z.object({
+  title: text(200).optional(),
+  dueAt: z.iso.datetime().nullable().optional(),
+  done: z.boolean().optional(),
+});
+
+// ---- 邀请客户 ----
+export const acceptInviteSchema = z.object({
+  token: z.string().min(20).max(200),
+  password: z.string().min(8).max(72),
+});
+
 // ---- 文档 ----
 export const documentCreateSchema = z.object({
   kind: z.enum(DOCUMENT_KINDS),
@@ -99,3 +128,9 @@ export type LiabilityInput = z.infer<typeof liabilitySchema>;
 export type ApplicationDraftInput = z.infer<typeof applicationDraftSchema>;
 export type ApplicationSubmitInput = z.infer<typeof applicationSubmitSchema>;
 export type DocumentCreateInput = z.infer<typeof documentCreateSchema>;
+export type TransitionInput = z.infer<typeof transitionSchema>;
+export type ApplicationListQuery = z.infer<typeof applicationListQuerySchema>;
+export type NoteCreateInput = z.infer<typeof noteCreateSchema>;
+export type TaskCreateInput = z.infer<typeof taskCreateSchema>;
+export type TaskUpdateInput = z.infer<typeof taskUpdateSchema>;
+export type AcceptInviteInput = z.infer<typeof acceptInviteSchema>;

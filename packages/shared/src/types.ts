@@ -1,7 +1,7 @@
 // API 响应的形状（后端返回、前端消费）。日期在 JSON 里是 ISO 字符串。
 import type {
   ApplicationPurpose, ApplicationStatus, AssetType, DocumentKind, DocumentStatus, Frequency,
-  IncomeType, LiabilityType, Relationship, Role,
+  IncomeType, LiabilityType, NotificationKind, Relationship, Role,
 } from './enums';
 
 export interface AuthUser { id: string; email: string; name: string; role: Role }
@@ -32,4 +32,24 @@ export interface ApplicationDto {
 export interface DocumentDto {
   id: string; clientId: string; applicationId: string | null; kind: DocumentKind;
   filename: string; contentType: string; sizeBytes: number; status: DocumentStatus; createdAt: string;
+  // 由后台任务在上传后填写：内容指纹，以及「文件头是否与声明的类型一致」
+  sha256: string | null; contentVerified: boolean | null;
+}
+export interface ApplicationListItem extends ApplicationDto { client: { id: string; name: string } }
+export interface AuditEventDto {
+  id: string; at: string; actorId: string | null; actorName: string | null; action: string;
+  entityType: string; entityId: string | null; clientId: string | null;
+  before: unknown; after: unknown; meta: unknown;
+}
+export interface NoteDto {
+  id: string; clientId: string; applicationId: string | null; authorId: string; authorName: string;
+  body: string; createdAt: string;
+}
+export interface TaskDto {
+  id: string; clientId: string; clientName: string; applicationId: string | null; assigneeId: string;
+  title: string; dueAt: string | null; doneAt: string | null; createdAt: string;
+}
+export interface NotificationDto {
+  id: string; kind: NotificationKind; title: string; body: string; link: string | null;
+  readAt: string | null; createdAt: string;
 }

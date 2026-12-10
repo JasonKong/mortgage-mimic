@@ -8,7 +8,12 @@ export const LIABILITY_TYPES = [
   'MORTGAGE', 'CREDIT_CARD', 'PERSONAL_LOAN', 'CAR_LOAN', 'STUDENT_LOAN', 'OTHER',
 ] as const;
 export const APPLICATION_PURPOSES = ['PURCHASE', 'REFINANCE'] as const;
-export const APPLICATION_STATUSES = ['DRAFT', 'SUBMITTED'] as const; // 阶段 2 扩展为完整状态机
+// 流转规则见 workflow.ts
+export const APPLICATION_STATUSES = [
+  'DRAFT', 'SUBMITTED', 'DOCUMENT_REVIEW', 'SUBMITTED_TO_LENDER',
+  'CONDITIONALLY_APPROVED', 'APPROVED', 'DECLINED', 'SETTLED',
+] as const;
+export const NOTIFICATION_KINDS = ['APPLICATION_STATUS', 'TASK_DUE', 'SYSTEM'] as const;
 export const DOCUMENT_KINDS = ['ID', 'PAYSLIP', 'BANK_STATEMENT', 'OTHER'] as const;
 export const DOCUMENT_STATUSES = ['PENDING_UPLOAD', 'UPLOADED'] as const;
 
@@ -23,5 +28,6 @@ export type AssetType = (typeof ASSET_TYPES)[number];
 export type LiabilityType = (typeof LIABILITY_TYPES)[number];
 export type ApplicationPurpose = (typeof APPLICATION_PURPOSES)[number];
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];

@@ -61,6 +61,18 @@ enum ApplicationPurpose {
 enum ApplicationStatus {
   DRAFT
   SUBMITTED
+  DOCUMENT_REVIEW
+  SUBMITTED_TO_LENDER
+  CONDITIONALLY_APPROVED
+  APPROVED
+  DECLINED
+  SETTLED
+}
+
+enum NotificationKind {
+  APPLICATION_STATUS
+  TASK_DUE
+  SYSTEM
 }
 
 enum DocumentKind {
@@ -86,6 +98,9 @@ model User {
 
   brokerClients Client[] @relation("BrokerClients") // 作为经纪人名下的客户
   clientProfile Client?  @relation("ClientLogin")   // 作为客户登录时对应的客户档案
+  notes         Note[]
+  tasks         Task[]
+  notifications Notification[]
 
   @@map("users")
 }
@@ -109,6 +124,9 @@ model Client {
   liabilities  Liability[]
   applications Application[]
   documents    Document[]
+  notes        Note[]
+  tasks        Task[]
+  invitations  Invitation[]
 
   @@index([brokerId])
   @@map("clients")
@@ -183,9 +201,12 @@ model Application {
   updatedAt          DateTime            @updatedAt
 
   client    Client     @relation(fields: [clientId], references: [id], onDelete: Cascade)
-  documents Document[]
+  documents     Document[]
+  internalNotes Note[] // 注意：notes 是申请人备注字段，这里是经纪人的内部备注
+  tasks         Task[]
 
   @@index([clientId])
+  @@index([status])
   @@map("applications")
 }
 
@@ -202,10 +223,101 @@ model Document {
   status        DocumentStatus @default(PENDING_UPLOAD)
   uploadedById  String
   createdAt     DateTime       @default(now())
+  // 上传后由后台任务填写
+  sha256          String?
+  contentVerified Boolean?
+  processedAt     DateTime?
 
   client      Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
   application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
 
   @@index([clientId])
   @@map("documents")
+}
+
+// 审计日志：只增不改（数据库触发器强制，见迁移文件）。
+// actorId / clientId / entityId 刻意不加外键：用户或客户被删除后，审计记录必须仍然保留。
+model AuditEvent {
+  id         String   @id @default(uuid())
+  at         DateTime @default(now())
+  actorId    String? // null = 系统（后台任务）或未登录（如登录失败）
+  action     String // 如 application.transition
+  entityType String
+  entityId   String?
+  clientId   String?
+  before     Json?
+  after      Json?
+  meta       Json?
+
+  @@index([clientId, at])
+  @@index([entityType, entityId, at])
+  @@map("audit_events")
+}
+
+// 内部备注：只有经纪人/管理员可见，客户看不到
+model Note {
+  id            String       @id @default(uuid())
+  clientId      String
+  applicationId String?
+  authorId      String
+  body          String
+  createdAt     DateTime     @default(now())
+
+  client      Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  author      User         @relation(fields: [authorId], references: [id])
+
+  @@index([clientId, createdAt])
+  @@map("notes")
+}
+
+model Task {
+  id            String       @id @default(uuid())
+  clientId      String
+  applicationId String?
+  assigneeId    String
+  title         String
+  dueAt         DateTime?
+  doneAt        DateTime?
+  remindedAt    DateTime? // 到期提醒已发送，避免重复提醒
+  createdAt     DateTime     @default(now())
+
+  client      Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  assignee    User         @relation(fields: [assigneeId], references: [id])
+
+  @@index([assigneeId, doneAt])
+  @@index([dueAt])
+  @@map("tasks")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  kind      NotificationKind
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
+}
+
+// 邀请客户开通登录：库里只存令牌的哈希，原始令牌只出现在邮件链接里
+model Invitation {
+  id          String    @id @default(uuid())
+  clientId    String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdById String
+  createdAt   DateTime  @default(now())
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@map("invitations")
 }
