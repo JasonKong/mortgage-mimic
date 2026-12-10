@@ -13,6 +13,9 @@
 | 前端 | Next.js 16（App Router）+ React 19 |
 | 后端 | NestJS 12 |
 | 数据库 | PostgreSQL 17 + Prisma 7（driver adapter: pg） |
+| 校验 | zod 4（`packages/shared`，前后端共用） |
+| 认证 | 自建 JWT（scrypt 密码哈希）+ Next.js 代理（httpOnly cookie） |
+| 对象存储 | S3 兼容（本地用 adobe/s3mock），预签名 URL 直传 |
 | 语言 | TypeScript 6 |
 | 包管理 | pnpm 10 workspace |
 
@@ -21,9 +24,10 @@
 ```
 apps/api        NestJS 后端（Prisma schema 与 migrations 在 apps/api/prisma）
 apps/web        Next.js 前端
-packages/shared 前后端共享代码（阶段 1 起使用）
+packages/shared 前后端共享：zod schema、枚举、金额工具、响应类型
 docker/         Node 22 工具链镜像
-compose.yaml    db / api / web / tools
+compose.yaml    db / s3 / api / web / tools
+scripts/        smoke.sh 端到端冒烟脚本
 Makefile        日常命令入口
 ```
 
@@ -35,11 +39,12 @@ Makefile        日常命令入口
 make build      # 构建 Node 22 镜像（首次）
 make install    # 在容器里安装依赖（首次，或依赖变更后）
 make up         # 启动 db + api + web
-make migrate    # 应用数据库 migration（首次，或 schema 变更后）
+make seed       # 应用 migration 并写入开发种子数据（首次；可重复执行）
 ```
 
 - 前端：http://localhost:3000
 - 后端：http://localhost:3001 （健康检查 `/health`，资源 `/clients`）
+- 对象存储：http://localhost:9090（S3Mock，浏览器预签名直传用）
 - 数据库：宿主机 `localhost:5433`（用户/密码/库名均为 `mimic`）。用 5433 是因为宿主机 5432 常被占用。
 
 ## 常用命令
@@ -51,20 +56,54 @@ make migrate    # 应用数据库 migration（首次，或 schema 变更后）
 | `make pnpm ARGS="add zod --filter api"` | 在容器里执行 pnpm |
 | `make sh` | 进入工具容器 shell |
 | `make psql` | 进入数据库 |
-| `make migrate` | 开发环境 migration（`prisma migrate dev`） |
+| `make seed` | `prisma migrate deploy` + 种子数据（可重复执行，会重置 Alice 的档案与申请） |
+| `make migrate` | 开发环境 `prisma migrate dev`（需要交互终端，见下方说明） |
+| `make test` | 单元测试（shared + api） |
+| `make smoke` | 重置种子后跑端到端冒烟（约 95 项断言，需先 `make up`） |
+| `make shared` | 改了 `packages/shared` 后重建并重启 api/web |
 | `make clean` | 删除所有容器与卷（**数据会丢**） |
 
-## API（阶段 0）
+## 开发账号
 
-| 方法 | 路径 | 说明 |
+密码均为 `Passw0rd!demo`（仅限本地开发，来自 `apps/api/prisma/seed.ts`）。
+
+| 账号 | 角色 | 说明 |
 |---|---|---|
-| POST | `/clients` | 新增客户；邮箱重复返回 409 |
-| GET | `/clients` | 客户列表 |
-| GET | `/clients/:id` | 单个客户；id 非 UUID 返回 400，不存在返回 404 |
-| PATCH | `/clients/:id` | 部分更新 |
-| DELETE | `/clients/:id` | 删除，返回 204 |
+| admin@mimic.test | 管理员 | 看到全部客户 |
+| broker1@mimic.test | 经纪人 | 名下 2 个客户（Alice、Sam） |
+| broker2@mimic.test | 经纪人 | 名下 1 个客户（Bob），用来验证数据隔离 |
+| sam@mimic.test | 客户 | 只能看到自己的档案，只读（可上传文档） |
+
+## 架构要点
+
+```
+浏览器 ──/api/*──▶ Next.js（读 httpOnly cookie，加 Authorization）──▶ NestJS ──▶ PostgreSQL
+   │                                                                      └─▶ 预签名 URL
+   └──────────────── 文件直传 PUT ────────────────▶ 对象存储（S3 兼容）◀──────┘
+```
+
+- 浏览器永远拿不到 JWT，也不直接访问 NestJS（因此 NestJS 没有开 CORS）。
+- 数据级权限只在一处实现：`apps/api/src/common/access.ts` 的 `clientScope()`；越权访问一律返回 404。
+- 金额一律是「整数分」；校验规则只写在 `packages/shared`。
+
+## API
+
+除 `/health`、`/auth/login`、`/auth/register` 外都需要 `Authorization: Bearer <jwt>`。
+
+| 资源 | 路径 | 角色限制 |
+|---|---|---|
+| 认证 | `POST /auth/login` `POST /auth/register`(仅得 BROKER) `GET /auth/me` | — |
+| 客户 | `/clients` `/clients/:id`（增删改查） | 写：ADMIN/BROKER |
+| 档案 | `/clients/:id/profile` · `/clients/:id/profile/{household,incomes,assets,liabilities}[/:itemId]` | 写：ADMIN/BROKER |
+| 申请 | `/clients/:id/applications` · `/applications/:id` · `POST /applications/:id/submit` | 写：ADMIN/BROKER |
+| 文档 | `POST /clients/:id/documents`(登记并取上传 URL) → 直传 → `POST /documents/:id/complete` · `GET /documents/:id/download-url` | 删除：ADMIN/BROKER |
+
+状态码约定：校验失败 400、未登录 401、角色不够 403、不存在或无权访问 404、邮箱重复/状态冲突 409、上传与声明不符 422。
 
 ## 注意
 
 - 修改 `tsconfig.json` 等配置后，watch 模式不会自动重载，需要 `docker compose restart api`（或 web）。
+- `prisma migrate dev` 遇到需要确认的警告时要求交互终端；没有终端时用 `prisma migrate diff ... --script` 生成 SQL 放进 `prisma/migrations/`，再 `make seed`（内含 `migrate deploy`）。
+- 本地对象存储 S3Mock 不校验预签名签名，所以文件大小/类型在「确认上传」时由 api 核对，而不是靠签名约束。
+- 改了 `packages/shared` 后要 `make shared`（它是编译到 `dist/` 再被引用的）。
 - `prisma` CLI 必须与 `@prisma/client` 同为 7.x。未加版本约束时 `pnpm add -D prisma` 会装到 8.x 预发布版，命令体系完全不同。

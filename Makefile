@@ -43,7 +43,7 @@ shared:          ## 重新构建共享包（改了 packages/shared 后执行，�
 test:            ## 单元测试（shared + api）
 	$(TOOLS) sh -c 'pnpm --filter @mimic/shared test && pnpm --filter api test'
 
-smoke:           ## 端到端冒烟（需要 make up && make seed）
+smoke: seed      ## 重置种子数据后跑端到端冒烟（需要 make up）
 	./scripts/smoke.sh
 
 clean:           ## 删除所有容器和卷（数据会丢！）

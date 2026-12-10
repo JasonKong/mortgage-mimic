@@ -33,6 +33,7 @@ expect_eq() {
 login() { call POST /auth/login "" "{\"email\":\"$1\",\"password\":\"$PASS\"}"; echo "$BODY_OUT" | json "d['accessToken']"; }
 
 echo "# 认证"
+call GET /health ""; expect "健康检查无需登录" 200
 call GET /clients "" ; expect "无 token 访问被拒" 401
 call POST /auth/login "" '{"email":"admin@mimic.test","password":"wrong-password"}'; expect "错误密码 401" 401
 call POST /auth/login "" '{"email":"nobody@mimic.test","password":"whatever12"}'; expect "不存在的账号 401" 401
