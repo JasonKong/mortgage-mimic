@@ -18,7 +18,19 @@ export const TRANSITIONS: Readonly<Record<ApplicationStatus, readonly Applicatio
   SETTLED: [],
 };
 
-export const canTransition = (from: ApplicationStatus, to: ApplicationStatus): boolean =>
+// 状态的中文名：界面、邮件、通知共用同一份
+export const APPLICATION_STATUS_LABELS: Readonly<Record<ApplicationStatus, string>> = {
+  DRAFT: '草稿',
+  SUBMITTED: '已提交',
+  DOCUMENT_REVIEW: '材料审核中',
+  SUBMITTED_TO_LENDER: '已递交放款机构',
+  CONDITIONALLY_APPROVED: '有条件批准',
+  APPROVED: '已批准',
+  DECLINED: '已拒绝',
+  SETTLED: '已放款',
+};
+
+export const canTransition =(from: ApplicationStatus, to: ApplicationStatus): boolean =>
   TRANSITIONS[from].includes(to);
 
 export const isTerminal = (status: ApplicationStatus): boolean => TRANSITIONS[status].length === 0;

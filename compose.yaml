@@ -17,6 +17,14 @@ x-node: &node
     S3_BUCKET: mimic-documents
     S3_ACCESS_KEY: dev
     S3_SECRET_KEY: dev-secret
+    # 任务队列与邮件（Redis、Mailpit 只在 Docker 内部网络使用）
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+    SMTP_HOST: mailpit
+    SMTP_PORT: "1025"
+    MAIL_FROM: mortgage-mimic <no-reply@mimic.test>
+    WEB_ORIGIN: http://localhost:3000     # 邀请邮件里的链接前缀
+    REMINDER_CRON: "* * * * *"           # 待办到期提醒的检查频率（开发环境每分钟）
   volumes: &node-volumes
     - .:/app
     - node_modules_root:/app/node_modules
@@ -51,6 +59,22 @@ services:
     ports: ["9090:9090"]
     volumes: [s3data:/data]
 
+  # 任务队列。不对宿主机发布端口（宿主机 6379 常被其他项目占用）
+  redis:
+    image: redis:7.4-alpine
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # 开发用邮件收件箱：api/worker 通过 SMTP 发信，在 http://localhost:8026 查看。
+  # 宿主机 8025/1025 被 rental-mimic 占用，所以界面映射到 8026。
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    ports: ["8026:8025"]
+
   # 一次性命令容器：make pnpm ARGS="..." / make sh
   tools:
     <<: *node
@@ -63,8 +87,21 @@ services:
     depends_on:
       db: { condition: service_healthy }
       s3: { condition: service_started }
+      redis: { condition: service_healthy }
     command: sh -c "pnpm --filter @mimic/shared build && pnpm --filter api dev"
     ports: ["3001:3001"]
+
+  # 与 api 同一份代码、独立进程：消费 Redis 队列里的后台任务。
+  # 直接运行 api 容器 watch 编译出的 dist（node --watch 在文件变化时自动重启）。
+  worker:
+    <<: *node
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      s3: { condition: service_started }
+      mailpit: { condition: service_started }
+      api: { condition: service_started }
+    command: sh -c "until [ -f apps/api/dist/src/worker/worker.main.js ]; do sleep 2; done; cd apps/api && node --watch --enable-source-maps dist/src/worker/worker.main.js"
 
   web:
     <<: *node
@@ -75,6 +112,7 @@ services:
 volumes:
   pgdata:
   s3data:
+  redisdata:
   pnpm_store:
   node_modules_root:
   node_modules_api:

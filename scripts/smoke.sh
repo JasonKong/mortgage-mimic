@@ -169,5 +169,156 @@ call GET "/documents/$DOC/download-url" "$B1"; expect "删除后无法下载 404
 
 # ==== MODULE ASSERTIONS ====
 
+# ---------------- 阶段 2 ----------------
+MAILPIT="${MAILPIT:-http://localhost:8026}"
+# wait_for "说明" 超时秒数 命令... ：轮询直到命令成功（worker 是异步的，结果不会立刻出现）
+wait_for() {
+  local desc="$1" limit="$2" cond="$3" i=0
+  total=$((total+1))
+  while [ "$i" -lt "$limit" ]; do
+    if eval "$cond" >/dev/null 2>&1; then echo "  ok   $desc (${i}s)"; return 0; fi
+    sleep 1; i=$((i+1))
+  done
+  echo "  FAIL $desc: ${limit}s 内没有出现"; fails=$((fails+1)); return 1
+}
+unread() { call GET /notifications/unread-count "$1"; echo "$BODY_OUT" | json "d['count']"; }
+mail_to() { curl -s "$MAILPIT/api/v1/search?query=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "to:$1")" ; }
+has_mail() { [ "$(mail_to "$1" | json "d['messages_count']")" != 0 ]; }
+
+echo "# 状态机与看板"
+call POST "/applications/$APP/transition" "$B1" '{"to":"APPROVED"}'; expect "不能跳过中间状态 409" 409
+call POST "/applications/$APP/transition" "$B1" '{"to":"DRAFT"}'; expect "不能回到草稿 400" 400
+call POST "/applications/$APP/transition" "$B1" '{"to":"NOPE"}'; expect "未知状态 400" 400
+call POST "/applications/$APP/transition" "$SAM" '{"to":"DOCUMENT_REVIEW"}'; expect "客户不能推进状态 403" 403
+call POST "/applications/$APP/transition" "$B2" '{"to":"DOCUMENT_REVIEW"}'; expect "其他经纪人推进 → 404" 404
+call POST "/applications/$SEEDAPP/transition" "$B1" '{"to":"DOCUMENT_REVIEW"}'; expect "草稿不能直接推进（必须走提交）400" 400
+B1_UNREAD0=$(unread "$B1")
+call POST "/applications/$APP/transition" "$ADMIN" '{"to":"DOCUMENT_REVIEW","note":"材料齐全，开始审核"}'; expect "管理员推进：SUBMITTED → DOCUMENT_REVIEW" 200
+expect_eq "状态已变更" "$(echo "$BODY_OUT" | json "d['status']")" DOCUMENT_REVIEW
+call GET /applications "$B1"; expect "看板列表" 200
+expect_eq "broker1 的看板包含该申请" "$(echo "$BODY_OUT" | json "any(a['id']=='$APP' for a in d)")" True
+expect_eq "看板项带客户名" "$(echo "$BODY_OUT" | json "[a['client']['name'] for a in d if a['id']=='$APP'][0]")" "Alice Anderson"
+call GET /applications "$B2"; expect_eq "broker2 的看板看不到别人的申请" "$(echo "$BODY_OUT" | json "any(a['id']=='$APP' for a in d)")" False
+call GET "/applications?status=DOCUMENT_REVIEW" "$B1"; expect_eq "按状态筛选" "$(echo "$BODY_OUT" | json "all(a['status']=='DOCUMENT_REVIEW' for a in d) and len(d)>=1")" True
+call GET "/applications?q=alice" "$B1"; expect_eq "按客户名筛选（不区分大小写）" "$(echo "$BODY_OUT" | json "len(d)>=1 and all('alice' in a['client']['name'].lower() for a in d)")" True
+call GET "/applications?q=zzzz-nobody" "$B1"; expect_eq "无匹配返回空" "$(echo "$BODY_OUT" | json "len(d)")" 0
+call GET "/applications?status=BOGUS" "$B1"; expect "筛选参数非法 400" 400
+call GET /applications "$SAM"; expect "客户也能看到自己的申请列表" 200
+expect_eq "客户看不到别人的申请" "$(echo "$BODY_OUT" | json "any(a['id']=='$APP' for a in d)")" False
+call POST "/applications/$APP/transition" "$B1" '{"to":"SUBMITTED_TO_LENDER"}'; expect "DOCUMENT_REVIEW → SUBMITTED_TO_LENDER" 200
+call POST "/applications/$APP/transition" "$B1" '{"to":"CONDITIONALLY_APPROVED"}'; expect "→ CONDITIONALLY_APPROVED" 200
+call POST "/applications/$APP/transition" "$B1" '{"to":"SETTLED"}'; expect "有条件批准不能直接放款 409" 409
+call POST "/applications/$APP/transition" "$B1" '{"to":"APPROVED"}'; expect "→ APPROVED" 200
+call POST "/applications/$APP/transition" "$B1" '{"to":"SETTLED"}'; expect "→ SETTLED" 200
+call POST "/applications/$APP/transition" "$B1" '{"to":"DECLINED"}'; expect "终态不能再流转 409" 409
+
+echo "# 审计日志"
+call GET "/applications/$APP/history" "$B1"; expect "申请时间线" 200
+expect_eq "时间线包含全部 6 次状态变化" "$(echo "$BODY_OUT" | json "len([e for e in d if e['action'] in ('application.submit','application.transition')])")" 6
+expect_eq "时间线记录了操作人姓名" "$(echo "$BODY_OUT" | json "[e['actorName'] for e in d if e['after'] and e['after'].get('status')=='DOCUMENT_REVIEW'][0]")" "$(call GET /auth/me "$ADMIN"; echo "$BODY_OUT" | json "d['name']")"
+expect_eq "记录了变更前后的状态" "$(echo "$BODY_OUT" | json "[(e['before']['status'],e['after']['status']) for e in d if e['after'] and e['after'].get('status')=='DOCUMENT_REVIEW'][0]")" "('SUBMITTED', 'DOCUMENT_REVIEW')"
+expect_eq "记录了备注" "$(echo "$BODY_OUT" | json "[e['meta']['note'] for e in d if e['after'] and e['after'].get('status')=='DOCUMENT_REVIEW'][0]")" "材料齐全，开始审核"
+expect_eq "被拒绝的非法流转没有留下审计记录" "$(echo "$BODY_OUT" | json "len([e for e in d if e['action']=='application.transition' and e['after']['status'] in ('DRAFT','DECLINED')])")" 0
+call GET "/applications/$APP/history" "$B2"; expect "其他经纪人读时间线 → 404" 404
+call GET "/applications/$APP/history" "$SAM"; expect "客户不能读审计 403" 403
+call GET "/clients/$ALICE/audit" "$B1"; expect "客户维度审计" 200
+expect_eq "审计里包含 Phase 1 的写操作（档案/文档）" "$(echo "$BODY_OUT" | json "all(k in [e['action'] for e in d] for k in ['profile.create','document.create','document.complete'])")" True
+expect_eq "审计里不含密码哈希" "$(echo "$BODY_OUT" | grep -c passwordHash)" 0
+call GET "/clients/$ALICE/audit" "$B2"; expect "其他经纪人读客户审计 → 404" 404
+call POST /auth/login "" '{"email":"admin@mimic.test","password":"wrong-password"}'
+call POST /auth/login "" '{"email":"nobody@mimic.test","password":"whatever12"}'
+DB_EXEC=(docker compose exec -T db psql -U mimic -d mimic -At)
+expect_eq "登录失败也被记录" "$("${DB_EXEC[@]}" -c "select count(*)>0 from audit_events where action='auth.login_failed'")" t
+expect_eq "登录失败的审计不含密码" "$("${DB_EXEC[@]}" -c "select count(*) from audit_events where meta::text ilike '%wrong-password%' or meta::text ilike '%whatever12%'")" 0
+for stmt in "update audit_events set action='x'" "delete from audit_events" "truncate audit_events"; do
+  OUT=$("${DB_EXEC[@]}" -c "$stmt" 2>&1 || true); total=$((total+1))
+  case "$OUT" in *append-only*) echo "  ok   数据库拒绝: $stmt";; *) echo "  FAIL 数据库没有拒绝: $stmt → $OUT"; fails=$((fails+1));; esac
+done
+
+echo "# 异步任务：通知与邮件（worker）"
+call GET "/clients/$ALICE" "$B1"; ALICE_EMAIL=$(echo "$BODY_OUT" | json "d['email']")
+wait_for "broker 收到状态变更的站内通知" 20 '[ "$(unread "$B1")" -gt "$B1_UNREAD0" ]'
+call GET /notifications "$B1"; expect "通知列表" 200
+expect_eq "通知内容包含状态名" "$(echo "$BODY_OUT" | json "any('材料审核中' in n['title'] for n in d)")" True
+NID=$(echo "$BODY_OUT" | json "[n['id'] for n in d if n['readAt'] is None][0]")
+wait_for "客户邮箱收到状态变更邮件（Mailpit）" 20 'has_mail "$ALICE_EMAIL"'
+call POST "/notifications/$NID/read" "$B2"; expect "不能标记别人的通知 → 404" 404
+call POST "/notifications/$NID/read" "$B1"; expect "标记已读" 204
+call POST /notifications/read-all "$B1"; expect "全部已读" 204
+expect_eq "未读数归零" "$(unread "$B1")" 0
+
+echo "# 异步任务：文档处理"
+sha() { printf '%s' "$1" | python3 -c "import sys,hashlib;print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())"; }
+upload_doc() { # upload_doc 内容 类型 → 设置 UDOC
+  local content="$1" type="$2"
+  call POST "/clients/$ALICE/documents" "$B1" "{\"kind\":\"OTHER\",\"filename\":\"p.bin\",\"contentType\":\"$type\",\"sizeBytes\":${#content}}"
+  UDOC=$(echo "$BODY_OUT" | json "d['document']['id']")
+  curl -s -o /dev/null -X PUT "$(echo "$BODY_OUT" | json "d['upload']['url']")" -H "Content-Type: $type" --data-binary "$content"
+  call POST "/documents/$UDOC/complete" "$B1"
+}
+doc_field() { call GET "/clients/$ALICE/documents" "$B1"; echo "$BODY_OUT" | json "[x['$2'] for x in d if x['id']=='$1'][0]"; }
+GOOD="%PDF-1.7 real pdf body"; upload_doc "$GOOD" application/pdf; GOODDOC=$UDOC; expect "上传真实 PDF 并确认" 200
+wait_for "后台算出 sha256" 20 '[ "$(doc_field "$GOODDOC" sha256)" != None ]'
+expect_eq "sha256 正确" "$(doc_field "$GOODDOC" sha256)" "$(sha "$GOOD")"
+expect_eq "文件头与声明类型一致 → contentVerified" "$(doc_field "$GOODDOC" contentVerified)" True
+FAKE="MZ-not-really-a-pdf!!"; upload_doc "$FAKE" application/pdf; FAKEDOC=$UDOC; expect "声明 PDF 但内容不是（大小/类型头都对）能通过确认" 200
+wait_for "伪造文件也被处理" 20 '[ "$(doc_field "$FAKEDOC" sha256)" != None ]'
+expect_eq "文件头不符 → contentVerified=false" "$(doc_field "$FAKEDOC" contentVerified)" False
+call DELETE "/documents/$GOODDOC" "$B1"; call DELETE "/documents/$FAKEDOC" "$B1"
+
+echo "# 备注与待办"
+call POST "/clients/$ALICE/notes" "$B1" '{"body":"客户倾向浮动利率"}'; expect "添加内部备注" 201
+call POST "/clients/$ALICE/notes" "$B1" '{"body":""}'; expect "空备注 400" 400
+call POST "/clients/$ALICE/notes" "$SAM" '{"body":"x"}'; expect "客户不能写备注 403" 403
+call POST "/clients/$ALICE/notes" "$B2" '{"body":"x"}'; expect "其他经纪人写备注 → 404" 404
+call GET "/clients/$ALICE/notes" "$B1"; expect "备注列表" 200
+expect_eq "备注带作者名" "$(echo "$BODY_OUT" | json "d[0]['authorName']")" "$(call GET /auth/me "$B1"; echo "$BODY_OUT" | json "d['name']")"
+call GET "/clients/$SAMC/notes" "$SAM"; expect "客户看不到内部备注 403" 403
+PAST=$(python3 -c "import datetime;print((datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(minutes=5)).strftime('%Y-%m-%dT%H:%M:%S.000Z'))")
+FUTURE=$(python3 -c "import datetime;print((datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(days=3)).strftime('%Y-%m-%dT%H:%M:%S.000Z'))")
+call POST "/clients/$ALICE/tasks" "$B1" '{"title":"x","dueAt":"tomorrow"}'; expect "dueAt 格式非法 400" 400
+call POST "/clients/$ALICE/tasks" "$B1" "{\"title\":\"催收工资单\",\"dueAt\":\"$PAST\"}"; expect "创建已到期的待办" 201; T1=$(echo "$BODY_OUT" | json "d['id']")
+call POST "/clients/$ALICE/tasks" "$B1" "{\"title\":\"回访\",\"dueAt\":\"$FUTURE\"}"; expect "创建未到期的待办" 201; T2=$(echo "$BODY_OUT" | json "d['id']")
+call POST "/clients/$ALICE/tasks" "$SAM" '{"title":"x"}'; expect "客户不能建待办 403" 403
+call GET /tasks "$B1"; expect "我的待办" 200
+expect_eq "待办里有这两条" "$(echo "$BODY_OUT" | json "all(k in [t['id'] for t in d] for k in ['$T1','$T2'])")" True
+call GET /tasks "$B2"; expect_eq "其他经纪人看不到" "$(echo "$BODY_OUT" | json "any(t['id']=='$T1' for t in d)")" False
+call PATCH "/tasks/$T1" "$B2" '{"done":true}'; expect "其他经纪人改待办 → 404" 404
+B1_UNREAD1=$(unread "$B1")
+wait_for "定时任务为到期待办发出提醒（每分钟扫描一次）" 90 '[ "$(unread "$B1")" -gt "$B1_UNREAD1" ]'
+call GET /notifications "$B1"
+expect_eq "提醒的是到期的那条，不是未到期的" "$(echo "$BODY_OUT" | json "any('催收工资单' in n['title'] for n in d) and not any('回访' in n['title'] for n in d)")" True
+# 通知跨次运行会累积，所以比较「首次提醒后」与「再等一个扫描周期后」的数量
+REM_BEFORE=$(call GET /notifications "$B1"; echo "$BODY_OUT" | json "len([n for n in d if '催收工资单' in n['title']])")
+sleep 65; expect_eq "同一待办不会重复提醒" "$(call GET /notifications "$B1"; echo "$BODY_OUT" | json "len([n for n in d if '催收工资单' in n['title']])")" "$REM_BEFORE"
+call PATCH "/tasks/$T1" "$B1" '{"done":true}'; expect "完成待办" 200
+expect_eq "doneAt 已设置" "$(echo "$BODY_OUT" | json "d['doneAt'] is not None")" True
+call PATCH "/tasks/$T1" "$B1" '{"done":false}'; expect "重新打开" 200
+call DELETE "/tasks/$T1" "$B1"; expect "删除待办" 204
+call DELETE "/tasks/$T2" "$B1"; expect "删除待办 2" 204
+
+echo "# 邀请客户开通登录"
+INV_EMAIL="invitee-$(date +%s)@example.test"
+call POST /clients "$B1" "{\"name\":\"Ivy Invitee\",\"email\":\"$INV_EMAIL\"}"; IVY=$(echo "$BODY_OUT" | json "d['id']")
+call POST "/clients/$IVY/invite" "$SAM"; expect "客户不能发邀请 403" 403
+call POST "/clients/$IVY/invite" "$B2"; expect "其他经纪人发邀请 → 404" 404
+call POST "/clients/$IVY/invite" "$B1"; expect "发送邀请" 200
+wait_for "邀请邮件送达 Mailpit" 20 'has_mail "$INV_EMAIL"'
+MSG=$(mail_to "$INV_EMAIL" | json "d['messages'][0]['ID']")
+TOKEN=$(curl -s "$MAILPIT/api/v1/message/$MSG" | json "__import__('re').search(r'token=([A-Za-z0-9_-]+)', d['Text']).group(1)")
+expect_eq "邮件里有链接令牌" "$([ ${#TOKEN} -ge 20 ] && echo yes)" yes
+expect_eq "库里只存哈希、不存原始令牌" "$("${DB_EXEC[@]}" -c "select count(*) from invitations where \"tokenHash\"='$TOKEN'")" 0
+call POST /auth/accept-invite "" '{"token":"not-a-real-token-not-a-real-token","password":"Passw0rd!new"}'; expect "无效令牌 401" 401
+call POST /auth/accept-invite "" "{\"token\":\"$TOKEN\",\"password\":\"short\"}"; expect "密码太短 400" 400
+call POST /auth/accept-invite "" "{\"token\":\"$TOKEN\",\"password\":\"Passw0rd!new\"}"; expect "凭令牌开通账号" 200
+IVY_TOKEN=$(echo "$BODY_OUT" | json "d['accessToken']")
+expect_eq "新账号角色是 CLIENT" "$(echo "$BODY_OUT" | json "d['user']['role']")" CLIENT
+call GET /clients "$IVY_TOKEN"; expect_eq "新客户只看到自己的档案" "$(echo "$BODY_OUT" | json "[c['id'] for c in d]")" "['$IVY']"
+call GET "/clients/$ALICE" "$IVY_TOKEN"; expect "新客户看不到别人 → 404" 404
+call POST /auth/accept-invite "" "{\"token\":\"$TOKEN\",\"password\":\"Passw0rd!new\"}"; expect "令牌只能用一次 401" 401
+call POST "/clients/$IVY/invite" "$B1"; expect "已开通的客户不能重复邀请 409" 409
+call DELETE "/clients/$IVY" "$B1"; expect "清理测试客户" 204
+expect_eq "删除客户后审计记录仍在" "$("${DB_EXEC[@]}" -c "select count(*)>0 from audit_events where \"clientId\"='$IVY' and action='client.create'")" t
+
 echo
 if [ "$fails" -eq 0 ]; then echo "ALL PASSED ($total checks)"; else echo "$fails of $total FAILED"; exit 1; fi

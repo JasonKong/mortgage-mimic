@@ -41,6 +41,8 @@ async function main() {
     prisma.asset.deleteMany({ where }),
     prisma.liability.deleteMany({ where }),
     prisma.application.deleteMany({ where }),
+    prisma.note.deleteMany({ where }),
+    prisma.task.deleteMany({ where }),
     prisma.householdMember.create({ data: { clientId: alice.id, name: 'Adam Anderson', relationship: 'SPOUSE' } }),
     prisma.householdMember.create({
       data: {

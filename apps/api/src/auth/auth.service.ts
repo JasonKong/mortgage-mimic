@@ -1,6 +1,7 @@
 import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import type { AuthUser, LoginInput, RegisterInput } from '@mimic/shared';
+import { AuditService } from '../audit/audit.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { hashPassword, verifyPassword } from './password';
 
@@ -12,31 +13,45 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
+    private readonly audit: AuditService,
   ) {}
 
-  // 自助注册只能得到 BROKER 角色。ADMIN 通过 seed 创建；CLIENT 账号后续由经纪人邀请（阶段 2+）。
+  // 自助注册只能得到 BROKER 角色。ADMIN 通过 seed 创建；CLIENT 账号通过「邀请」开通。
   async register(input: RegisterInput) {
-    const exists = await this.prisma.user.findUnique({ where: { email: input.email.toLowerCase() } });
+    const email = input.email.toLowerCase();
+    const exists = await this.prisma.user.findUnique({ where: { email } });
     if (exists) throw new ConflictException('Email already registered');
-    const user = await this.prisma.user.create({
-      data: {
-        email: input.email.toLowerCase(),
-        name: input.name,
-        role: 'BROKER',
-        passwordHash: await hashPassword(input.password),
-      },
+    const passwordHash = await hashPassword(input.password);
+    const user = await this.audit.run(async (tx, log) => {
+      const u = await tx.user.create({ data: { email, name: input.name, role: 'BROKER', passwordHash } });
+      // 不把 passwordHash 写进审计快照
+      await log({
+        actorId: u.id, action: 'user.register', entityType: 'User', entityId: u.id,
+        after: { id: u.id, email: u.email, name: u.name, role: u.role },
+      });
+      return u;
     });
     return this.issue(user);
   }
 
   async login(input: LoginInput) {
-    const user = await this.prisma.user.findUnique({ where: { email: input.email.toLowerCase() } });
+    const email = input.email.toLowerCase();
+    const user = await this.prisma.user.findUnique({ where: { email } });
     const ok = await verifyPassword(input.password, user?.passwordHash ?? DUMMY_HASH);
-    if (!user || !ok) throw new UnauthorizedException('Invalid email or password');
+    if (!user || !ok) {
+      await this.audit.write(this.prisma, {
+        actorId: user?.id ?? null, action: 'auth.login_failed', entityType: 'User',
+        entityId: user?.id ?? null, meta: { email },
+      });
+      throw new UnauthorizedException('Invalid email or password');
+    }
+    await this.audit.write(this.prisma, {
+      actorId: user.id, action: 'auth.login', entityType: 'User', entityId: user.id,
+    });
     return this.issue(user);
   }
 
-  private async issue(user: { id: string; email: string; name: string; role: AuthUser['role'] }) {
+  async issue(user: { id: string; email: string; name: string; role: AuthUser['role'] }) {
     const accessToken = await this.jwt.signAsync({ sub: user.id, role: user.role });
     const profile: AuthUser = { id: user.id, email: user.email, name: user.name, role: user.role };
     return { accessToken, user: profile };

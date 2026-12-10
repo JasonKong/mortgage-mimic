@@ -3,6 +3,7 @@ import {
   assetSchema, householdMemberSchema, incomeSchema, liabilitySchema, type AuthUser,
 } from '@mimic/shared';
 import type { ZodObject, ZodType } from 'zod';
+import { AuditService, Tx } from '../audit/audit.service';
 import { parseOrThrow } from '../common/zod.pipe';
 import { ClientsService } from '../clients/clients.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -12,14 +13,15 @@ import { PrismaService } from '../prisma/prisma.service';
 const KINDS = {
   household: {
     model: 'householdMember',
+    entity: 'HouseholdMember',
     schema: householdMemberSchema,
     // Prisma 的 @db.Date 字段需要 Date 对象，而 API 传的是 'YYYY-MM-DD' 字符串
     prepare: (d: Record<string, unknown>) =>
       typeof d.dateOfBirth === 'string' ? { ...d, dateOfBirth: new Date(d.dateOfBirth) } : d,
   },
-  incomes: { model: 'income', schema: incomeSchema },
-  assets: { model: 'asset', schema: assetSchema },
-  liabilities: { model: 'liability', schema: liabilitySchema },
+  incomes: { model: 'income', entity: 'Income', schema: incomeSchema },
+  assets: { model: 'asset', entity: 'Asset', schema: assetSchema },
+  liabilities: { model: 'liability', entity: 'Liability', schema: liabilitySchema },
 } as const;
 
 export type ProfileKind = keyof typeof KINDS;
@@ -28,8 +30,8 @@ export const PROFILE_KINDS = Object.keys(KINDS) as ProfileKind[];
 interface Delegate {
   findMany(args: object): Promise<unknown[]>;
   findFirst(args: object): Promise<unknown | null>;
-  create(args: object): Promise<unknown>;
-  update(args: object): Promise<unknown>;
+  create(args: object): Promise<{ id: string }>;
+  update(args: object): Promise<{ id: string }>;
   delete(args: object): Promise<unknown>;
 }
 
@@ -38,10 +40,12 @@ export class ProfileService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly clients: ClientsService,
+    private readonly audit: AuditService,
   ) {}
 
-  private delegate(kind: ProfileKind): Delegate {
-    return this.prisma[KINDS[kind].model] as unknown as Delegate;
+  /** db 可以是普通 PrismaService，也可以是事务里的 tx，所以写操作能和审计放进同一个事务 */
+  private delegate(db: PrismaService | Tx, kind: ProfileKind): Delegate {
+    return (db as unknown as Record<string, Delegate>)[KINDS[kind].model];
   }
 
   private prepare(kind: ProfileKind, data: Record<string, unknown>) {
@@ -53,42 +57,62 @@ export class ProfileService {
   async getAll(user: AuthUser, clientId: string) {
     await this.clients.getAccessible(user, clientId);
     const [household, incomes, assets, liabilities] = await Promise.all(
-      PROFILE_KINDS.map((k) => this.delegate(k).findMany({ where: { clientId }, orderBy: { id: 'asc' } })),
+      PROFILE_KINDS.map((k) => this.delegate(this.prisma, k).findMany({ where: { clientId }, orderBy: { id: 'asc' } })),
     );
     return { household, incomes, assets, liabilities };
   }
 
   async list(user: AuthUser, clientId: string, kind: ProfileKind) {
     await this.clients.getAccessible(user, clientId);
-    return this.delegate(kind).findMany({ where: { clientId }, orderBy: { id: 'asc' } });
+    return this.delegate(this.prisma, kind).findMany({ where: { clientId }, orderBy: { id: 'asc' } });
   }
 
   async create(user: AuthUser, clientId: string, kind: ProfileKind, body: unknown) {
     await this.clients.getAccessible(user, clientId);
     const schema = KINDS[kind].schema as unknown as ZodType<Record<string, unknown>>;
     const data = parseOrThrow(schema, body);
-    return this.delegate(kind).create({ data: { ...this.prepare(kind, data), clientId } });
+    return this.audit.run(async (tx, log) => {
+      const item = await this.delegate(tx, kind).create({ data: { ...this.prepare(kind, data), clientId } });
+      await log({
+        actorId: user.id, action: 'profile.create', entityType: KINDS[kind].entity,
+        entityId: item.id, clientId, after: item, meta: { kind },
+      });
+      return item;
+    });
   }
 
   async update(user: AuthUser, clientId: string, kind: ProfileKind, itemId: string, body: unknown) {
     await this.clients.getAccessible(user, clientId);
-    await this.getItem(kind, clientId, itemId);
+    const before = await this.getItem(kind, clientId, itemId);
     // PATCH 只改请求里出现的字段（partial 之后 zod 的 default 不能把没传的字段重置掉）
     const schema = (KINDS[kind].schema as unknown as ZodObject).partial() as unknown as ZodType<Record<string, unknown>>;
     const parsed = parseOrThrow(schema, body);
     const present = Object.fromEntries(Object.entries(parsed).filter(([k]) => k in (body as object)));
-    return this.delegate(kind).update({ where: { id: itemId }, data: this.prepare(kind, present) });
+    return this.audit.run(async (tx, log) => {
+      const after = await this.delegate(tx, kind).update({ where: { id: itemId }, data: this.prepare(kind, present) });
+      await log({
+        actorId: user.id, action: 'profile.update', entityType: KINDS[kind].entity,
+        entityId: itemId, clientId, before, after, meta: { kind },
+      });
+      return after;
+    });
   }
 
   async remove(user: AuthUser, clientId: string, kind: ProfileKind, itemId: string) {
     await this.clients.getAccessible(user, clientId);
-    await this.getItem(kind, clientId, itemId);
-    await this.delegate(kind).delete({ where: { id: itemId } });
+    const before = await this.getItem(kind, clientId, itemId);
+    await this.audit.run(async (tx, log) => {
+      await this.delegate(tx, kind).delete({ where: { id: itemId } });
+      await log({
+        actorId: user.id, action: 'profile.delete', entityType: KINDS[kind].entity,
+        entityId: itemId, clientId, before, meta: { kind },
+      });
+    });
   }
 
   // 条目必须属于该客户，否则 404（防止用别的客户的 itemId 越权）
   private async getItem(kind: ProfileKind, clientId: string, itemId: string) {
-    const item = await this.delegate(kind).findFirst({ where: { id: itemId, clientId } });
+    const item = await this.delegate(this.prisma, kind).findFirst({ where: { id: itemId, clientId } });
     if (!item) throw new NotFoundException(`${kind} item ${itemId} not found`);
     return item;
   }

@@ -1,4 +1,5 @@
 import { GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client, DeleteObjectCommand } from '@aws-sdk/client-s3';
+import { createHash } from 'node:crypto';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { Injectable } from '@nestjs/common';
 
@@ -55,6 +56,18 @@ export class StorageService {
       if (status === 404) return null;
       throw e;
     }
+  }
+
+  /** 流式读取对象：计算 sha256，并保留文件开头 16 字节用于类型校验（不把整个文件读进内存） */
+  async digest(key: string): Promise<{ sha256: string; head: Buffer }> {
+    const r = await this.internal.send(new GetObjectCommand({ Bucket: this.bucket, Key: key }));
+    const hash = createHash('sha256');
+    let head = Buffer.alloc(0);
+    for await (const chunk of r.Body as AsyncIterable<Buffer>) {
+      hash.update(chunk);
+      if (head.length < 16) head = Buffer.concat([head, chunk]).subarray(0, 16);
+    }
+    return { sha256: hash.digest('hex'), head };
   }
 
   async delete(key: string): Promise<void> {

@@ -7,10 +7,13 @@ import { PrismaModule } from './prisma/prisma.module';
 import { ProfileModule } from './profile/profile.module';
 import { DocumentsModule } from './documents/documents.module';
 import { StorageModule } from './storage/storage.module';
+import { AuditModule } from './audit/audit.module';
+import { JobsModule } from './jobs/jobs.module';
+import { WorkspaceModule } from './workspace/workspace.module';
 
 @Module({
   imports: [
-    PrismaModule, StorageModule, AuthModule, ClientsModule, ProfileModule, ApplicationsModule, DocumentsModule,
+    PrismaModule, AuditModule, JobsModule, StorageModule, AuthModule, ClientsModule, ProfileModule, ApplicationsModule, DocumentsModule, WorkspaceModule,
   ],
   controllers: [HealthController],
 })

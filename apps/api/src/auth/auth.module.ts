@@ -12,6 +12,7 @@ if (!secret || secret.length < 16) throw new Error('JWT_SECRET must be set (at l
 @Module({
   imports: [JwtModule.register({ global: true, secret, signOptions: { expiresIn: '1h' } })],
   controllers: [AuthController],
+  exports: [AuthService],
   providers: [
     AuthService,
     // 全局守卫按声明顺序执行：先认证，再检查角色

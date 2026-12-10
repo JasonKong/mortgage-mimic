@@ -1,12 +1,16 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import type { AuthUser, ClientCreateInput, ClientUpdateInput } from '@mimic/shared';
+import { AuditService } from '../audit/audit.service';
 import { Prisma } from '../generated/prisma/client';
 import { clientScope } from '../common/access';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class ClientsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly audit: AuditService,
+  ) {}
 
   /**
    * 取得「当前用户有权访问」的客户，否则 404。
@@ -27,7 +31,16 @@ export class ClientsService {
       brokerId = broker.id;
     }
     const { brokerId: _ignored, ...data } = dto;
-    return this.prisma.client.create({ data: { ...data, brokerId } }).catch(this.mapError);
+    return this.audit
+      .run(async (tx, log) => {
+        const client = await tx.client.create({ data: { ...data, brokerId } });
+        await log({
+          actorId: user.id, action: 'client.create', entityType: 'Client',
+          entityId: client.id, clientId: client.id, after: client,
+        });
+        return client;
+      })
+      .catch(this.mapError);
   }
 
   findAll(user: AuthUser) {
@@ -39,14 +52,30 @@ export class ClientsService {
   }
 
   async update(user: AuthUser, id: string, dto: ClientUpdateInput) {
-    await this.getAccessible(user, id);
-    return this.prisma.client.update({ where: { id }, data: dto }).catch(this.mapError);
+    const before = await this.getAccessible(user, id);
+    return this.audit
+      .run(async (tx, log) => {
+        const after = await tx.client.update({ where: { id }, data: dto });
+        await log({
+          actorId: user.id, action: 'client.update', entityType: 'Client',
+          entityId: id, clientId: id, before, after,
+        });
+        return after;
+      })
+      .catch(this.mapError);
   }
 
   async remove(user: AuthUser, id: string) {
-    await this.getAccessible(user, id);
-    // 档案、申请、文档记录随之级联删除（对象存储里的文件暂不清理，见阶段 1 报告「已知限制」）
-    await this.prisma.client.delete({ where: { id } });
+    const before = await this.getAccessible(user, id);
+    // 档案、申请、文档记录随之级联删除（对象存储里的文件暂不清理，见阶段 1 报告「已知限制」）。
+    // 审计记录不会被级联删除：它没有外键，并且数据库触发器禁止删除。
+    await this.audit.run(async (tx, log) => {
+      await tx.client.delete({ where: { id } });
+      await log({
+        actorId: user.id, action: 'client.delete', entityType: 'Client',
+        entityId: id, clientId: id, before,
+      });
+    });
   }
 
   private mapError = (e: unknown): never => {
