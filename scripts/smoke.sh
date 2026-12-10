@@ -74,6 +74,58 @@ call PATCH "/clients/$SMOKE" "$B1" '{"phone":"022 999 999"}'; expect "更新" 20
 call DELETE "/clients/$SMOKE" "$B1"; expect "删除" 204
 call GET "/clients/$SMOKE" "$B1"; expect "删除后 404" 404
 
+echo "# 客户档案"
+call GET "/clients/$ALICE/profile" "$B1"; expect "读取完整档案" 200
+expect_eq "household 条数" "$(echo "$BODY_OUT" | json "len(d['household'])")" 2
+expect_eq "incomes 条数" "$(echo "$BODY_OUT" | json "len(d['incomes'])")" 1
+call GET "/clients/$ALICE/profile" "$B2"; expect "其他经纪人读档案 → 404" 404
+call GET "/clients/$ALICE/profile" "$SAM"; expect "其他客户读档案 → 404" 404
+call GET /clients "$SAM"; SAMC=$(echo "$BODY_OUT" | json "d[0]['id']")
+call GET "/clients/$SAMC/profile" "$SAM"; expect "客户读自己的档案" 200
+call GET "/clients/$ALICE/profile/nonsense" "$B1"; expect "未知档案类型 404" 404
+call POST "/clients/$ALICE/profile/incomes" "$B1" '{"type":"RENTAL","description":"Flat","amountCents":120000,"frequency":"MONTHLY"}'
+expect "新增收入" 201; INC=$(echo "$BODY_OUT" | json "d['id']")
+call POST "/clients/$ALICE/profile/incomes" "$B1" '{"type":"RENTAL","description":"Flat","amountCents":1.5,"frequency":"MONTHLY"}'; expect "金额非整数 400" 400
+call POST "/clients/$ALICE/profile/incomes" "$B1" '{"type":"LOTTERY","description":"x","amountCents":1,"frequency":"MONTHLY"}'; expect "枚举非法 400" 400
+call POST "/clients/$ALICE/profile/incomes" "$SAM" '{"type":"RENTAL","description":"x","amountCents":1,"frequency":"MONTHLY"}'; expect "客户不能写档案 403" 403
+call POST "/clients/$ALICE/profile/incomes" "$B2" '{"type":"RENTAL","description":"x","amountCents":1,"frequency":"MONTHLY"}'; expect "其他经纪人写档案 404" 404
+call PATCH "/clients/$ALICE/profile/incomes/$INC" "$B1" '{"amountCents":130000}'; expect "部分更新收入" 200
+expect_eq "只改了金额，描述不变" "$(echo "$BODY_OUT" | json "d['description']")" Flat
+call PATCH "/clients/$BOB/profile/incomes/$INC" "$B2" '{"amountCents":1}'; expect "用别的客户的 itemId 越权 → 404" 404
+call GET "/clients/$ALICE/profile/household" "$B1"; AMY=$(echo "$BODY_OUT" | json "[h['id'] for h in d if h['name']=='Amy Anderson'][0]")
+call PATCH "/clients/$ALICE/profile/household/$AMY" "$B1" '{"name":"Amy A."}'; expect "更新家庭成员" 200
+expect_eq "未传的 isDependant 没被默认值重置" "$(echo "$BODY_OUT" | json "d['isDependant']")" True
+call POST "/clients/$ALICE/profile/household" "$B1" '{"name":"Pat","relationship":"PARENT","dateOfBirth":"1960-02-03"}'
+expect "新增家庭成员（带日期）" 201; PAT=$(echo "$BODY_OUT" | json "d['id']")
+expect_eq "isDependant 缺省为 false" "$(echo "$BODY_OUT" | json "d['isDependant']")" False
+call POST "/clients/$ALICE/profile/household" "$B1" '{"name":"Bad","relationship":"PARENT","dateOfBirth":"not-a-date"}'; expect "日期非法 400" 400
+call DELETE "/clients/$ALICE/profile/household/$PAT" "$B1"; expect "删除家庭成员" 204
+call DELETE "/clients/$ALICE/profile/incomes/$INC" "$B1"; expect "删除收入" 204
+
+echo "# 贷款申请"
+call GET "/clients/$ALICE/applications" "$B1"; expect "列出申请" 200
+SEEDAPP=$(echo "$BODY_OUT" | json "d[0]['id']")
+call GET "/applications/$SEEDAPP" "$B2"; expect "其他经纪人读申请 → 404" 404
+call GET "/applications/$SEEDAPP" "$SAM"; expect "其他客户读申请 → 404" 404
+call POST "/clients/$ALICE/applications" "$SAM" '{}'; expect "客户不能建申请 403" 403
+call POST "/clients/$ALICE/applications" "$B2" '{}'; expect "其他经纪人建申请 404" 404
+call POST "/clients/$ALICE/applications" "$B1" '{}'; expect "新建空草稿" 201; APP=$(echo "$BODY_OUT" | json "d['id']")
+expect_eq "状态为 DRAFT" "$(echo "$BODY_OUT" | json "d['status']")" DRAFT
+call PATCH "/applications/$APP" "$B1" '{"purpose":"PURCHASE","termYears":0}'; expect "草稿里的非法值也拦截 400" 400
+call PATCH "/applications/$APP" "$B1" '{"purpose":"PURCHASE","propertyAddress":"2 Test Rd","propertyValueCents":80000000}'; expect "保存部分草稿" 200
+call POST "/applications/$APP/submit" "$B1"; expect "字段不全不能提交 400" 400
+call PATCH "/applications/$APP" "$B1" '{"loanAmountCents":90000000,"termYears":30}'; expect "继续补充草稿" 200
+call POST "/applications/$APP/submit" "$B1"; expect "贷款额超过房价不能提交 400" 400
+call PATCH "/applications/$APP" "$B1" '{"loanAmountCents":60000000}'; expect "修正贷款额" 200
+call POST "/applications/$APP/submit" "$B2"; expect "其他经纪人提交 → 404" 404
+call POST "/applications/$APP/submit" "$B1"; expect "完整草稿可提交" 200
+expect_eq "状态为 SUBMITTED" "$(echo "$BODY_OUT" | json "d['status']")" SUBMITTED
+call PATCH "/applications/$APP" "$B1" '{"notes":"x"}'; expect "提交后不能修改 409" 409
+call POST "/applications/$APP/submit" "$B1"; expect "不能重复提交 409" 409
+call DELETE "/applications/$APP" "$B1"; expect "已提交的不能删除 409" 409
+call POST "/clients/$ALICE/applications" "$B1" '{"notes":"temp"}'; TMP=$(echo "$BODY_OUT" | json "d['id']")
+call DELETE "/applications/$TMP" "$B1"; expect "删除草稿" 204
+
 # ==== MODULE ASSERTIONS ====
 
 echo
