@@ -8,9 +8,9 @@ x-node: &node
   environment: &node-env
     DATABASE_URL: postgresql://mimic:mimic@db:5432/mimic?schema=public
     API_PORT: "3001"
-    WEB_ORIGIN: http://localhost:3000
-    NEXT_PUBLIC_API_URL: http://localhost:3001
     API_URL: http://api:3001
+    # 仅限本地开发的密钥；生产环境必须来自密钥管理服务
+    JWT_SECRET: dev-only-secret-change-me-0123456789
   volumes: &node-volumes
     - .:/app
     - node_modules_root:/app/node_modules
@@ -43,14 +43,14 @@ services:
 
   api:
     <<: *node
-    command: pnpm --filter api dev
+    command: sh -c "pnpm --filter @mimic/shared build && pnpm --filter api dev"
     ports: ["3001:3001"]
     depends_on:
       db: { condition: service_healthy }
 
   web:
     <<: *node
-    command: pnpm --filter web dev
+    command: sh -c "pnpm --filter @mimic/shared build && pnpm --filter web dev"
     ports: ["3000:3000"]
     depends_on: [api]
 

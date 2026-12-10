@@ -8,9 +8,13 @@
     "start": "next start -p 3000"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.13",
+    "@mimic/shared": "workspace:*",
     "next": "^16.5.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

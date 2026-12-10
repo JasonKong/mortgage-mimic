@@ -1,37 +1,46 @@
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
 import {
-  Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post,
-} from '@nestjs/common';
+  clientCreateSchema, clientUpdateSchema,
+  type AuthUser, type ClientCreateInput, type ClientUpdateInput,
+} from '@mimic/shared';
+import { CurrentUser, Roles } from '../auth/decorators';
+import { ZodPipe } from '../common/zod.pipe';
 import { ClientsService } from './clients.service';
-import { CreateClientDto } from './dto/create-client.dto';
-import { UpdateClientDto } from './dto/update-client.dto';
 
 @Controller('clients')
 export class ClientsController {
   constructor(private readonly clients: ClientsService) {}
 
   @Post()
-  create(@Body() dto: CreateClientDto) {
-    return this.clients.create(dto);
+  @Roles('ADMIN', 'BROKER')
+  create(@CurrentUser() user: AuthUser, @Body(new ZodPipe(clientCreateSchema)) dto: ClientCreateInput) {
+    return this.clients.create(user, dto);
   }
 
   @Get()
-  findAll() {
-    return this.clients.findAll();
+  findAll(@CurrentUser() user: AuthUser) {
+    return this.clients.findAll(user);
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.clients.findOne(id);
+  findOne(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    return this.clients.findOne(user, id);
   }
 
   @Patch(':id')
-  update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateClientDto) {
-    return this.clients.update(id, dto);
+  @Roles('ADMIN', 'BROKER')
+  update(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body(new ZodPipe(clientUpdateSchema)) dto: ClientUpdateInput,
+  ) {
+    return this.clients.update(user, id, dto);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseUUIDPipe) id: string) {
-    return this.clients.remove(id);
+  @Roles('ADMIN', 'BROKER')
+  remove(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    return this.clients.remove(user, id);
   }
 }
