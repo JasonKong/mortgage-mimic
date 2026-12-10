@@ -321,3 +321,46 @@ model Invitation {
 
   @@map("invitations")
 }
+
+enum RateType {
+  FIXED
+  VARIABLE
+}
+
+enum RepaymentType {
+  PI
+  IO
+}
+
+model Lender {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  products  Product[]
+
+  @@map("lenders")
+}
+
+// 利率用基点（整数）存储：6.19% = 619，不用浮点/小数类型。
+// rules 是一组准入规则（数据，不是代码），由 @mimic/calc 的规则引擎解释，见 packages/calc/src/rules.ts。
+model Product {
+  id                String        @id @default(uuid())
+  lenderId          String
+  name              String
+  rateType          RateType
+  fixedTermYears    Int?
+  repayment         RepaymentType
+  rateBps           Int
+  comparisonRateBps Int
+  upfrontFeeCents   Int           @default(0)
+  annualFeeCents    Int           @default(0)
+  active            Boolean       @default(true)
+  rules             Json
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  lender Lender @relation(fields: [lenderId], references: [id], onDelete: Cascade)
+
+  @@index([lenderId])
+  @@map("products")
+}

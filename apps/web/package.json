@@ -8,6 +8,7 @@
     "start": "next start -p 3000"
   },
   "dependencies": {
+    "@mimic/calc": "workspace:*",
     "@mimic/shared": "workspace:*",
     "next": "^16.5.1",
     "react": "^19.3.1",

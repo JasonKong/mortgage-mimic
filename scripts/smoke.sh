@@ -320,5 +320,79 @@ call POST "/clients/$IVY/invite" "$B1"; expect "已开通的客户不能重复�
 call DELETE "/clients/$IVY" "$B1"; expect "清理测试客户" 204
 expect_eq "删除客户后审计记录仍在" "$("${DB_EXEC[@]}" -c "select count(*)>0 from audit_events where \"clientId\"='$IVY' and action='client.create'")" t
 
+echo "# 阶段 3：产品库、匹配与还款能力"
+pay() { python3 -I -c "
+from decimal import Decimal as D, getcontext, ROUND_HALF_UP
+getcontext().prec=40
+P=D($1); r=D($2)/D(120000); n=$3*12
+x=P*r/(1-(1+r)**-n) if r else P/n
+print(int(x.quantize(D(1), rounding=ROUND_HALF_UP)))"; }
+call GET /products "" ; expect "产品列表需要登录" 401
+call GET /products "$SAM"; expect "客户不能看产品库 403" 403
+call GET /products "$B1"; expect "经纪人看产品列表" 200
+expect_eq "6 个在售产品" "$(echo "$BODY_OUT" | json "len(d)")" 6
+KIWI2=$(echo "$BODY_OUT" | json "[p['id'] for p in d if p['name']=='2 年固定'][0]")
+HIGH=$(echo "$BODY_OUT" | json "[p['id'] for p in d if p['name']=='高端套餐'][0]")
+call PATCH "/products/$KIWI2" "$B1" '{"rateBps":700}'; expect "经纪人不能改利率 403" 403
+call PATCH "/products/$KIWI2" "$ADMIN" '{"rateBps":5000}'; expect "利率超范围 400" 400
+call PATCH "/products/$KIWI2" "$ADMIN" '{}'; expect "空更新 400" 400
+call PATCH "/products/$KIWI2" "$ADMIN" '{"rateBps":6.5}'; expect "利率必须是整数基点 400" 400
+call PATCH "/products/00000000-0000-4000-8000-000000000000" "$ADMIN" '{"rateBps":700}'; expect "不存在的产品 404" 404
+
+call GET "/applications/$SEEDAPP/product-matches" "$B1"; expect "产品匹配" 200
+expect_eq "场景 LVR = 贷款/物业价值" "$(echo "$BODY_OUT" | json "d['scenario']['lvr']")" 50
+expect_eq "6 个产品都参与匹配" "$(echo "$BODY_OUT" | json "len(d['matches'])")" 6
+expect_eq "合格的排在不合格前面" "$(echo "$BODY_OUT" | json "[m['eligible'] for m in d['matches']]==sorted([m['eligible'] for m in d['matches']], reverse=True)")" True
+expect_eq "至少有合格也有不合格的产品" "$(echo "$BODY_OUT" | json "{m['eligible'] for m in d['matches']}=={True,False}")" True
+expect_eq "不合格的产品给出具体原因（最低贷款额）" "$(echo "$BODY_OUT" | json "any('\$500,000' in f['message'] for m in d['matches'] if not m['eligible'] for f in m['failures'])")" True
+expect_eq "合格产品没有失败原因" "$(echo "$BODY_OUT" | json "all(m['failures']==[] for m in d['matches'] if m['eligible'])")" True
+expect_eq "月供与独立计算（Python Decimal）一致" "$(echo "$BODY_OUT" | json "[m['monthlyRepaymentCents'] for m in d['matches'] if m['product']['name']=='2 年固定'][0]")" "$(pay 40000000 599 30)"
+expect_eq "仅付利息产品的月供 = 本金 × 月利率" "$(echo "$BODY_OUT" | json "[m['monthlyRepaymentCents'] for m in d['matches'] if m['product']['repayment']=='IO'][0]")" "$(python3 -I -c "print(round(40000000*689/120000))")"
+expect_eq "合格组内按前 5 年成本升序" "$(echo "$BODY_OUT" | json "(lambda c: c==sorted(c))([m['fiveYearCostCents'] for m in d['matches'] if m['eligible']])")" True
+call GET "/applications/$SEEDAPP/product-matches" "$B2"; expect "其他经纪人 → 404" 404
+call GET "/applications/$SEEDAPP/product-matches" "$SAM"; expect "客户不能匹配产品 403" 403
+call POST "/clients/$ALICE/applications" "$B1" '{}'; EMPTYAPP=$(echo "$BODY_OUT" | json "d['id']")
+call GET "/applications/$EMPTYAPP/product-matches" "$B1"; expect "信息不全的申请不能匹配 422" 422
+call DELETE "/applications/$EMPTYAPP" "$B1"
+
+# 规则是数据：改档案，结果随之变化
+call POST "/clients/$ALICE/profile/incomes" "$B1" '{"type":"SELF_EMPLOYED","description":"Side business","amountCents":1000000,"frequency":"ANNUAL"}'; SEINC=$(echo "$BODY_OUT" | json "d['id']")
+call GET "/applications/$SEEDAPP/product-matches" "$B1"
+expect_eq "加入自雇收入后，不接受自雇的产品给出对应原因" "$(echo "$BODY_OUT" | json "any(f['field']=='hasSelfEmployedIncome' for m in d['matches'] for f in m['failures'])")" True
+call DELETE "/clients/$ALICE/profile/incomes/$SEINC" "$B1"
+call GET "/applications/$SEEDAPP/product-matches" "$B1"
+expect_eq "删除后该原因消失" "$(echo "$BODY_OUT" | json "any(f['field']=='hasSelfEmployedIncome' for m in d['matches'] for f in m['failures'])")" False
+
+# 管理员调整利率：匹配结果立即反映，并进入审计
+call PATCH "/products/$KIWI2" "$ADMIN" '{"rateBps":720}'; expect "管理员改利率" 200
+call GET "/applications/$SEEDAPP/product-matches" "$B1"
+expect_eq "新利率生效（月供按 7.20% 重算）" "$(echo "$BODY_OUT" | json "[m['monthlyRepaymentCents'] for m in d['matches'] if m['product']['id']=='$KIWI2'][0]")" "$(pay 40000000 720 30)"
+expect_eq "利率修改写入了审计" "$("${DB_EXEC[@]}" -c "select count(*) from audit_events where action='product.update' and \"entityId\"='$KIWI2' and (after->>'rateBps')='720' and (before->>'rateBps')='599'")" 1
+call PATCH "/products/$HIGH" "$ADMIN" '{"active":false}'; expect "下架产品" 200
+call GET /products "$B1"; expect_eq "经纪人看不到下架产品" "$(echo "$BODY_OUT" | json "len(d)")" 5
+call GET /products "$ADMIN"; expect_eq "管理员仍能看到" "$(echo "$BODY_OUT" | json "len(d)")" 6
+call GET "/applications/$SEEDAPP/product-matches" "$B1"; expect_eq "下架产品不参与匹配" "$(echo "$BODY_OUT" | json "len(d['matches'])")" 5
+call PATCH "/products/$KIWI2" "$ADMIN" '{"rateBps":599}'; call PATCH "/products/$HIGH" "$ADMIN" '{"active":true}'
+
+# 规则数据损坏时必须按「不合格」处理（fail closed），而不是放行
+"${DB_EXEC[@]}" -c "update products set rules='[{\"field\":\"lvr\",\"op\":\"banana\",\"value\":1,\"message\":\"x\"}]' where id='$HIGH'" >/dev/null
+call GET "/applications/$SEEDAPP/product-matches" "$B1"
+expect_eq "规则无效的产品被判不合格" "$(echo "$BODY_OUT" | json "[m['eligible'] for m in d['matches'] if m['product']['id']=='$HIGH'][0]")" False
+expect_eq "并给出原因" "$(echo "$BODY_OUT" | json "any('规则配置无效' in f['message'] for m in d['matches'] if m['product']['id']=='$HIGH' for f in m['failures'])")" True
+make -s seed >/dev/null 2>&1
+
+echo "# 还款能力"
+call GET "/clients/$ALICE/capacity?rateBps=649" "$B1"; expect "最大可贷额" 200
+CAP=$(echo "$BODY_OUT" | json "d['maxLoanCents']")
+total=$((total+1)); if [ "$CAP" -gt 0 ]; then echo "  ok   最大可贷额 > 0 ($CAP)"; else echo "  FAIL 最大可贷额应 > 0"; fails=$((fails+1)); fi
+expect_eq "评估利率 = 利率 + 3% 缓冲" "$(echo "$BODY_OUT" | json "d['assessmentRateBps']")" 949
+call GET "/clients/$ALICE/capacity?rateBps=400" "$B1"; LOW=$(echo "$BODY_OUT" | json "d['maxLoanCents']")
+call GET "/clients/$ALICE/capacity?rateBps=900" "$B1"; HIGHR=$(echo "$BODY_OUT" | json "d['maxLoanCents']")
+total=$((total+1)); if [ "$LOW" -gt "$CAP" ] && [ "$CAP" -gt "$HIGHR" ]; then echo "  ok   利率越高可贷额越低 ($LOW > $CAP > $HIGHR)"; else echo "  FAIL 可贷额应随利率下降: $LOW $CAP $HIGHR"; fails=$((fails+1)); fi
+call GET "/clients/$ALICE/capacity?rateBps=abc" "$B1"; expect "利率参数非法 400" 400
+call GET "/clients/$ALICE/capacity" "$B1"; expect "缺少利率参数 400" 400
+call GET "/clients/$ALICE/capacity?rateBps=649" "$B2"; expect "其他经纪人 → 404" 404
+call GET "/clients/$ALICE/capacity?rateBps=649" "$SAM"; expect "客户不能查可贷额 403" 403
+
 echo
 if [ "$fails" -eq 0 ]; then echo "ALL PASSED ($total checks)"; else echo "$fails of $total FAILED"; exit 1; fi

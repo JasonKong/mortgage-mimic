@@ -16,6 +16,9 @@ importers:
       '@aws-sdk/s3-request-presigner':
         specifier: ^3.1188.0
         version: 3.1188.0
+      '@mimic/calc':
+        specifier: workspace:*
+        version: link:../../packages/calc
       '@mimic/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -83,6 +86,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@mimic/calc':
+        specifier: workspace:*
+        version: link:../../packages/calc
       '@mimic/shared':
         specifier: workspace:*
         version: link:../../packages/shared

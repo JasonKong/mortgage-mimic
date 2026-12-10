@@ -82,3 +82,13 @@ export type Notification = Prisma.NotificationModel
  * 
  */
 export type Invitation = Prisma.InvitationModel
+/**
+ * Model Lender
+ * 
+ */
+export type Lender = Prisma.LenderModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel

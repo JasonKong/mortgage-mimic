@@ -108,6 +108,27 @@ export const acceptInviteSchema = z.object({
   password: z.string().min(8).max(72),
 });
 
+// ---- 产品 / 准入规则 ----
+const ruleScalar = z.union([z.string(), z.number(), z.boolean()]);
+// 与 @mimic/calc 的 Rule 结构一致。数据库里的 rules 是 Json，读出来后必须先过这个 schema 再交给规则引擎。
+export const ruleSchema = z.object({
+  field: z.string().min(1).max(50),
+  op: z.enum(['lte', 'gte', 'lt', 'gt', 'eq', 'in', 'notIn']),
+  value: z.union([ruleScalar, z.array(ruleScalar)]),
+  message: z.string().min(1).max(200),
+});
+export const rulesSchema = z.array(ruleSchema).max(50);
+// 管理员只能调整利率与上下架；规则与结构变更走迁移/种子（见阶段 3 报告）
+export const productUpdateSchema = z.object({
+  rateBps: z.number().int().min(0).max(2000).optional(),
+  comparisonRateBps: z.number().int().min(0).max(2000).optional(),
+  active: z.boolean().optional(),
+});
+export const calcScenarioSchema = z.object({
+  loanCents: cents, propertyValueCents: cents.min(1), termYears: z.number().int().min(1).max(40),
+  annualRateBps: z.number().int().min(0).max(10_000), repayment: z.enum(['PI', 'IO']).default('PI'),
+});
+
 // ---- 文档 ----
 export const documentCreateSchema = z.object({
   kind: z.enum(DOCUMENT_KINDS),
@@ -128,6 +149,7 @@ export type LiabilityInput = z.infer<typeof liabilitySchema>;
 export type ApplicationDraftInput = z.infer<typeof applicationDraftSchema>;
 export type ApplicationSubmitInput = z.infer<typeof applicationSubmitSchema>;
 export type DocumentCreateInput = z.infer<typeof documentCreateSchema>;
+export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;
 export type TransitionInput = z.infer<typeof transitionSchema>;
 export type ApplicationListQuery = z.infer<typeof applicationListQuerySchema>;
 export type NoteCreateInput = z.infer<typeof noteCreateSchema>;

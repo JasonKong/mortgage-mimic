@@ -53,3 +53,26 @@ export interface NotificationDto {
   id: string; kind: NotificationKind; title: string; body: string; link: string | null;
   readAt: string | null; createdAt: string;
 }
+
+export interface ProductDto {
+  id: string; lenderId: string; lenderName: string; name: string; rateType: 'FIXED' | 'VARIABLE';
+  fixedTermYears: number | null; repayment: 'PI' | 'IO'; rateBps: number; comparisonRateBps: number;
+  upfrontFeeCents: number; annualFeeCents: number; active: boolean;
+  rules: Array<{ field: string; op: string; value: unknown; message: string }>;
+}
+export interface ProductMatchDto {
+  product: ProductDto;
+  eligible: boolean;
+  failures: Array<{ field: string; message: string }>;
+  monthlyRepaymentCents: number;
+  /** 前 5 年的利息 + 费用（便于横向比较真实成本） */
+  fiveYearCostCents: number;
+  totalInterestCents: number;
+  surplusCents: number;
+}
+export interface MatchScenarioDto {
+  loanCents: number; propertyValueCents: number; termYears: number; purpose: string;
+  lvr: number; dti: number; incomeMonthlyCents: number; adults: number; dependants: number;
+  hasSelfEmployedIncome: boolean;
+}
+export interface ProductMatchesDto { scenario: MatchScenarioDto; matches: ProductMatchDto[] }

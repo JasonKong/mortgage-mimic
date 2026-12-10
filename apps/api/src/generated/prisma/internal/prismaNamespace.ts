@@ -409,7 +409,9 @@ export const ModelName = {
   Note: 'Note',
   Task: 'Task',
   Notification: 'Notification',
-  Invitation: 'Invitation'
+  Invitation: 'Invitation',
+  Lender: 'Lender',
+  Product: 'Product'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -425,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "client" | "householdMember" | "income" | "asset" | "liability" | "application" | "document" | "auditEvent" | "note" | "task" | "notification" | "invitation"
+    modelProps: "user" | "client" | "householdMember" | "income" | "asset" | "liability" | "application" | "document" | "auditEvent" | "note" | "task" | "notification" | "invitation" | "lender" | "product"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1391,6 +1393,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Lender: {
+      payload: Prisma.$LenderPayload<ExtArgs>
+      fields: Prisma.LenderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LenderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LenderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>
+        }
+        findFirst: {
+          args: Prisma.LenderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LenderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>
+        }
+        findMany: {
+          args: Prisma.LenderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>[]
+        }
+        create: {
+          args: Prisma.LenderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>
+        }
+        createMany: {
+          args: Prisma.LenderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LenderCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>[]
+        }
+        delete: {
+          args: Prisma.LenderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>
+        }
+        update: {
+          args: Prisma.LenderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>
+        }
+        deleteMany: {
+          args: Prisma.LenderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LenderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LenderUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>[]
+        }
+        upsert: {
+          args: Prisma.LenderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LenderPayload>
+        }
+        aggregate: {
+          args: Prisma.LenderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLender>
+        }
+        groupBy: {
+          args: Prisma.LenderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LenderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LenderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LenderCountAggregateOutputType> | number
+        }
+      }
+    }
+    Product: {
+      payload: Prisma.$ProductPayload<ExtArgs>
+      fields: Prisma.ProductFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProductFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProductFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>
+        }
+        findFirst: {
+          args: Prisma.ProductFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProductFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>
+        }
+        findMany: {
+          args: Prisma.ProductFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>[]
+        }
+        create: {
+          args: Prisma.ProductCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>
+        }
+        createMany: {
+          args: Prisma.ProductCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProductCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>[]
+        }
+        delete: {
+          args: Prisma.ProductDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>
+        }
+        update: {
+          args: Prisma.ProductUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProductDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProductUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProductUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProductUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductPayload>
+        }
+        aggregate: {
+          args: Prisma.ProductAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProduct>
+        }
+        groupBy: {
+          args: Prisma.ProductGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProductCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1613,6 +1763,35 @@ export const InvitationScalarFieldEnum = {
 export type InvitationScalarFieldEnum = (typeof InvitationScalarFieldEnum)[keyof typeof InvitationScalarFieldEnum]
 
 
+export const LenderScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type LenderScalarFieldEnum = (typeof LenderScalarFieldEnum)[keyof typeof LenderScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  lenderId: 'lenderId',
+  name: 'name',
+  rateType: 'rateType',
+  fixedTermYears: 'fixedTermYears',
+  repayment: 'repayment',
+  rateBps: 'rateBps',
+  comparisonRateBps: 'comparisonRateBps',
+  upfrontFeeCents: 'upfrontFeeCents',
+  annualFeeCents: 'annualFeeCents',
+  active: 'active',
+  rules: 'rules',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1627,6 +1806,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1878,6 +2064,34 @@ export type ListEnumNotificationKindFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'RateType'
+ */
+export type EnumRateTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RateType'>
+    
+
+
+/**
+ * Reference to a field of type 'RateType[]'
+ */
+export type ListEnumRateTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RateType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'RepaymentType'
+ */
+export type EnumRepaymentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RepaymentType'>
+    
+
+
+/**
+ * Reference to a field of type 'RepaymentType[]'
+ */
+export type ListEnumRepaymentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RepaymentType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2054,6 +2268,8 @@ export type GlobalOmitConfig = {
   task?: Prisma.TaskOmit
   notification?: Prisma.NotificationOmit
   invitation?: Prisma.InvitationOmit
+  lender?: Prisma.LenderOmit
+  product?: Prisma.ProductOmit
 }
 
 /* Types for Logging */

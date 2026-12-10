@@ -63,10 +63,53 @@ async function main() {
       },
     }),
     prisma.application.create({
-      data: { clientId: alice.id, purpose: 'PURCHASE', propertyAddress: '1 Example Street', propertyValueCents: 80_000_000 },
+      data: { clientId: alice.id, purpose: 'PURCHASE', propertyAddress: '1 Example Street', propertyValueCents: 80_000_000, loanAmountCents: 40_000_000, termYears: 30 },
     }),
   ]);
-  console.log('Seeded: admin, 2 brokers, 1 client user, 3 clients.');
+
+  // 放款机构与产品目录（演示数据）。准入规则是数据，不是代码。
+  const rule = (field: string, op: string, value: unknown, message: string) => ({ field, op, value, message });
+  const common = [
+    rule('surplusCents', 'gte', 0, '按评估利率计算，月度盈余不足'),
+    rule('termYears', 'lte', 30, '最长贷款年限 30 年'),
+  ];
+  const catalogue = [
+    {
+      lender: 'Kiwi Bank',
+      products: [
+        { name: '2 年固定', rateType: 'FIXED', fixedTermYears: 2, repayment: 'PI', rateBps: 599, comparisonRateBps: 641, upfrontFeeCents: 0, annualFeeCents: 0,
+          rules: [...common, rule('lvr', 'lte', 80, 'LVR 不能超过 80%'), rule('loanCents', 'gte', 10_000_000, '最低贷款额 $100,000')] },
+        { name: '浮动利率', rateType: 'VARIABLE', repayment: 'PI', rateBps: 649, comparisonRateBps: 655, upfrontFeeCents: 0, annualFeeCents: 0,
+          rules: [...common, rule('lvr', 'lte', 90, 'LVR 不能超过 90%'), rule('dti', 'lte', 7, 'DTI 不能超过 7 倍')] },
+      ],
+    },
+    {
+      lender: 'Harbour Lending',
+      products: [
+        { name: '5 年固定（低费用）', rateType: 'FIXED', fixedTermYears: 5, repayment: 'PI', rateBps: 629, comparisonRateBps: 633, upfrontFeeCents: 60_000, annualFeeCents: 0,
+          rules: [...common, rule('lvr', 'lte', 80, 'LVR 不能超过 80%'), rule('dti', 'lte', 6, 'DTI 不能超过 6 倍'), rule('purpose', 'in', ['PURCHASE', 'REFINANCE'], '用途不支持')] },
+        { name: '高端套餐', rateType: 'VARIABLE', repayment: 'PI', rateBps: 569, comparisonRateBps: 611, upfrontFeeCents: 0, annualFeeCents: 39_500,
+          rules: [...common, rule('lvr', 'lte', 70, 'LVR 不能超过 70%'), rule('loanCents', 'gte', 50_000_000, '最低贷款额 $500,000')] },
+      ],
+    },
+    {
+      lender: 'Regional Credit Union',
+      products: [
+        { name: '仅付利息（投资）', rateType: 'VARIABLE', repayment: 'IO', rateBps: 689, comparisonRateBps: 694, upfrontFeeCents: 25_000, annualFeeCents: 0,
+          rules: [...common, rule('lvr', 'lte', 70, 'LVR 不能超过 70%'), rule('hasSelfEmployedIncome', 'eq', false, '不接受自雇收入')] },
+        { name: '首购优惠 1 年固定', rateType: 'FIXED', fixedTermYears: 1, repayment: 'PI', rateBps: 579, comparisonRateBps: 655, upfrontFeeCents: 0, annualFeeCents: 0,
+          rules: [...common, rule('lvr', 'lte', 95, 'LVR 不能超过 95%'), rule('purpose', 'eq', 'PURCHASE', '仅限购房')] },
+      ],
+    },
+  ];
+  await prisma.product.deleteMany();
+  for (const c of catalogue) {
+    const lender = await prisma.lender.upsert({ where: { name: c.lender }, update: {}, create: { name: c.lender } });
+    for (const pr of c.products) {
+      await prisma.product.create({ data: { ...pr, lenderId: lender.id, rateType: pr.rateType as 'FIXED' | 'VARIABLE', repayment: pr.repayment as 'PI' | 'IO' } });
+    }
+  }
+  console.log('Seeded: admin, 2 brokers, 1 client user, 3 clients, 3 lenders / 6 products.');
 }
 
 main().finally(() => prisma.$disconnect());

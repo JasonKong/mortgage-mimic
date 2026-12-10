@@ -63,7 +63,9 @@ export const ModelName = {
   Note: 'Note',
   Task: 'Task',
   Notification: 'Notification',
-  Invitation: 'Invitation'
+  Invitation: 'Invitation',
+  Lender: 'Lender',
+  Product: 'Product'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -265,6 +267,35 @@ export const InvitationScalarFieldEnum = {
 export type InvitationScalarFieldEnum = (typeof InvitationScalarFieldEnum)[keyof typeof InvitationScalarFieldEnum]
 
 
+export const LenderScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type LenderScalarFieldEnum = (typeof LenderScalarFieldEnum)[keyof typeof LenderScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  lenderId: 'lenderId',
+  name: 'name',
+  rateType: 'rateType',
+  fixedTermYears: 'fixedTermYears',
+  repayment: 'repayment',
+  rateBps: 'rateBps',
+  comparisonRateBps: 'comparisonRateBps',
+  upfrontFeeCents: 'upfrontFeeCents',
+  annualFeeCents: 'annualFeeCents',
+  active: 'active',
+  rules: 'rules',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -279,6 +310,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

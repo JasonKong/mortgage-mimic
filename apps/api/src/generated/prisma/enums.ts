@@ -118,3 +118,19 @@ export const DocumentStatus = {
 } as const
 
 export type DocumentStatus = (typeof DocumentStatus)[keyof typeof DocumentStatus]
+
+
+export const RateType = {
+  FIXED: 'FIXED',
+  VARIABLE: 'VARIABLE'
+} as const
+
+export type RateType = (typeof RateType)[keyof typeof RateType]
+
+
+export const RepaymentType = {
+  PI: 'PI',
+  IO: 'IO'
+} as const
+
+export type RepaymentType = (typeof RepaymentType)[keyof typeof RepaymentType]
