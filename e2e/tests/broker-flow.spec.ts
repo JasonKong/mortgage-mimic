@@ -12,6 +12,12 @@ test('经纪人：建客户 → 身份核验 → 申请 → 递交放款机构 �
   await page.waitForURL('**/clients/*');
   const clientId = new URL(page.url()).pathname.split('/')[2];
 
+  await page.getByPlaceholder('8 或 9 位数字').fill('123456789');
+  await page.getByRole('button', { name: '保存' }).click();
+  await expect(page.getByPlaceholder('8 或 9 位数字')).toHaveValue('');
+  await page.getByRole('button', { name: '查看' }).click();
+  await expect(page.getByText('123456789')).toBeVisible();
+
   await page.getByRole('button', { name: '发起核验' }).click();
   await expect(page.getByRole('cell', { name: '成功' })).toBeVisible({ timeout: 60_000 });
 

@@ -44,6 +44,9 @@ async function main() {
     create: { name: 'Bob Brown', email: 'bob@example.test', phone: '021 000 0002', brokerId: broker2.id },
   });
 
+  // 浏览器测试建的客户：清掉，让种子数据回到固定状态（子数据级联删除）
+  await prisma.client.deleteMany({ where: { email: { startsWith: 'e2e-', endsWith: '@example.test' } } });
+
   // Alice 的档案与一份草稿申请。重复执行 seed 时先清空她名下的子数据再写入，保证幂等。
   const where = { clientId: alice.id };
   await prisma.$transaction([

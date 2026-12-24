@@ -62,7 +62,8 @@ make seed       # 应用 migration 并写入开发种子数据（首次；可重
 | `make seed` | `prisma migrate deploy` + 种子数据（可重复执行，会重置 Alice 的档案与申请） |
 | `make migrate` | 开发环境 `prisma migrate dev`（需要交互终端，见下方说明） |
 | `make test` | 单元测试（shared + calc + api） |
-| `make smoke` | 重置种子后跑端到端冒烟（约 300 项断言，含 worker 异步结果与一次约 65 秒的提醒去重等待，需先 `make up`） |
+| `make smoke` | 重置种子后跑端到端冒烟（约 340 项断言，含 worker 异步结果与一次约 65 秒的提醒去重等待，需先 `make up`） |
+| `make e2e` | Playwright 浏览器测试（首次会构建带 chromium 的镜像，需先 `make up`） |
 | `make shared` | 改了 `packages/shared` 后重建并重启 api/web |
 | `make clean` | 删除所有容器与卷（**数据会丢**） |
 
@@ -76,6 +77,16 @@ make seed       # 应用 migration 并写入开发种子数据（首次；可重
 | broker1@mimic.test | 经纪人 | 名下 2 个客户（Alice、Sam） |
 | broker2@mimic.test | 经纪人 | 名下 1 个客户（Bob），用来验证数据隔离 |
 | sam@mimic.test | 客户 | 只能看到自己的档案，只读（可上传文档） |
+
+第二家经纪公司（用于验证租户隔离）：`admin@rival.test`、`broker@rival.test`，密码相同。`admin@mimic.test` 同时是平台管理员（可改共享的产品目录、触发数据清理）。
+
+## 多租户与安全
+
+- 一个租户 = 一家经纪公司。业务表带 `tenantId`，由 Postgres **行级安全**强制隔离；应用用非 owner 账号 `mimic_app` 连接，启动时自检。
+- 迁移和 seed 用 `MIGRATION_DATABASE_URL`（owner），应用用 `DATABASE_URL`（`mimic_app`）。
+- 税号用 AES-256-GCM 加密存储，查看记审计。
+- 日志是每行一个 JSON，带 `requestId` / `tenantId` / `traceId`；`OTEL_TRACES=console` 可打印 span。
+- CI：`.github/workflows/ci.yml`。
 
 ## 架构要点
 
@@ -102,6 +113,9 @@ make seed       # 应用 migration 并写入开发种子数据（首次；可重
 | 产品 | `GET /products` · `PATCH /products/:id`(仅 ADMIN) · `GET /applications/:id/product-matches` · `GET /clients/:id/capacity?rateBps=` | ADMIN/BROKER |
 | 外部办理 | `POST /clients/:id/kyc` · `POST /applications/:id/lender-submission` · `POST /applications/:id/esign` · `GET .../integrations` | ADMIN/BROKER |
 | 回调 | `POST /webhooks/{kyc,lender,esign}` | HMAC 签名 |
+| 报表 | `GET /reports` | 本人 / ADMIN 看本公司 |
+| 税号 | `GET` `PUT /clients/:id/tax-number` | ADMIN/BROKER |
+| 数据清理 | `POST /admin/retention` | 平台管理员 |
 | 佣金 | `GET /commissions` · `POST /commissions/:id/pay` | 本人 / 付款仅 ADMIN |
 | 状态流转 | `GET /applications?status=&q=`（看板）· `POST /applications/:id/transition` | 写：ADMIN/BROKER |
 | 审计 | `GET /applications/:id/history` · `GET /clients/:id/audit` | ADMIN/BROKER |
