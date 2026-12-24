@@ -12,12 +12,13 @@ import { JobsModule } from './jobs/jobs.module';
 import { WorkspaceModule } from './workspace/workspace.module';
 import { ProductsModule } from './products/products.module';
 import { CommissionsModule } from './commissions/commissions.module';
+import { ReportsModule } from './reports/reports.module';
 import { IntegrationsModule } from './integrations/integrations.module';
 
 @Module({
   imports: [
     PrismaModule, AuditModule, JobsModule, StorageModule, AuthModule, ClientsModule, ProfileModule, ApplicationsModule, DocumentsModule, WorkspaceModule, ProductsModule,
-    CommissionsModule, IntegrationsModule,
+    CommissionsModule, IntegrationsModule, ReportsModule,
   ],
   controllers: [HealthController],
 })

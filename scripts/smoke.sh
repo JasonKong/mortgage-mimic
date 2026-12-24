@@ -543,5 +543,12 @@ expect_eq "不能往别的租户插入" "$(asapp "insert into clients (id,\"tena
 expect_eq "不能挂到别家的客户下（外键检查不受 RLS 约束，靠策略补）" "$(asapp "insert into notes (id,\"clientId\",\"authorId\",body) values ('z','$ALICE','$B1ID','x')" $T2 | grep -c 'row-level security')" 1
 expect_eq "应用账号改不了审计记录" "$(asapp "delete from audit_events" $T1 | grep -c 'permission denied')" 1
 
+echo "# 报表"
+call GET /reports "$SAM"; expect "客户不能看报表 403" 403
+call GET /reports "$B1"; expect_eq "经纪人只看到自己一行" "$(echo "$BODY_OUT" | json "[p['brokerName'] for p in d['performance']]")" "['Brenda Broker']"
+expect_eq "漏斗计数 = 可见申请数" "$(echo "$BODY_OUT" | json "sum(f['count'] for f in d['funnel'])")" "$("${DB_EXEC[@]}" -c "select count(*) from applications a join clients c on c.id=a.\"clientId\" join users u on u.id=c.\"brokerId\" where u.email='broker1@mimic.test'")"
+call GET /reports "$ADMIN"; expect_eq "管理员看到本公司全部经纪人（不含对手公司）" "$(echo "$BODY_OUT" | json "any(p['brokerName']=='Rob Rival' for p in d['performance'])")" False
+call GET /reports "$RIVAL"; expect_eq "对手公司佣金汇总为 0" "$(echo "$BODY_OUT" | json "sum(c['count'] for c in d['commission'])")" 0
+
 echo
 if [ "$fails" -eq 0 ]; then echo "ALL PASSED ($total checks)"; else echo "$fails of $total FAILED"; exit 1; fi

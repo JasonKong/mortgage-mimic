@@ -86,3 +86,12 @@ export interface CommissionDto {
   loanCents: number; upfrontCents: number; brokerCents: number; trailAnnualCents: number; status: CommissionStatus;
   accruedAt: string; payableAt: string | null; paidAt: string | null;
 }
+
+export interface ReportsDto {
+  performance: {
+    brokerId: string; brokerName: string; clients: number; applications: number; settled: number;
+    settledLoanCents: number; winRatePercent: number | null;
+  }[];
+  funnel: { status: ApplicationStatus; count: number; loanCents: number }[];
+  commission: { status: CommissionStatus; count: number; upfrontCents: number; brokerCents: number }[];
+}

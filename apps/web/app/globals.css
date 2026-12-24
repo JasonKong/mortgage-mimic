@@ -55,3 +55,6 @@ a { color: #1a56db; }
 .compare tbody th { text-align: left; font-weight: 500; color: #555; }
 .compare td.best { background: #e8f6ea; font-weight: 600; }
 label { font-size: .9rem; }
+
+.funnel { width: 50%; }
+.funnel span { display: block; height: 10px; border-radius: 2px; background: #4a6fa5; }
