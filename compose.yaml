@@ -113,6 +113,9 @@ services:
       s3: { condition: service_started }
       mailpit: { condition: service_started }
       api: { condition: service_started }
+    environment:
+      <<: *node-env
+      OTEL_SERVICE_NAME: mimic-worker
     command: sh -c "until [ -f apps/api/dist/src/worker/worker.main.js ]; do sleep 2; done; cd apps/api && node --watch --enable-source-maps dist/src/worker/worker.main.js"
 
   # 模拟的外部系统（KYC / 放款机构 / 电子签名）。控制接口只对本机开放。
