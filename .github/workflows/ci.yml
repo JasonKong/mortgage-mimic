@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# CI 用和本地完全相同的 compose 环境，避免「本地能过、CI 不过」的两套配置
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build toolchain image
+        run: make build
+
+      - name: Install dependencies
+        run: docker compose run --rm --no-deps tools pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: >
+          docker compose run --rm --no-deps tools sh -c
+          'pnpm --filter @mimic/shared build && pnpm --filter @mimic/calc build &&
+          (cd apps/api && MIGRATION_DATABASE_URL=postgresql://unused pnpm exec prisma generate && pnpm exec tsc --noEmit) &&
+          (cd apps/web && pnpm exec tsc --noEmit)'
+
+      - name: Unit tests
+        run: make test
+
+      - name: Start the stack
+        run: |
+          make seed
+          make up
+          timeout 240 sh -c 'until curl -sf http://localhost:3001/health >/dev/null; do sleep 3; done'
+          timeout 240 sh -c 'until curl -sf http://localhost:3000/login >/dev/null; do sleep 3; done'
+
+      - name: API smoke tests
+        run: make smoke
+
+      - name: Browser tests
+        run: make e2e
+
+      - name: Service logs
+        if: failure()
+        run: docker compose logs --no-color --tail 200 api worker web providers
+
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: e2e/test-results
+          retention-days: 7

@@ -9,3 +9,5 @@ coverage/
 .turbo/
 src/generated/
 *.tsbuildinfo
+test-results/
+playwright-report/

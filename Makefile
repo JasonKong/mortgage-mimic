@@ -1,4 +1,4 @@
-.PHONY: build install up down logs ps pnpm sh psql migrate seed test smoke shared clean
+.PHONY: build install up down logs ps pnpm sh psql migrate seed test smoke e2e shared clean
 
 TOOLS = docker compose run --rm --no-deps tools
 TOOLS_DB = docker compose run --rm tools
@@ -45,6 +45,10 @@ test:            ## 单元测试（shared + calc + api）
 
 smoke: seed      ## 重置种子数据后跑端到端冒烟（需要 make up）
 	./scripts/smoke.sh
+
+e2e: seed        ## 浏览器端到端测试（需要 make up）
+	docker compose build e2e
+	docker compose run --rm --no-deps e2e sh -c 'cd e2e && pnpm exec tsc --noEmit && pnpm test'
 
 clean:           ## 删除所有容器和卷（数据会丢！）
 	docker compose down -v

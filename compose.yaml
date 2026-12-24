@@ -43,6 +43,7 @@ x-node: &node
     - node_modules_web:/app/apps/web/node_modules
     - node_modules_shared:/app/packages/shared/node_modules
     - node_modules_calc:/app/packages/calc/node_modules
+    - node_modules_e2e:/app/e2e/node_modules
     - pnpm_store:/pnpm
 
 services:
@@ -132,6 +133,17 @@ services:
     ports: ["3000:3000"]
     depends_on: [api]
 
+  # 浏览器端到端测试。与 web 共用网络命名空间，这样测试里访问的就是 localhost:3000
+  e2e:
+    <<: *node
+    build:
+      context: .
+      dockerfile: docker/e2e.Dockerfile
+    image: mortgage-mimic-e2e
+    profiles: ["tools"]
+    network_mode: "service:web"
+    depends_on: [web]
+
 volumes:
   pgdata:
   s3data:
@@ -142,3 +154,4 @@ volumes:
   node_modules_web:
   node_modules_shared:
   node_modules_calc:
+  node_modules_e2e:
