@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import {
-  formatMoney, manualTransitions, type ApplicationDto, type AuditEventDto, type AuthUser, type ProductMatchesDto,
+  formatMoney, manualTransitions, type ApplicationDto, type AuditEventDto, type AuthUser, type IntegrationRequestDto, type ProductMatchesDto,
 } from '@mimic/shared';
 import { ApplicationWizard } from '@/components/application-wizard';
+import { ApplicationIntegrations } from '@/components/integrations-panel';
 import { ProductMatches } from '@/components/product-matches';
 import { Timeline } from '@/components/timeline';
 import { TransitionPanel } from '@/components/transition-panel';
 import { label } from '@/lib/labels';
 import { apiGet, apiTry } from '@/lib/server-api';
+import { formatDateTime } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +23,8 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
 
   // 产品匹配：申请信息不全时 API 返回 422，界面提示去补全，而不是报错
   const matches = staff ? await apiTry<ProductMatchesDto>(`/applications/${appId}/product-matches`) : null;
+
+  const integrations = staff ? await apiGet<IntegrationRequestDto[]>(`/applications/${appId}/integrations`) : [];
 
   return (
     <>
@@ -38,13 +42,16 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
             <dt>贷款金额</dt><dd>{formatMoney(app.loanAmountCents)}</dd>
             <dt>贷款年限</dt><dd>{app.termYears ?? '—'}</dd>
             <dt>备注</dt><dd>{app.notes ?? '—'}</dd>
-            {app.submittedAt && <><dt>提交时间</dt><dd>{new Date(app.submittedAt).toLocaleString()}</dd></>}
+            {app.submittedAt && <><dt>提交时间</dt><dd>{formatDateTime(app.submittedAt)}</dd></>}
           </dl>
         </div>
       )}
       {matches && (matches.ok
         ? <ProductMatches data={matches.data} />
         : <div className="card"><h2>产品匹配</h2><p className="muted">{matches.message}</p></div>)}
+      {staff && app.status !== 'DRAFT' && (
+        <ApplicationIntegrations applicationId={appId} status={app.status} requests={integrations} matches={matches?.ok ? matches.data : null} />
+      )}
       {staff && app.status !== 'DRAFT' && <TransitionPanel applicationId={appId} options={manualTransitions(app.status)} />}
       {staff && (
         <div className="card">

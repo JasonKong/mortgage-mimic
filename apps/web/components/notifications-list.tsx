@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { NotificationDto } from '@mimic/shared';
 import { api } from '@/lib/api';
+import { formatDateTime } from '@/lib/format';
 
 export function NotificationsList({ items }: { items: NotificationDto[] }) {
   const router = useRouter();
@@ -28,7 +29,7 @@ export function NotificationsList({ items }: { items: NotificationDto[] }) {
                   {n.link ? <Link href={n.link} onClick={() => read(n)}>{n.title}</Link> : n.title}
                   <div className="muted">{n.body}</div>
                 </td>
-                <td className="muted">{new Date(n.createdAt).toLocaleString()}</td>
+                <td className="muted">{formatDateTime(n.createdAt)}</td>
                 <td>{!n.readAt && <button onClick={() => read(n)}>已读</button>}</td>
               </tr>
             ))}

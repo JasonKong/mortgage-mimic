@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import type { TaskDto } from '@mimic/shared';
 import { api } from '@/lib/api';
+import { formatDateTime } from '@/lib/format';
 
 // 待办列表：客户页（带「新建」表单）和 /tasks 总览页（showClient）共用
 export function TasksList({ tasks, clientId, showClient }: { tasks: TaskDto[]; clientId?: string; showClient?: boolean }) {
@@ -55,7 +56,7 @@ export function TasksList({ tasks, clientId, showClient }: { tasks: TaskDto[]; c
                   {t.title}
                   {showClient && <> · <Link href={`/clients/${t.clientId}`}>{t.clientName}</Link></>}
                 </td>
-                <td className={overdue(t) ? 'error' : 'muted'}>{t.dueAt ? `${overdue(t) ? '已逾期 ' : ''}${new Date(t.dueAt).toLocaleString()}` : '无截止'}</td>
+                <td className={overdue(t) ? 'error' : 'muted'}>{t.dueAt ? `${overdue(t) ? '已逾期 ' : ''}${formatDateTime(t.dueAt)}` : '无截止'}</td>
                 <td><button onClick={() => remove(t)}>删除</button></td>
               </tr>
             ))}

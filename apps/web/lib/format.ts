@@ -6,3 +6,7 @@ export function percentToBps(text: string): number | null {
   if (!text.trim() || !Number.isFinite(v) || v < 0 || v > 100) return null;
   return Math.round(v * 100);
 }
+
+// 时间显示固定语言与时区：服务端渲染（容器是 UTC）和浏览器若各用本地设置，会产生 hydration 不一致
+const dateTime = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Pacific/Auckland', dateStyle: 'medium', timeStyle: 'short' });
+export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));

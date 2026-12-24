@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import type {
-  ApplicationDto, AuthUser, ClientDto, DocumentDto, NoteDto, TaskDto,
+  ApplicationDto, AuthUser, ClientDto, DocumentDto, IntegrationRequestDto, NoteDto, TaskDto,
 } from '@mimic/shared';
 import { ApplicationsSection } from '@/components/applications-section';
 import { CapacityCard } from '@/components/capacity-card';
 import { ClientDeleteButton } from '@/components/client-delete-button';
 import { ClientDetails } from '@/components/client-details';
+import { KycPanel } from '@/components/integrations-panel';
 import { InviteButton } from '@/components/invite-button';
 import { NotesSection } from '@/components/notes-section';
 import { TasksList } from '@/components/tasks-list';
@@ -37,6 +38,8 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
     ? await Promise.all([apiGet<NoteDto[]>(`/clients/${id}/notes`), apiGet<TaskDto[]>(`/clients/${id}/tasks`)])
     : [[], []];
 
+  const integrations = canEdit ? await apiGet<IntegrationRequestDto[]>(`/clients/${id}/integrations`) : [];
+
   return (
     <>
       {canEdit && <p><Link href="/clients">← 全部客户</Link></p>}
@@ -46,6 +49,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
       <ProfileSection clientId={id} kind="incomes" items={profile.incomes} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="assets" items={profile.assets} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="liabilities" items={profile.liabilities} canEdit={canEdit} />
+      {canEdit && <KycPanel clientId={id} requests={integrations} />}
       {canEdit && <CapacityCard clientId={id} />}
       <ApplicationsSection clientId={id} applications={applications} canEdit={canEdit} />
       <DocumentsSection clientId={id} documents={documents} canDelete={canEdit} />

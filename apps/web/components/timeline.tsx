@@ -1,5 +1,6 @@
 import type { AuditEventDto } from '@mimic/shared';
 import { label } from '@/lib/labels';
+import { formatDateTime } from '@/lib/format';
 
 const ACTIONS: Record<string, string> = {
   'application.create': '创建申请', 'application.save_draft': '保存草稿', 'application.submit': '提交申请',
@@ -8,6 +9,10 @@ const ACTIONS: Record<string, string> = {
   'document.delete': '删除文档', 'document.reject': '拒收文档',
   'note.create': '添加备注', 'task.create': '创建待办', 'task.complete': '完成待办', 'task.reopen': '重开待办',
   'task.update': '修改待办', 'task.delete': '删除待办',
+  'application.select_product': '选定产品',
+  'integration.request': '发起外部请求', 'integration.sent': '外部系统已受理', 'integration.callback': '收到外部回调',
+  'integration.failed': '外部请求失败', 'integration.event_ignored': '忽略过期回调',
+  'commission.accrue': '计提佣金', 'commission.payable': '佣金转应付', 'commission.cancel': '佣金取消', 'commission.pay': '佣金已付',
   'client.create': '创建客户', 'client.update': '修改客户', 'client.invite': '发出邀请', 'invitation.accept': '客户接受邀请',
   'profile.create': '新增档案条目', 'profile.update': '修改档案条目', 'profile.delete': '删除档案条目',
 };
@@ -30,7 +35,7 @@ export function Timeline({ events }: { events: AuditEventDto[] }) {
       {events.map((e) => (
         <li key={e.id}>
           <div><strong>{ACTIONS[e.action] ?? e.action}</strong> {detail(e)}</div>
-          <div className="when">{new Date(e.at).toLocaleString()} · {e.actorName ?? '系统'}</div>
+          <div className="when">{formatDateTime(e.at)} · {e.actorName ?? '系统'}</div>
         </li>
       ))}
     </ul>

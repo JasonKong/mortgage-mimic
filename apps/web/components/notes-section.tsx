@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import type { NoteDto } from '@mimic/shared';
 import { api } from '@/lib/api';
+import { formatDateTime } from '@/lib/format';
 
 // 内部备注：仅经纪人/管理员可见
 export function NotesSection({ clientId, notes }: { clientId: string; notes: NoteDto[] }) {
@@ -33,7 +34,7 @@ export function NotesSection({ clientId, notes }: { clientId: string; notes: Not
           {notes.map((n) => (
             <li key={n.id}>
               <div>{n.body}</div>
-              <div className="when">{new Date(n.createdAt).toLocaleString()} · {n.authorName}</div>
+              <div className="when">{formatDateTime(n.createdAt)} · {n.authorName}</div>
             </li>
           ))}
         </ul>
