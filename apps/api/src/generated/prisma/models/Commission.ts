@@ -48,6 +48,7 @@ export type CommissionSumAggregateOutputType = {
 
 export type CommissionMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   applicationId: string | null
   clientId: string | null
   clientName: string | null
@@ -69,6 +70,7 @@ export type CommissionMinAggregateOutputType = {
 
 export type CommissionMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   applicationId: string | null
   clientId: string | null
   clientName: string | null
@@ -90,6 +92,7 @@ export type CommissionMaxAggregateOutputType = {
 
 export type CommissionCountAggregateOutputType = {
   id: number
+  tenantId: number
   applicationId: number
   clientId: number
   clientName: number
@@ -133,6 +136,7 @@ export type CommissionSumAggregateInputType = {
 
 export type CommissionMinAggregateInputType = {
   id?: true
+  tenantId?: true
   applicationId?: true
   clientId?: true
   clientName?: true
@@ -154,6 +158,7 @@ export type CommissionMinAggregateInputType = {
 
 export type CommissionMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   applicationId?: true
   clientId?: true
   clientName?: true
@@ -175,6 +180,7 @@ export type CommissionMaxAggregateInputType = {
 
 export type CommissionCountAggregateInputType = {
   id?: true
+  tenantId?: true
   applicationId?: true
   clientId?: true
   clientName?: true
@@ -283,6 +289,7 @@ export type CommissionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type CommissionGroupByOutputType = {
   id: string
+  tenantId: string
   applicationId: string
   clientId: string
   clientName: string
@@ -327,6 +334,7 @@ export type CommissionWhereInput = {
   OR?: Prisma.CommissionWhereInput[]
   NOT?: Prisma.CommissionWhereInput | Prisma.CommissionWhereInput[]
   id?: Prisma.StringFilter<"Commission"> | string
+  tenantId?: Prisma.StringFilter<"Commission"> | string
   applicationId?: Prisma.StringFilter<"Commission"> | string
   clientId?: Prisma.StringFilter<"Commission"> | string
   clientName?: Prisma.StringFilter<"Commission"> | string
@@ -348,6 +356,7 @@ export type CommissionWhereInput = {
 
 export type CommissionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
@@ -373,6 +382,7 @@ export type CommissionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CommissionWhereInput | Prisma.CommissionWhereInput[]
   OR?: Prisma.CommissionWhereInput[]
   NOT?: Prisma.CommissionWhereInput | Prisma.CommissionWhereInput[]
+  tenantId?: Prisma.StringFilter<"Commission"> | string
   clientId?: Prisma.StringFilter<"Commission"> | string
   clientName?: Prisma.StringFilter<"Commission"> | string
   brokerId?: Prisma.StringFilter<"Commission"> | string
@@ -393,6 +403,7 @@ export type CommissionWhereUniqueInput = Prisma.AtLeast<{
 
 export type CommissionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
@@ -422,6 +433,7 @@ export type CommissionScalarWhereWithAggregatesInput = {
   OR?: Prisma.CommissionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CommissionScalarWhereWithAggregatesInput | Prisma.CommissionScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Commission"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Commission"> | string
   applicationId?: Prisma.StringWithAggregatesFilter<"Commission"> | string
   clientId?: Prisma.StringWithAggregatesFilter<"Commission"> | string
   clientName?: Prisma.StringWithAggregatesFilter<"Commission"> | string
@@ -443,6 +455,7 @@ export type CommissionScalarWhereWithAggregatesInput = {
 
 export type CommissionCreateInput = {
   id?: string
+  tenantId?: string
   applicationId: string
   clientId: string
   clientName: string
@@ -464,6 +477,7 @@ export type CommissionCreateInput = {
 
 export type CommissionUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   applicationId: string
   clientId: string
   clientName: string
@@ -485,6 +499,7 @@ export type CommissionUncheckedCreateInput = {
 
 export type CommissionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -506,6 +521,7 @@ export type CommissionUpdateInput = {
 
 export type CommissionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -527,6 +543,7 @@ export type CommissionUncheckedUpdateInput = {
 
 export type CommissionCreateManyInput = {
   id?: string
+  tenantId?: string
   applicationId: string
   clientId: string
   clientName: string
@@ -548,6 +565,7 @@ export type CommissionCreateManyInput = {
 
 export type CommissionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -569,6 +587,7 @@ export type CommissionUpdateManyMutationInput = {
 
 export type CommissionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -590,6 +609,7 @@ export type CommissionUncheckedUpdateManyInput = {
 
 export type CommissionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
@@ -621,6 +641,7 @@ export type CommissionAvgOrderByAggregateInput = {
 
 export type CommissionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
@@ -642,6 +663,7 @@ export type CommissionMaxOrderByAggregateInput = {
 
 export type CommissionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
@@ -679,6 +701,7 @@ export type EnumCommissionStatusFieldUpdateOperationsInput = {
 
 export type CommissionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   applicationId?: boolean
   clientId?: boolean
   clientName?: boolean
@@ -700,6 +723,7 @@ export type CommissionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type CommissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   applicationId?: boolean
   clientId?: boolean
   clientName?: boolean
@@ -721,6 +745,7 @@ export type CommissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 
 export type CommissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   applicationId?: boolean
   clientId?: boolean
   clientName?: boolean
@@ -742,6 +767,7 @@ export type CommissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 
 export type CommissionSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   applicationId?: boolean
   clientId?: boolean
   clientName?: boolean
@@ -761,13 +787,14 @@ export type CommissionSelectScalar = {
   paidAt?: boolean
 }
 
-export type CommissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "clientId" | "clientName" | "brokerId" | "lenderName" | "productName" | "loanCents" | "upfrontBps" | "trailBps" | "brokerShareBps" | "upfrontCents" | "brokerCents" | "trailAnnualCents" | "status" | "accruedAt" | "payableAt" | "paidAt", ExtArgs["result"]["commission"]>
+export type CommissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "applicationId" | "clientId" | "clientName" | "brokerId" | "lenderName" | "productName" | "loanCents" | "upfrontBps" | "trailBps" | "brokerShareBps" | "upfrontCents" | "brokerCents" | "trailAnnualCents" | "status" | "accruedAt" | "payableAt" | "paidAt", ExtArgs["result"]["commission"]>
 
 export type $CommissionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Commission"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     applicationId: string
     clientId: string
     clientName: string
@@ -1209,6 +1236,7 @@ export interface Prisma__CommissionClient<T, Null = never, ExtArgs extends runti
  */
 export interface CommissionFieldRefs {
   readonly id: Prisma.FieldRef<"Commission", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Commission", 'String'>
   readonly applicationId: Prisma.FieldRef<"Commission", 'String'>
   readonly clientId: Prisma.FieldRef<"Commission", 'String'>
   readonly clientName: Prisma.FieldRef<"Commission", 'String'>

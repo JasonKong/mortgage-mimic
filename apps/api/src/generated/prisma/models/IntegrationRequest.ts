@@ -36,6 +36,7 @@ export type IntegrationRequestSumAggregateOutputType = {
 
 export type IntegrationRequestMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   kind: $Enums.IntegrationKind | null
   clientId: string | null
   applicationId: string | null
@@ -51,6 +52,7 @@ export type IntegrationRequestMinAggregateOutputType = {
 
 export type IntegrationRequestMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   kind: $Enums.IntegrationKind | null
   clientId: string | null
   applicationId: string | null
@@ -66,6 +68,7 @@ export type IntegrationRequestMaxAggregateOutputType = {
 
 export type IntegrationRequestCountAggregateOutputType = {
   id: number
+  tenantId: number
   kind: number
   clientId: number
   applicationId: number
@@ -91,6 +94,7 @@ export type IntegrationRequestSumAggregateInputType = {
 
 export type IntegrationRequestMinAggregateInputType = {
   id?: true
+  tenantId?: true
   kind?: true
   clientId?: true
   applicationId?: true
@@ -106,6 +110,7 @@ export type IntegrationRequestMinAggregateInputType = {
 
 export type IntegrationRequestMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   kind?: true
   clientId?: true
   applicationId?: true
@@ -121,6 +126,7 @@ export type IntegrationRequestMaxAggregateInputType = {
 
 export type IntegrationRequestCountAggregateInputType = {
   id?: true
+  tenantId?: true
   kind?: true
   clientId?: true
   applicationId?: true
@@ -223,6 +229,7 @@ export type IntegrationRequestGroupByArgs<ExtArgs extends runtime.Types.Extensio
 
 export type IntegrationRequestGroupByOutputType = {
   id: string
+  tenantId: string
   kind: $Enums.IntegrationKind
   clientId: string
   applicationId: string | null
@@ -261,6 +268,7 @@ export type IntegrationRequestWhereInput = {
   OR?: Prisma.IntegrationRequestWhereInput[]
   NOT?: Prisma.IntegrationRequestWhereInput | Prisma.IntegrationRequestWhereInput[]
   id?: Prisma.StringFilter<"IntegrationRequest"> | string
+  tenantId?: Prisma.StringFilter<"IntegrationRequest"> | string
   kind?: Prisma.EnumIntegrationKindFilter<"IntegrationRequest"> | $Enums.IntegrationKind
   clientId?: Prisma.StringFilter<"IntegrationRequest"> | string
   applicationId?: Prisma.StringNullableFilter<"IntegrationRequest"> | string | null
@@ -277,6 +285,7 @@ export type IntegrationRequestWhereInput = {
 
 export type IntegrationRequestOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -297,6 +306,7 @@ export type IntegrationRequestWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.IntegrationRequestWhereInput | Prisma.IntegrationRequestWhereInput[]
   OR?: Prisma.IntegrationRequestWhereInput[]
   NOT?: Prisma.IntegrationRequestWhereInput | Prisma.IntegrationRequestWhereInput[]
+  tenantId?: Prisma.StringFilter<"IntegrationRequest"> | string
   kind?: Prisma.EnumIntegrationKindFilter<"IntegrationRequest"> | $Enums.IntegrationKind
   clientId?: Prisma.StringFilter<"IntegrationRequest"> | string
   applicationId?: Prisma.StringNullableFilter<"IntegrationRequest"> | string | null
@@ -312,6 +322,7 @@ export type IntegrationRequestWhereUniqueInput = Prisma.AtLeast<{
 
 export type IntegrationRequestOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -335,6 +346,7 @@ export type IntegrationRequestScalarWhereWithAggregatesInput = {
   OR?: Prisma.IntegrationRequestScalarWhereWithAggregatesInput[]
   NOT?: Prisma.IntegrationRequestScalarWhereWithAggregatesInput | Prisma.IntegrationRequestScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"IntegrationRequest"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"IntegrationRequest"> | string
   kind?: Prisma.EnumIntegrationKindWithAggregatesFilter<"IntegrationRequest"> | $Enums.IntegrationKind
   clientId?: Prisma.StringWithAggregatesFilter<"IntegrationRequest"> | string
   applicationId?: Prisma.StringNullableWithAggregatesFilter<"IntegrationRequest"> | string | null
@@ -350,6 +362,7 @@ export type IntegrationRequestScalarWhereWithAggregatesInput = {
 
 export type IntegrationRequestCreateInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.IntegrationKind
   applicationId?: string | null
   status?: $Enums.IntegrationStatus
@@ -365,6 +378,7 @@ export type IntegrationRequestCreateInput = {
 
 export type IntegrationRequestUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.IntegrationKind
   clientId: string
   applicationId?: string | null
@@ -380,6 +394,7 @@ export type IntegrationRequestUncheckedCreateInput = {
 
 export type IntegrationRequestUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumIntegrationKindFieldUpdateOperationsInput | $Enums.IntegrationKind
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumIntegrationStatusFieldUpdateOperationsInput | $Enums.IntegrationStatus
@@ -395,6 +410,7 @@ export type IntegrationRequestUpdateInput = {
 
 export type IntegrationRequestUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumIntegrationKindFieldUpdateOperationsInput | $Enums.IntegrationKind
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -410,6 +426,7 @@ export type IntegrationRequestUncheckedUpdateInput = {
 
 export type IntegrationRequestCreateManyInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.IntegrationKind
   clientId: string
   applicationId?: string | null
@@ -425,6 +442,7 @@ export type IntegrationRequestCreateManyInput = {
 
 export type IntegrationRequestUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumIntegrationKindFieldUpdateOperationsInput | $Enums.IntegrationKind
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumIntegrationStatusFieldUpdateOperationsInput | $Enums.IntegrationStatus
@@ -439,6 +457,7 @@ export type IntegrationRequestUpdateManyMutationInput = {
 
 export type IntegrationRequestUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumIntegrationKindFieldUpdateOperationsInput | $Enums.IntegrationKind
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -464,6 +483,7 @@ export type IntegrationRequestOrderByRelationAggregateInput = {
 
 export type IntegrationRequestCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
@@ -483,6 +503,7 @@ export type IntegrationRequestAvgOrderByAggregateInput = {
 
 export type IntegrationRequestMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
@@ -498,6 +519,7 @@ export type IntegrationRequestMaxOrderByAggregateInput = {
 
 export type IntegrationRequestMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
@@ -567,6 +589,7 @@ export type EnumIntegrationStatusFieldUpdateOperationsInput = {
 
 export type IntegrationRequestCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.IntegrationKind
   applicationId?: string | null
   status?: $Enums.IntegrationStatus
@@ -581,6 +604,7 @@ export type IntegrationRequestCreateWithoutClientInput = {
 
 export type IntegrationRequestUncheckedCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.IntegrationKind
   applicationId?: string | null
   status?: $Enums.IntegrationStatus
@@ -624,6 +648,7 @@ export type IntegrationRequestScalarWhereInput = {
   OR?: Prisma.IntegrationRequestScalarWhereInput[]
   NOT?: Prisma.IntegrationRequestScalarWhereInput | Prisma.IntegrationRequestScalarWhereInput[]
   id?: Prisma.StringFilter<"IntegrationRequest"> | string
+  tenantId?: Prisma.StringFilter<"IntegrationRequest"> | string
   kind?: Prisma.EnumIntegrationKindFilter<"IntegrationRequest"> | $Enums.IntegrationKind
   clientId?: Prisma.StringFilter<"IntegrationRequest"> | string
   applicationId?: Prisma.StringNullableFilter<"IntegrationRequest"> | string | null
@@ -639,6 +664,7 @@ export type IntegrationRequestScalarWhereInput = {
 
 export type IntegrationRequestCreateManyClientInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.IntegrationKind
   applicationId?: string | null
   status?: $Enums.IntegrationStatus
@@ -653,6 +679,7 @@ export type IntegrationRequestCreateManyClientInput = {
 
 export type IntegrationRequestUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumIntegrationKindFieldUpdateOperationsInput | $Enums.IntegrationKind
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumIntegrationStatusFieldUpdateOperationsInput | $Enums.IntegrationStatus
@@ -667,6 +694,7 @@ export type IntegrationRequestUpdateWithoutClientInput = {
 
 export type IntegrationRequestUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumIntegrationKindFieldUpdateOperationsInput | $Enums.IntegrationKind
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumIntegrationStatusFieldUpdateOperationsInput | $Enums.IntegrationStatus
@@ -681,6 +709,7 @@ export type IntegrationRequestUncheckedUpdateWithoutClientInput = {
 
 export type IntegrationRequestUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumIntegrationKindFieldUpdateOperationsInput | $Enums.IntegrationKind
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumIntegrationStatusFieldUpdateOperationsInput | $Enums.IntegrationStatus
@@ -697,6 +726,7 @@ export type IntegrationRequestUncheckedUpdateManyWithoutClientInput = {
 
 export type IntegrationRequestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   kind?: boolean
   clientId?: boolean
   applicationId?: boolean
@@ -713,6 +743,7 @@ export type IntegrationRequestSelect<ExtArgs extends runtime.Types.Extensions.In
 
 export type IntegrationRequestSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   kind?: boolean
   clientId?: boolean
   applicationId?: boolean
@@ -729,6 +760,7 @@ export type IntegrationRequestSelectCreateManyAndReturn<ExtArgs extends runtime.
 
 export type IntegrationRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   kind?: boolean
   clientId?: boolean
   applicationId?: boolean
@@ -745,6 +777,7 @@ export type IntegrationRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.
 
 export type IntegrationRequestSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   kind?: boolean
   clientId?: boolean
   applicationId?: boolean
@@ -758,7 +791,7 @@ export type IntegrationRequestSelectScalar = {
   updatedAt?: boolean
 }
 
-export type IntegrationRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "clientId" | "applicationId" | "status" | "providerRef" | "activeKey" | "attempts" | "lastError" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["integrationRequest"]>
+export type IntegrationRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "kind" | "clientId" | "applicationId" | "status" | "providerRef" | "activeKey" | "attempts" | "lastError" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["integrationRequest"]>
 export type IntegrationRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
@@ -776,6 +809,7 @@ export type $IntegrationRequestPayload<ExtArgs extends runtime.Types.Extensions.
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     kind: $Enums.IntegrationKind
     clientId: string
     applicationId: string | null
@@ -1212,6 +1246,7 @@ export interface Prisma__IntegrationRequestClient<T, Null = never, ExtArgs exten
  */
 export interface IntegrationRequestFieldRefs {
   readonly id: Prisma.FieldRef<"IntegrationRequest", 'String'>
+  readonly tenantId: Prisma.FieldRef<"IntegrationRequest", 'String'>
   readonly kind: Prisma.FieldRef<"IntegrationRequest", 'IntegrationKind'>
   readonly clientId: Prisma.FieldRef<"IntegrationRequest", 'String'>
   readonly applicationId: Prisma.FieldRef<"IntegrationRequest", 'String'>

@@ -36,6 +36,7 @@ export type AssetSumAggregateOutputType = {
 
 export type AssetMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   type: $Enums.AssetType | null
   description: string | null
@@ -44,6 +45,7 @@ export type AssetMinAggregateOutputType = {
 
 export type AssetMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   type: $Enums.AssetType | null
   description: string | null
@@ -52,6 +54,7 @@ export type AssetMaxAggregateOutputType = {
 
 export type AssetCountAggregateOutputType = {
   id: number
+  tenantId: number
   clientId: number
   type: number
   description: number
@@ -70,6 +73,7 @@ export type AssetSumAggregateInputType = {
 
 export type AssetMinAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -78,6 +82,7 @@ export type AssetMinAggregateInputType = {
 
 export type AssetMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -86,6 +91,7 @@ export type AssetMaxAggregateInputType = {
 
 export type AssetCountAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -181,6 +187,7 @@ export type AssetGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type AssetGroupByOutputType = {
   id: string
+  tenantId: string
   clientId: string
   type: $Enums.AssetType
   description: string
@@ -212,6 +219,7 @@ export type AssetWhereInput = {
   OR?: Prisma.AssetWhereInput[]
   NOT?: Prisma.AssetWhereInput | Prisma.AssetWhereInput[]
   id?: Prisma.StringFilter<"Asset"> | string
+  tenantId?: Prisma.StringFilter<"Asset"> | string
   clientId?: Prisma.StringFilter<"Asset"> | string
   type?: Prisma.EnumAssetTypeFilter<"Asset"> | $Enums.AssetType
   description?: Prisma.StringFilter<"Asset"> | string
@@ -221,6 +229,7 @@ export type AssetWhereInput = {
 
 export type AssetOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -233,6 +242,7 @@ export type AssetWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AssetWhereInput | Prisma.AssetWhereInput[]
   OR?: Prisma.AssetWhereInput[]
   NOT?: Prisma.AssetWhereInput | Prisma.AssetWhereInput[]
+  tenantId?: Prisma.StringFilter<"Asset"> | string
   clientId?: Prisma.StringFilter<"Asset"> | string
   type?: Prisma.EnumAssetTypeFilter<"Asset"> | $Enums.AssetType
   description?: Prisma.StringFilter<"Asset"> | string
@@ -242,6 +252,7 @@ export type AssetWhereUniqueInput = Prisma.AtLeast<{
 
 export type AssetOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -258,6 +269,7 @@ export type AssetScalarWhereWithAggregatesInput = {
   OR?: Prisma.AssetScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AssetScalarWhereWithAggregatesInput | Prisma.AssetScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Asset"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Asset"> | string
   clientId?: Prisma.StringWithAggregatesFilter<"Asset"> | string
   type?: Prisma.EnumAssetTypeWithAggregatesFilter<"Asset"> | $Enums.AssetType
   description?: Prisma.StringWithAggregatesFilter<"Asset"> | string
@@ -266,6 +278,7 @@ export type AssetScalarWhereWithAggregatesInput = {
 
 export type AssetCreateInput = {
   id?: string
+  tenantId?: string
   type: $Enums.AssetType
   description: string
   valueCents: number
@@ -274,6 +287,7 @@ export type AssetCreateInput = {
 
 export type AssetUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   clientId: string
   type: $Enums.AssetType
   description: string
@@ -282,6 +296,7 @@ export type AssetUncheckedCreateInput = {
 
 export type AssetUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   valueCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -290,6 +305,7 @@ export type AssetUpdateInput = {
 
 export type AssetUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -298,6 +314,7 @@ export type AssetUncheckedUpdateInput = {
 
 export type AssetCreateManyInput = {
   id?: string
+  tenantId?: string
   clientId: string
   type: $Enums.AssetType
   description: string
@@ -306,6 +323,7 @@ export type AssetCreateManyInput = {
 
 export type AssetUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   valueCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -313,6 +331,7 @@ export type AssetUpdateManyMutationInput = {
 
 export type AssetUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -331,6 +350,7 @@ export type AssetOrderByRelationAggregateInput = {
 
 export type AssetCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -343,6 +363,7 @@ export type AssetAvgOrderByAggregateInput = {
 
 export type AssetMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -351,6 +372,7 @@ export type AssetMaxOrderByAggregateInput = {
 
 export type AssetMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -409,6 +431,7 @@ export type EnumAssetTypeFieldUpdateOperationsInput = {
 
 export type AssetCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.AssetType
   description: string
   valueCents: number
@@ -416,6 +439,7 @@ export type AssetCreateWithoutClientInput = {
 
 export type AssetUncheckedCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.AssetType
   description: string
   valueCents: number
@@ -452,6 +476,7 @@ export type AssetScalarWhereInput = {
   OR?: Prisma.AssetScalarWhereInput[]
   NOT?: Prisma.AssetScalarWhereInput | Prisma.AssetScalarWhereInput[]
   id?: Prisma.StringFilter<"Asset"> | string
+  tenantId?: Prisma.StringFilter<"Asset"> | string
   clientId?: Prisma.StringFilter<"Asset"> | string
   type?: Prisma.EnumAssetTypeFilter<"Asset"> | $Enums.AssetType
   description?: Prisma.StringFilter<"Asset"> | string
@@ -460,6 +485,7 @@ export type AssetScalarWhereInput = {
 
 export type AssetCreateManyClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.AssetType
   description: string
   valueCents: number
@@ -467,6 +493,7 @@ export type AssetCreateManyClientInput = {
 
 export type AssetUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   valueCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -474,6 +501,7 @@ export type AssetUpdateWithoutClientInput = {
 
 export type AssetUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   valueCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -481,6 +509,7 @@ export type AssetUncheckedUpdateWithoutClientInput = {
 
 export type AssetUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   valueCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -490,6 +519,7 @@ export type AssetUncheckedUpdateManyWithoutClientInput = {
 
 export type AssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -499,6 +529,7 @@ export type AssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 
 export type AssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -508,6 +539,7 @@ export type AssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 
 export type AssetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -517,13 +549,14 @@ export type AssetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 
 export type AssetSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
   valueCents?: boolean
 }
 
-export type AssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "type" | "description" | "valueCents", ExtArgs["result"]["asset"]>
+export type AssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clientId" | "type" | "description" | "valueCents", ExtArgs["result"]["asset"]>
 export type AssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
@@ -541,6 +574,7 @@ export type $AssetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     clientId: string
     type: $Enums.AssetType
     description: string
@@ -970,6 +1004,7 @@ export interface Prisma__AssetClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface AssetFieldRefs {
   readonly id: Prisma.FieldRef<"Asset", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Asset", 'String'>
   readonly clientId: Prisma.FieldRef<"Asset", 'String'>
   readonly type: Prisma.FieldRef<"Asset", 'AssetType'>
   readonly description: Prisma.FieldRef<"Asset", 'String'>

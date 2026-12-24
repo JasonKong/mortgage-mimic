@@ -26,6 +26,7 @@ export type AggregateAuditEvent = {
 
 export type AuditEventMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   at: Date | null
   actorId: string | null
   action: string | null
@@ -36,6 +37,7 @@ export type AuditEventMinAggregateOutputType = {
 
 export type AuditEventMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   at: Date | null
   actorId: string | null
   action: string | null
@@ -46,6 +48,7 @@ export type AuditEventMaxAggregateOutputType = {
 
 export type AuditEventCountAggregateOutputType = {
   id: number
+  tenantId: number
   at: number
   actorId: number
   action: number
@@ -61,6 +64,7 @@ export type AuditEventCountAggregateOutputType = {
 
 export type AuditEventMinAggregateInputType = {
   id?: true
+  tenantId?: true
   at?: true
   actorId?: true
   action?: true
@@ -71,6 +75,7 @@ export type AuditEventMinAggregateInputType = {
 
 export type AuditEventMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   at?: true
   actorId?: true
   action?: true
@@ -81,6 +86,7 @@ export type AuditEventMaxAggregateInputType = {
 
 export type AuditEventCountAggregateInputType = {
   id?: true
+  tenantId?: true
   at?: true
   actorId?: true
   action?: true
@@ -167,6 +173,7 @@ export type AuditEventGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type AuditEventGroupByOutputType = {
   id: string
+  tenantId: string | null
   at: Date
   actorId: string | null
   action: string
@@ -201,6 +208,7 @@ export type AuditEventWhereInput = {
   OR?: Prisma.AuditEventWhereInput[]
   NOT?: Prisma.AuditEventWhereInput | Prisma.AuditEventWhereInput[]
   id?: Prisma.StringFilter<"AuditEvent"> | string
+  tenantId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   at?: Prisma.DateTimeFilter<"AuditEvent"> | Date | string
   actorId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   action?: Prisma.StringFilter<"AuditEvent"> | string
@@ -214,6 +222,7 @@ export type AuditEventWhereInput = {
 
 export type AuditEventOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrderInput | Prisma.SortOrder
   at?: Prisma.SortOrder
   actorId?: Prisma.SortOrderInput | Prisma.SortOrder
   action?: Prisma.SortOrder
@@ -230,6 +239,7 @@ export type AuditEventWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AuditEventWhereInput | Prisma.AuditEventWhereInput[]
   OR?: Prisma.AuditEventWhereInput[]
   NOT?: Prisma.AuditEventWhereInput | Prisma.AuditEventWhereInput[]
+  tenantId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   at?: Prisma.DateTimeFilter<"AuditEvent"> | Date | string
   actorId?: Prisma.StringNullableFilter<"AuditEvent"> | string | null
   action?: Prisma.StringFilter<"AuditEvent"> | string
@@ -243,6 +253,7 @@ export type AuditEventWhereUniqueInput = Prisma.AtLeast<{
 
 export type AuditEventOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrderInput | Prisma.SortOrder
   at?: Prisma.SortOrder
   actorId?: Prisma.SortOrderInput | Prisma.SortOrder
   action?: Prisma.SortOrder
@@ -262,6 +273,7 @@ export type AuditEventScalarWhereWithAggregatesInput = {
   OR?: Prisma.AuditEventScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AuditEventScalarWhereWithAggregatesInput | Prisma.AuditEventScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"AuditEvent"> | string
+  tenantId?: Prisma.StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
   at?: Prisma.DateTimeWithAggregatesFilter<"AuditEvent"> | Date | string
   actorId?: Prisma.StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
   action?: Prisma.StringWithAggregatesFilter<"AuditEvent"> | string
@@ -275,6 +287,7 @@ export type AuditEventScalarWhereWithAggregatesInput = {
 
 export type AuditEventCreateInput = {
   id?: string
+  tenantId?: string | null
   at?: Date | string
   actorId?: string | null
   action: string
@@ -288,6 +301,7 @@ export type AuditEventCreateInput = {
 
 export type AuditEventUncheckedCreateInput = {
   id?: string
+  tenantId?: string | null
   at?: Date | string
   actorId?: string | null
   action: string
@@ -301,6 +315,7 @@ export type AuditEventUncheckedCreateInput = {
 
 export type AuditEventUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
@@ -314,6 +329,7 @@ export type AuditEventUpdateInput = {
 
 export type AuditEventUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
@@ -327,6 +343,7 @@ export type AuditEventUncheckedUpdateInput = {
 
 export type AuditEventCreateManyInput = {
   id?: string
+  tenantId?: string | null
   at?: Date | string
   actorId?: string | null
   action: string
@@ -340,6 +357,7 @@ export type AuditEventCreateManyInput = {
 
 export type AuditEventUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
@@ -353,6 +371,7 @@ export type AuditEventUpdateManyMutationInput = {
 
 export type AuditEventUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   action?: Prisma.StringFieldUpdateOperationsInput | string
@@ -366,6 +385,7 @@ export type AuditEventUncheckedUpdateManyInput = {
 
 export type AuditEventCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   at?: Prisma.SortOrder
   actorId?: Prisma.SortOrder
   action?: Prisma.SortOrder
@@ -379,6 +399,7 @@ export type AuditEventCountOrderByAggregateInput = {
 
 export type AuditEventMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   at?: Prisma.SortOrder
   actorId?: Prisma.SortOrder
   action?: Prisma.SortOrder
@@ -389,6 +410,7 @@ export type AuditEventMaxOrderByAggregateInput = {
 
 export type AuditEventMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   at?: Prisma.SortOrder
   actorId?: Prisma.SortOrder
   action?: Prisma.SortOrder
@@ -401,6 +423,7 @@ export type AuditEventMinOrderByAggregateInput = {
 
 export type AuditEventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   at?: boolean
   actorId?: boolean
   action?: boolean
@@ -414,6 +437,7 @@ export type AuditEventSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type AuditEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   at?: boolean
   actorId?: boolean
   action?: boolean
@@ -427,6 +451,7 @@ export type AuditEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 
 export type AuditEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   at?: boolean
   actorId?: boolean
   action?: boolean
@@ -440,6 +465,7 @@ export type AuditEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 
 export type AuditEventSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   at?: boolean
   actorId?: boolean
   action?: boolean
@@ -451,13 +477,14 @@ export type AuditEventSelectScalar = {
   meta?: boolean
 }
 
-export type AuditEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "at" | "actorId" | "action" | "entityType" | "entityId" | "clientId" | "before" | "after" | "meta", ExtArgs["result"]["auditEvent"]>
+export type AuditEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "at" | "actorId" | "action" | "entityType" | "entityId" | "clientId" | "before" | "after" | "meta", ExtArgs["result"]["auditEvent"]>
 
 export type $AuditEventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AuditEvent"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string | null
     at: Date
     actorId: string | null
     action: string
@@ -891,6 +918,7 @@ export interface Prisma__AuditEventClient<T, Null = never, ExtArgs extends runti
  */
 export interface AuditEventFieldRefs {
   readonly id: Prisma.FieldRef<"AuditEvent", 'String'>
+  readonly tenantId: Prisma.FieldRef<"AuditEvent", 'String'>
   readonly at: Prisma.FieldRef<"AuditEvent", 'DateTime'>
   readonly actorId: Prisma.FieldRef<"AuditEvent", 'String'>
   readonly action: Prisma.FieldRef<"AuditEvent", 'String'>

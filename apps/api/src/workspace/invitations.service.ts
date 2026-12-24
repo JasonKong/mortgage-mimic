@@ -7,6 +7,7 @@ import { AuthService } from '../auth/auth.service';
 import { ClientsService } from '../clients/clients.service';
 import { JobsService } from '../jobs/jobs.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { runInTenant } from '../prisma/tenant-context';
 
 const TTL_MS = 7 * 24 * 3600 * 1000;
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
@@ -25,7 +26,7 @@ export class InvitationsService {
   async invite(user: AuthUser, clientId: string) {
     const client = await this.clients.getAccessible(user, clientId);
     if (client.userId) throw new ConflictException('This client already has a login');
-    const taken = await this.prisma.user.findUnique({ where: { email: client.email.toLowerCase() } });
+    const taken = await this.prisma.tenantOfUserEmail(client.email.toLowerCase()); // 登录邮箱全平台唯一
     if (taken) throw new ConflictException('A user with this email already exists');
 
     const token = randomBytes(32).toString('base64url');
@@ -47,6 +48,11 @@ export class InvitationsService {
 
   /** 公开接口：凭令牌设置密码，创建 CLIENT 账号并绑定档案，直接登录。 */
   async accept(dto: AcceptInviteInput) {
+    const tenantId = await this.prisma.tenantOfInvitation(sha256(dto.token));
+    return runInTenant(tenantId, () => this.acceptInTenant(dto));
+  }
+
+  private async acceptInTenant(dto: AcceptInviteInput) {
     const inv = await this.prisma.invitation.findUnique({ where: { tokenHash: sha256(dto.token) }, include: { client: true } });
     if (!inv || inv.acceptedAt || inv.expiresAt < new Date()) {
       throw new UnauthorizedException('This invitation link is invalid or has expired');

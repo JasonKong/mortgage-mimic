@@ -511,5 +511,37 @@ wait_for "核验不通过记为被拒" 20 '[ "$(status_of $RITA $K4)" = REJECTED
 call DELETE "/clients/$RITA" "$B1"
 control '{}'
 
+echo "# 阶段 5：租户隔离（HTTP）"
+login() { call POST /auth/login "" "{\"email\":\"$1\",\"password\":\"Passw0rd!demo\"}"; echo "$BODY_OUT" | json "d['accessToken']"; }
+RIVAL=$(login admin@rival.test); ADMIN=$(login admin@mimic.test); B1=$(login broker1@mimic.test)
+call GET /clients "$RIVAL"; expect_eq "对手公司管理员只看到自己的客户" "$(echo "$BODY_OUT" | json "sorted(c['name'] for c in d)")" "['Carol Rival']"
+call GET /clients "$ADMIN"; expect_eq "本公司管理员看不到对手客户" "$(echo "$BODY_OUT" | json "any(c['name']=='Carol Rival' for c in d)")" False
+call GET /clients "$B1"; ALICE=$(echo "$BODY_OUT" | json "[c['id'] for c in d if c['name']=='Alice Anderson'][0]")
+call GET "/clients/$ALICE/applications" "$B1"; AAPP=$(echo "$BODY_OUT" | json "d[0]['id']")
+for path in "/clients/$ALICE" "/clients/$ALICE/applications" "/applications/$AAPP" "/applications/$AAPP/history" "/clients/$ALICE/documents" "/clients/$ALICE/notes" "/clients/$ALICE/audit" "/clients/$ALICE/integrations"; do
+  call GET "$path" "$RIVAL"; expect "对手管理员访问 ${path%%/$ALICE*}/…${path##*/} → 404" 404
+done
+call PATCH "/clients/$ALICE" "$RIVAL" '{"name":"Hacked"}'; expect "跨租户改客户 404" 404
+call DELETE "/clients/$ALICE" "$RIVAL"; expect "跨租户删客户 404" 404
+call POST "/clients/$ALICE/notes" "$RIVAL" '{"body":"x"}'; expect "跨租户写备注 404" 404
+call GET /commissions "$RIVAL"; expect_eq "对手看不到本公司佣金" "$(echo "$BODY_OUT" | json "len(d)")" 0
+call GET /tasks "$RIVAL"; expect_eq "对手看不到本公司待办" "$(echo "$BODY_OUT" | json "len(d)")" 0
+call GET /products "$RIVAL"; PID=$(echo "$BODY_OUT" | json "d[0]['id']")
+call PATCH "/products/$PID" "$RIVAL" '{"rateBps":100}'; expect "租户管理员不能改全平台产品目录 403" 403
+call POST /clients "$RIVAL" '{"name":"Dup","email":"alice@example.test"}'; expect "另一家公司可以有同邮箱的客户" 201
+call DELETE "/clients/$(echo "$BODY_OUT" | json "d['id']")" "$RIVAL"
+B3=$(login broker@rival.test); B1ID=$("${DB_EXEC[@]}" -c "select id from users where email='broker1@mimic.test'")
+call POST /clients "$RIVAL" "{\"name\":\"X\",\"email\":\"x-$(date +%s)@e.test\",\"brokerId\":\"$B1ID\"}"; expect "不能把客户指派给别家的经纪人 400" 400
+
+echo "# 租户隔离（数据库层，绕过应用代码直接用应用账号）"
+asapp() { docker compose exec -T db psql "postgresql://mimic_app:mimic_app@localhost:5432/mimic${2:+?options=-c%20app.tenant_id%3D$2}" -At -c "$1" 2>&1; }
+T1=11111111-1111-4111-8111-111111111111; T2=22222222-2222-4222-8222-222222222222
+expect_eq "不设租户：什么都读不到" "$(asapp 'select count(*) from clients')" 0
+expect_eq "忘写 where 也只看到本租户" "$(asapp 'select count(distinct "tenantId") from clients' $T2)" 1
+expect_eq "跨租户 update 影响 0 行" "$(asapp "update clients set name='x' where id='$ALICE'" $T2)" "UPDATE 0"
+expect_eq "不能往别的租户插入" "$(asapp "insert into clients (id,\"tenantId\",name,email,\"brokerId\",\"updatedAt\") values ('z','$T1','z','z@z','$B1ID',now())" $T2 | grep -c 'row-level security')" 1
+expect_eq "不能挂到别家的客户下（外键检查不受 RLS 约束，靠策略补）" "$(asapp "insert into notes (id,\"clientId\",\"authorId\",body) values ('z','$ALICE','$B1ID','x')" $T2 | grep -c 'row-level security')" 1
+expect_eq "应用账号改不了审计记录" "$(asapp "delete from audit_events" $T1 | grep -c 'permission denied')" 1
+
 echo
 if [ "$fails" -eq 0 ]; then echo "ALL PASSED ($total checks)"; else echo "$fails of $total FAILED"; exit 1; fi

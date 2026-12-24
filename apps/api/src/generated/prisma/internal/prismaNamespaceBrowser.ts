@@ -69,7 +69,8 @@ export const ModelName = {
   IntegrationRequest: 'IntegrationRequest',
   WebhookEvent: 'WebhookEvent',
   CommissionRule: 'CommissionRule',
-  Commission: 'Commission'
+  Commission: 'Commission',
+  Tenant: 'Tenant'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -90,10 +91,12 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   email: 'email',
   name: 'name',
   passwordHash: 'passwordHash',
   role: 'role',
+  platformAdmin: 'platformAdmin',
   createdAt: 'createdAt'
 } as const
 
@@ -102,9 +105,11 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 export const ClientScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   name: 'name',
   email: 'email',
   phone: 'phone',
+  taxNumberEnc: 'taxNumberEnc',
   brokerId: 'brokerId',
   userId: 'userId',
   createdAt: 'createdAt',
@@ -116,6 +121,7 @@ export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof 
 
 export const HouseholdMemberScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   name: 'name',
   relationship: 'relationship',
@@ -128,6 +134,7 @@ export type HouseholdMemberScalarFieldEnum = (typeof HouseholdMemberScalarFieldE
 
 export const IncomeScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   type: 'type',
   description: 'description',
@@ -140,6 +147,7 @@ export type IncomeScalarFieldEnum = (typeof IncomeScalarFieldEnum)[keyof typeof 
 
 export const AssetScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   type: 'type',
   description: 'description',
@@ -151,6 +159,7 @@ export type AssetScalarFieldEnum = (typeof AssetScalarFieldEnum)[keyof typeof As
 
 export const LiabilityScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   type: 'type',
   description: 'description',
@@ -164,6 +173,7 @@ export type LiabilityScalarFieldEnum = (typeof LiabilityScalarFieldEnum)[keyof t
 
 export const ApplicationScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   status: 'status',
   purpose: 'purpose',
@@ -184,6 +194,7 @@ export type ApplicationScalarFieldEnum = (typeof ApplicationScalarFieldEnum)[key
 
 export const DocumentScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   applicationId: 'applicationId',
   kind: 'kind',
@@ -204,6 +215,7 @@ export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typ
 
 export const AuditEventScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   at: 'at',
   actorId: 'actorId',
   action: 'action',
@@ -220,6 +232,7 @@ export type AuditEventScalarFieldEnum = (typeof AuditEventScalarFieldEnum)[keyof
 
 export const NoteScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   applicationId: 'applicationId',
   authorId: 'authorId',
@@ -232,6 +245,7 @@ export type NoteScalarFieldEnum = (typeof NoteScalarFieldEnum)[keyof typeof Note
 
 export const TaskScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   applicationId: 'applicationId',
   assigneeId: 'assigneeId',
@@ -247,6 +261,7 @@ export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof Task
 
 export const NotificationScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   userId: 'userId',
   kind: 'kind',
   title: 'title',
@@ -261,6 +276,7 @@ export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[k
 
 export const InvitationScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   tokenHash: 'tokenHash',
   expiresAt: 'expiresAt',
@@ -303,6 +319,7 @@ export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeo
 
 export const IntegrationRequestScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   kind: 'kind',
   clientId: 'clientId',
   applicationId: 'applicationId',
@@ -340,6 +357,7 @@ export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnu
 
 export const CommissionScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   applicationId: 'applicationId',
   clientId: 'clientId',
   clientName: 'clientName',
@@ -360,6 +378,15 @@ export const CommissionScalarFieldEnum = {
 } as const
 
 export type CommissionScalarFieldEnum = (typeof CommissionScalarFieldEnum)[keyof typeof CommissionScalarFieldEnum]
+
+
+export const TenantScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
 
 
 export const SortOrder = {

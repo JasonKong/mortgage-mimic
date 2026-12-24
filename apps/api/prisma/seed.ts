@@ -3,32 +3,43 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, type Role } from '../src/generated/prisma/client';
 import { hashPassword } from '../src/auth/password';
 
-const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
+const TENANT = '11111111-1111-4111-8111-111111111111'; // 与迁移里回填旧数据用的 id 一致
+const RIVAL = '22222222-2222-4222-8222-222222222222'; // 第二家经纪公司，用来验证隔离
+const connect = (tenantId: string) => new PrismaClient({
+  adapter: new PrismaPg({ connectionString: process.env.MIGRATION_DATABASE_URL, options: `-c app.tenant_id=${tenantId}` }),
+});
+const prisma = connect(TENANT);
 const PASSWORD = 'Passw0rd!demo';
 
-async function user(email: string, name: string, role: Role) {
+async function user(email: string, name: string, role: Role, db = prisma) {
   const passwordHash = await hashPassword(PASSWORD);
-  return prisma.user.upsert({ where: { email }, update: { name, role }, create: { email, name, role, passwordHash } });
+  return db.user.upsert({ where: { email }, update: { name, role }, create: { email, name, role, passwordHash } });
 }
 
 async function main() {
-  await user('admin@mimic.test', 'Ada Admin', 'ADMIN');
+  // 仅开发环境：给应用角色开启登录（生产环境由运维创建并管理密码）
+  await prisma.$executeRawUnsafe(`ALTER ROLE mimic_app LOGIN PASSWORD 'mimic_app'`);
+  for (const [id, name] of [[TENANT, 'Mimic Brokerage'], [RIVAL, 'Rival Mortgages']]) {
+    await prisma.tenant.upsert({ where: { id }, update: { name }, create: { id, name } });
+  }
+  const admin = await user('admin@mimic.test', 'Ada Admin', 'ADMIN');
+  await prisma.user.update({ where: { id: admin.id }, data: { platformAdmin: true } });
   const broker1 = await user('broker1@mimic.test', 'Brenda Broker', 'BROKER');
   const broker2 = await user('broker2@mimic.test', 'Barry Broker', 'BROKER');
   const sam = await user('sam@mimic.test', 'Sam Client', 'CLIENT');
 
   const alice = await prisma.client.upsert({
-    where: { email: 'alice@example.test' },
+    where: { tenantId_email: { tenantId: TENANT, email: 'alice@example.test' } },
     update: {},
     create: { name: 'Alice Anderson', email: 'alice@example.test', phone: '021 000 0001', brokerId: broker1.id },
   });
   await prisma.client.upsert({
-    where: { email: 'sam@mimic.test' },
+    where: { tenantId_email: { tenantId: TENANT, email: 'sam@mimic.test' } },
     update: { userId: sam.id },
     create: { name: 'Sam Client', email: 'sam@mimic.test', brokerId: broker1.id, userId: sam.id },
   });
   await prisma.client.upsert({
-    where: { email: 'bob@example.test' },
+    where: { tenantId_email: { tenantId: TENANT, email: 'bob@example.test' } },
     update: {},
     create: { name: 'Bob Brown', email: 'bob@example.test', phone: '021 000 0002', brokerId: broker2.id },
   });
@@ -117,6 +128,15 @@ async function main() {
       await prisma.product.create({ data: { ...pr, lenderId: lender.id, rateType: pr.rateType as 'FIXED' | 'VARIABLE', repayment: pr.repayment as 'PI' | 'IO' } });
     }
   }
+  const rival = connect(RIVAL);
+  await user('admin@rival.test', 'Rita Rival', 'ADMIN', rival);
+  const broker3 = await user('broker@rival.test', 'Rob Rival', 'BROKER', rival);
+  await rival.client.upsert({
+    where: { tenantId_email: { tenantId: RIVAL, email: 'carol@example.test' } },
+    update: {},
+    create: { name: 'Carol Rival', email: 'carol@example.test', brokerId: broker3.id },
+  });
+  await rival.$disconnect();
   console.log('Seeded: admin, 2 brokers, 1 client user, 3 clients, 3 lenders / 6 products.');
 }
 

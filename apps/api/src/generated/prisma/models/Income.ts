@@ -36,6 +36,7 @@ export type IncomeSumAggregateOutputType = {
 
 export type IncomeMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   type: $Enums.IncomeType | null
   description: string | null
@@ -45,6 +46,7 @@ export type IncomeMinAggregateOutputType = {
 
 export type IncomeMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   type: $Enums.IncomeType | null
   description: string | null
@@ -54,6 +56,7 @@ export type IncomeMaxAggregateOutputType = {
 
 export type IncomeCountAggregateOutputType = {
   id: number
+  tenantId: number
   clientId: number
   type: number
   description: number
@@ -73,6 +76,7 @@ export type IncomeSumAggregateInputType = {
 
 export type IncomeMinAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -82,6 +86,7 @@ export type IncomeMinAggregateInputType = {
 
 export type IncomeMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -91,6 +96,7 @@ export type IncomeMaxAggregateInputType = {
 
 export type IncomeCountAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -187,6 +193,7 @@ export type IncomeGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type IncomeGroupByOutputType = {
   id: string
+  tenantId: string
   clientId: string
   type: $Enums.IncomeType
   description: string
@@ -219,6 +226,7 @@ export type IncomeWhereInput = {
   OR?: Prisma.IncomeWhereInput[]
   NOT?: Prisma.IncomeWhereInput | Prisma.IncomeWhereInput[]
   id?: Prisma.StringFilter<"Income"> | string
+  tenantId?: Prisma.StringFilter<"Income"> | string
   clientId?: Prisma.StringFilter<"Income"> | string
   type?: Prisma.EnumIncomeTypeFilter<"Income"> | $Enums.IncomeType
   description?: Prisma.StringFilter<"Income"> | string
@@ -229,6 +237,7 @@ export type IncomeWhereInput = {
 
 export type IncomeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -242,6 +251,7 @@ export type IncomeWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.IncomeWhereInput | Prisma.IncomeWhereInput[]
   OR?: Prisma.IncomeWhereInput[]
   NOT?: Prisma.IncomeWhereInput | Prisma.IncomeWhereInput[]
+  tenantId?: Prisma.StringFilter<"Income"> | string
   clientId?: Prisma.StringFilter<"Income"> | string
   type?: Prisma.EnumIncomeTypeFilter<"Income"> | $Enums.IncomeType
   description?: Prisma.StringFilter<"Income"> | string
@@ -252,6 +262,7 @@ export type IncomeWhereUniqueInput = Prisma.AtLeast<{
 
 export type IncomeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -269,6 +280,7 @@ export type IncomeScalarWhereWithAggregatesInput = {
   OR?: Prisma.IncomeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.IncomeScalarWhereWithAggregatesInput | Prisma.IncomeScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Income"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Income"> | string
   clientId?: Prisma.StringWithAggregatesFilter<"Income"> | string
   type?: Prisma.EnumIncomeTypeWithAggregatesFilter<"Income"> | $Enums.IncomeType
   description?: Prisma.StringWithAggregatesFilter<"Income"> | string
@@ -278,6 +290,7 @@ export type IncomeScalarWhereWithAggregatesInput = {
 
 export type IncomeCreateInput = {
   id?: string
+  tenantId?: string
   type: $Enums.IncomeType
   description: string
   amountCents: number
@@ -287,6 +300,7 @@ export type IncomeCreateInput = {
 
 export type IncomeUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   clientId: string
   type: $Enums.IncomeType
   description: string
@@ -296,6 +310,7 @@ export type IncomeUncheckedCreateInput = {
 
 export type IncomeUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumIncomeTypeFieldUpdateOperationsInput | $Enums.IncomeType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -305,6 +320,7 @@ export type IncomeUpdateInput = {
 
 export type IncomeUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumIncomeTypeFieldUpdateOperationsInput | $Enums.IncomeType
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -314,6 +330,7 @@ export type IncomeUncheckedUpdateInput = {
 
 export type IncomeCreateManyInput = {
   id?: string
+  tenantId?: string
   clientId: string
   type: $Enums.IncomeType
   description: string
@@ -323,6 +340,7 @@ export type IncomeCreateManyInput = {
 
 export type IncomeUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumIncomeTypeFieldUpdateOperationsInput | $Enums.IncomeType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -331,6 +349,7 @@ export type IncomeUpdateManyMutationInput = {
 
 export type IncomeUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumIncomeTypeFieldUpdateOperationsInput | $Enums.IncomeType
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -350,6 +369,7 @@ export type IncomeOrderByRelationAggregateInput = {
 
 export type IncomeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -363,6 +383,7 @@ export type IncomeAvgOrderByAggregateInput = {
 
 export type IncomeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -372,6 +393,7 @@ export type IncomeMaxOrderByAggregateInput = {
 
 export type IncomeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -443,6 +465,7 @@ export type EnumFrequencyFieldUpdateOperationsInput = {
 
 export type IncomeCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.IncomeType
   description: string
   amountCents: number
@@ -451,6 +474,7 @@ export type IncomeCreateWithoutClientInput = {
 
 export type IncomeUncheckedCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.IncomeType
   description: string
   amountCents: number
@@ -488,6 +512,7 @@ export type IncomeScalarWhereInput = {
   OR?: Prisma.IncomeScalarWhereInput[]
   NOT?: Prisma.IncomeScalarWhereInput | Prisma.IncomeScalarWhereInput[]
   id?: Prisma.StringFilter<"Income"> | string
+  tenantId?: Prisma.StringFilter<"Income"> | string
   clientId?: Prisma.StringFilter<"Income"> | string
   type?: Prisma.EnumIncomeTypeFilter<"Income"> | $Enums.IncomeType
   description?: Prisma.StringFilter<"Income"> | string
@@ -497,6 +522,7 @@ export type IncomeScalarWhereInput = {
 
 export type IncomeCreateManyClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.IncomeType
   description: string
   amountCents: number
@@ -505,6 +531,7 @@ export type IncomeCreateManyClientInput = {
 
 export type IncomeUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumIncomeTypeFieldUpdateOperationsInput | $Enums.IncomeType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -513,6 +540,7 @@ export type IncomeUpdateWithoutClientInput = {
 
 export type IncomeUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumIncomeTypeFieldUpdateOperationsInput | $Enums.IncomeType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -521,6 +549,7 @@ export type IncomeUncheckedUpdateWithoutClientInput = {
 
 export type IncomeUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumIncomeTypeFieldUpdateOperationsInput | $Enums.IncomeType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -531,6 +560,7 @@ export type IncomeUncheckedUpdateManyWithoutClientInput = {
 
 export type IncomeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -541,6 +571,7 @@ export type IncomeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 
 export type IncomeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -551,6 +582,7 @@ export type IncomeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
 
 export type IncomeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -561,6 +593,7 @@ export type IncomeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 
 export type IncomeSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -568,7 +601,7 @@ export type IncomeSelectScalar = {
   frequency?: boolean
 }
 
-export type IncomeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "type" | "description" | "amountCents" | "frequency", ExtArgs["result"]["income"]>
+export type IncomeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clientId" | "type" | "description" | "amountCents" | "frequency", ExtArgs["result"]["income"]>
 export type IncomeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
@@ -586,6 +619,7 @@ export type $IncomePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     clientId: string
     type: $Enums.IncomeType
     description: string
@@ -1016,6 +1050,7 @@ export interface Prisma__IncomeClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface IncomeFieldRefs {
   readonly id: Prisma.FieldRef<"Income", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Income", 'String'>
   readonly clientId: Prisma.FieldRef<"Income", 'String'>
   readonly type: Prisma.FieldRef<"Income", 'IncomeType'>
   readonly description: Prisma.FieldRef<"Income", 'String'>

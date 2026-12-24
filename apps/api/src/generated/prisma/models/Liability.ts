@@ -40,6 +40,7 @@ export type LiabilitySumAggregateOutputType = {
 
 export type LiabilityMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   type: $Enums.LiabilityType | null
   description: string | null
@@ -50,6 +51,7 @@ export type LiabilityMinAggregateOutputType = {
 
 export type LiabilityMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   type: $Enums.LiabilityType | null
   description: string | null
@@ -60,6 +62,7 @@ export type LiabilityMaxAggregateOutputType = {
 
 export type LiabilityCountAggregateOutputType = {
   id: number
+  tenantId: number
   clientId: number
   type: number
   description: number
@@ -84,6 +87,7 @@ export type LiabilitySumAggregateInputType = {
 
 export type LiabilityMinAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -94,6 +98,7 @@ export type LiabilityMinAggregateInputType = {
 
 export type LiabilityMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -104,6 +109,7 @@ export type LiabilityMaxAggregateInputType = {
 
 export type LiabilityCountAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   type?: true
   description?: true
@@ -201,6 +207,7 @@ export type LiabilityGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 
 export type LiabilityGroupByOutputType = {
   id: string
+  tenantId: string
   clientId: string
   type: $Enums.LiabilityType
   description: string
@@ -234,6 +241,7 @@ export type LiabilityWhereInput = {
   OR?: Prisma.LiabilityWhereInput[]
   NOT?: Prisma.LiabilityWhereInput | Prisma.LiabilityWhereInput[]
   id?: Prisma.StringFilter<"Liability"> | string
+  tenantId?: Prisma.StringFilter<"Liability"> | string
   clientId?: Prisma.StringFilter<"Liability"> | string
   type?: Prisma.EnumLiabilityTypeFilter<"Liability"> | $Enums.LiabilityType
   description?: Prisma.StringFilter<"Liability"> | string
@@ -245,6 +253,7 @@ export type LiabilityWhereInput = {
 
 export type LiabilityOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -259,6 +268,7 @@ export type LiabilityWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.LiabilityWhereInput | Prisma.LiabilityWhereInput[]
   OR?: Prisma.LiabilityWhereInput[]
   NOT?: Prisma.LiabilityWhereInput | Prisma.LiabilityWhereInput[]
+  tenantId?: Prisma.StringFilter<"Liability"> | string
   clientId?: Prisma.StringFilter<"Liability"> | string
   type?: Prisma.EnumLiabilityTypeFilter<"Liability"> | $Enums.LiabilityType
   description?: Prisma.StringFilter<"Liability"> | string
@@ -270,6 +280,7 @@ export type LiabilityWhereUniqueInput = Prisma.AtLeast<{
 
 export type LiabilityOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -288,6 +299,7 @@ export type LiabilityScalarWhereWithAggregatesInput = {
   OR?: Prisma.LiabilityScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LiabilityScalarWhereWithAggregatesInput | Prisma.LiabilityScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Liability"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Liability"> | string
   clientId?: Prisma.StringWithAggregatesFilter<"Liability"> | string
   type?: Prisma.EnumLiabilityTypeWithAggregatesFilter<"Liability"> | $Enums.LiabilityType
   description?: Prisma.StringWithAggregatesFilter<"Liability"> | string
@@ -298,6 +310,7 @@ export type LiabilityScalarWhereWithAggregatesInput = {
 
 export type LiabilityCreateInput = {
   id?: string
+  tenantId?: string
   type: $Enums.LiabilityType
   description: string
   balanceCents: number
@@ -308,6 +321,7 @@ export type LiabilityCreateInput = {
 
 export type LiabilityUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   clientId: string
   type: $Enums.LiabilityType
   description: string
@@ -318,6 +332,7 @@ export type LiabilityUncheckedCreateInput = {
 
 export type LiabilityUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLiabilityTypeFieldUpdateOperationsInput | $Enums.LiabilityType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   balanceCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -328,6 +343,7 @@ export type LiabilityUpdateInput = {
 
 export type LiabilityUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLiabilityTypeFieldUpdateOperationsInput | $Enums.LiabilityType
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -338,6 +354,7 @@ export type LiabilityUncheckedUpdateInput = {
 
 export type LiabilityCreateManyInput = {
   id?: string
+  tenantId?: string
   clientId: string
   type: $Enums.LiabilityType
   description: string
@@ -348,6 +365,7 @@ export type LiabilityCreateManyInput = {
 
 export type LiabilityUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLiabilityTypeFieldUpdateOperationsInput | $Enums.LiabilityType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   balanceCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -357,6 +375,7 @@ export type LiabilityUpdateManyMutationInput = {
 
 export type LiabilityUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLiabilityTypeFieldUpdateOperationsInput | $Enums.LiabilityType
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -377,6 +396,7 @@ export type LiabilityOrderByRelationAggregateInput = {
 
 export type LiabilityCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -393,6 +413,7 @@ export type LiabilityAvgOrderByAggregateInput = {
 
 export type LiabilityMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -403,6 +424,7 @@ export type LiabilityMaxOrderByAggregateInput = {
 
 export type LiabilityMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -473,6 +495,7 @@ export type NullableIntFieldUpdateOperationsInput = {
 
 export type LiabilityCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.LiabilityType
   description: string
   balanceCents: number
@@ -482,6 +505,7 @@ export type LiabilityCreateWithoutClientInput = {
 
 export type LiabilityUncheckedCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.LiabilityType
   description: string
   balanceCents: number
@@ -520,6 +544,7 @@ export type LiabilityScalarWhereInput = {
   OR?: Prisma.LiabilityScalarWhereInput[]
   NOT?: Prisma.LiabilityScalarWhereInput | Prisma.LiabilityScalarWhereInput[]
   id?: Prisma.StringFilter<"Liability"> | string
+  tenantId?: Prisma.StringFilter<"Liability"> | string
   clientId?: Prisma.StringFilter<"Liability"> | string
   type?: Prisma.EnumLiabilityTypeFilter<"Liability"> | $Enums.LiabilityType
   description?: Prisma.StringFilter<"Liability"> | string
@@ -530,6 +555,7 @@ export type LiabilityScalarWhereInput = {
 
 export type LiabilityCreateManyClientInput = {
   id?: string
+  tenantId?: string
   type: $Enums.LiabilityType
   description: string
   balanceCents: number
@@ -539,6 +565,7 @@ export type LiabilityCreateManyClientInput = {
 
 export type LiabilityUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLiabilityTypeFieldUpdateOperationsInput | $Enums.LiabilityType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   balanceCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -548,6 +575,7 @@ export type LiabilityUpdateWithoutClientInput = {
 
 export type LiabilityUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLiabilityTypeFieldUpdateOperationsInput | $Enums.LiabilityType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   balanceCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -557,6 +585,7 @@ export type LiabilityUncheckedUpdateWithoutClientInput = {
 
 export type LiabilityUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLiabilityTypeFieldUpdateOperationsInput | $Enums.LiabilityType
   description?: Prisma.StringFieldUpdateOperationsInput | string
   balanceCents?: Prisma.IntFieldUpdateOperationsInput | number
@@ -568,6 +597,7 @@ export type LiabilityUncheckedUpdateManyWithoutClientInput = {
 
 export type LiabilitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -579,6 +609,7 @@ export type LiabilitySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type LiabilitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -590,6 +621,7 @@ export type LiabilitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
 
 export type LiabilitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -601,6 +633,7 @@ export type LiabilitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 
 export type LiabilitySelectScalar = {
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   type?: boolean
   description?: boolean
@@ -609,7 +642,7 @@ export type LiabilitySelectScalar = {
   monthlyRepaymentCents?: boolean
 }
 
-export type LiabilityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "type" | "description" | "balanceCents" | "limitCents" | "monthlyRepaymentCents", ExtArgs["result"]["liability"]>
+export type LiabilityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clientId" | "type" | "description" | "balanceCents" | "limitCents" | "monthlyRepaymentCents", ExtArgs["result"]["liability"]>
 export type LiabilityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
@@ -627,6 +660,7 @@ export type $LiabilityPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     clientId: string
     type: $Enums.LiabilityType
     description: string
@@ -1058,6 +1092,7 @@ export interface Prisma__LiabilityClient<T, Null = never, ExtArgs extends runtim
  */
 export interface LiabilityFieldRefs {
   readonly id: Prisma.FieldRef<"Liability", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Liability", 'String'>
   readonly clientId: Prisma.FieldRef<"Liability", 'String'>
   readonly type: Prisma.FieldRef<"Liability", 'LiabilityType'>
   readonly description: Prisma.FieldRef<"Liability", 'String'>

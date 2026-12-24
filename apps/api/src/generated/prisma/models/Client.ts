@@ -26,9 +26,11 @@ export type AggregateClient = {
 
 export type ClientMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   name: string | null
   email: string | null
   phone: string | null
+  taxNumberEnc: string | null
   brokerId: string | null
   userId: string | null
   createdAt: Date | null
@@ -37,9 +39,11 @@ export type ClientMinAggregateOutputType = {
 
 export type ClientMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   name: string | null
   email: string | null
   phone: string | null
+  taxNumberEnc: string | null
   brokerId: string | null
   userId: string | null
   createdAt: Date | null
@@ -48,9 +52,11 @@ export type ClientMaxAggregateOutputType = {
 
 export type ClientCountAggregateOutputType = {
   id: number
+  tenantId: number
   name: number
   email: number
   phone: number
+  taxNumberEnc: number
   brokerId: number
   userId: number
   createdAt: number
@@ -61,9 +67,11 @@ export type ClientCountAggregateOutputType = {
 
 export type ClientMinAggregateInputType = {
   id?: true
+  tenantId?: true
   name?: true
   email?: true
   phone?: true
+  taxNumberEnc?: true
   brokerId?: true
   userId?: true
   createdAt?: true
@@ -72,9 +80,11 @@ export type ClientMinAggregateInputType = {
 
 export type ClientMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   name?: true
   email?: true
   phone?: true
+  taxNumberEnc?: true
   brokerId?: true
   userId?: true
   createdAt?: true
@@ -83,9 +93,11 @@ export type ClientMaxAggregateInputType = {
 
 export type ClientCountAggregateInputType = {
   id?: true
+  tenantId?: true
   name?: true
   email?: true
   phone?: true
+  taxNumberEnc?: true
   brokerId?: true
   userId?: true
   createdAt?: true
@@ -167,9 +179,11 @@ export type ClientGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type ClientGroupByOutputType = {
   id: string
+  tenantId: string
   name: string
   email: string
   phone: string | null
+  taxNumberEnc: string | null
   brokerId: string
   userId: string | null
   createdAt: Date
@@ -199,9 +213,11 @@ export type ClientWhereInput = {
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   id?: Prisma.StringFilter<"Client"> | string
+  tenantId?: Prisma.StringFilter<"Client"> | string
   name?: Prisma.StringFilter<"Client"> | string
   email?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  taxNumberEnc?: Prisma.StringNullableFilter<"Client"> | string | null
   brokerId?: Prisma.StringFilter<"Client"> | string
   userId?: Prisma.StringNullableFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -222,9 +238,11 @@ export type ClientWhereInput = {
 
 export type ClientOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxNumberEnc?: Prisma.SortOrderInput | Prisma.SortOrder
   brokerId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -245,13 +263,16 @@ export type ClientOrderByWithRelationInput = {
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  email?: string
   userId?: string
+  tenantId_email?: Prisma.ClientTenantIdEmailCompoundUniqueInput
   AND?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
+  tenantId?: Prisma.StringFilter<"Client"> | string
   name?: Prisma.StringFilter<"Client"> | string
+  email?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  taxNumberEnc?: Prisma.StringNullableFilter<"Client"> | string | null
   brokerId?: Prisma.StringFilter<"Client"> | string
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -267,13 +288,15 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   tasks?: Prisma.TaskListRelationFilter
   invitations?: Prisma.InvitationListRelationFilter
   integrations?: Prisma.IntegrationRequestListRelationFilter
-}, "id" | "email" | "userId">
+}, "id" | "userId" | "tenantId_email">
 
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxNumberEnc?: Prisma.SortOrderInput | Prisma.SortOrder
   brokerId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -288,9 +311,11 @@ export type ClientScalarWhereWithAggregatesInput = {
   OR?: Prisma.ClientScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ClientScalarWhereWithAggregatesInput | Prisma.ClientScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Client"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Client"> | string
   name?: Prisma.StringWithAggregatesFilter<"Client"> | string
   email?: Prisma.StringWithAggregatesFilter<"Client"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  taxNumberEnc?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   brokerId?: Prisma.StringWithAggregatesFilter<"Client"> | string
   userId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
@@ -299,9 +324,11 @@ export type ClientScalarWhereWithAggregatesInput = {
 
 export type ClientCreateInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -320,9 +347,11 @@ export type ClientCreateInput = {
 
 export type ClientUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -341,9 +370,11 @@ export type ClientUncheckedCreateInput = {
 
 export type ClientUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -362,9 +393,11 @@ export type ClientUpdateInput = {
 
 export type ClientUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -383,9 +416,11 @@ export type ClientUncheckedUpdateInput = {
 
 export type ClientCreateManyInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -394,18 +429,22 @@ export type ClientCreateManyInput = {
 
 export type ClientUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ClientUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -427,11 +466,18 @@ export type ClientOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ClientTenantIdEmailCompoundUniqueInput = {
+  tenantId: string
+  email: string
+}
+
 export type ClientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  taxNumberEnc?: Prisma.SortOrder
   brokerId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -440,9 +486,11 @@ export type ClientCountOrderByAggregateInput = {
 
 export type ClientMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  taxNumberEnc?: Prisma.SortOrder
   brokerId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -451,9 +499,11 @@ export type ClientMaxOrderByAggregateInput = {
 
 export type ClientMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  taxNumberEnc?: Prisma.SortOrder
   brokerId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -685,9 +735,11 @@ export type ClientUpdateOneRequiredWithoutIntegrationsNestedInput = {
 
 export type ClientCreateWithoutBrokerInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutClientProfileInput
@@ -705,9 +757,11 @@ export type ClientCreateWithoutBrokerInput = {
 
 export type ClientUncheckedCreateWithoutBrokerInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -735,9 +789,11 @@ export type ClientCreateManyBrokerInputEnvelope = {
 
 export type ClientCreateWithoutUserInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -755,9 +811,11 @@ export type ClientCreateWithoutUserInput = {
 
 export type ClientUncheckedCreateWithoutUserInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -799,9 +857,11 @@ export type ClientScalarWhereInput = {
   OR?: Prisma.ClientScalarWhereInput[]
   NOT?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
   id?: Prisma.StringFilter<"Client"> | string
+  tenantId?: Prisma.StringFilter<"Client"> | string
   name?: Prisma.StringFilter<"Client"> | string
   email?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  taxNumberEnc?: Prisma.StringNullableFilter<"Client"> | string | null
   brokerId?: Prisma.StringFilter<"Client"> | string
   userId?: Prisma.StringNullableFilter<"Client"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -821,9 +881,11 @@ export type ClientUpdateToOneWithWhereWithoutUserInput = {
 
 export type ClientUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -841,9 +903,11 @@ export type ClientUpdateWithoutUserInput = {
 
 export type ClientUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -861,9 +925,11 @@ export type ClientUncheckedUpdateWithoutUserInput = {
 
 export type ClientCreateWithoutHouseholdInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -881,9 +947,11 @@ export type ClientCreateWithoutHouseholdInput = {
 
 export type ClientUncheckedCreateWithoutHouseholdInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -917,9 +985,11 @@ export type ClientUpdateToOneWithWhereWithoutHouseholdInput = {
 
 export type ClientUpdateWithoutHouseholdInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -937,9 +1007,11 @@ export type ClientUpdateWithoutHouseholdInput = {
 
 export type ClientUncheckedUpdateWithoutHouseholdInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -957,9 +1029,11 @@ export type ClientUncheckedUpdateWithoutHouseholdInput = {
 
 export type ClientCreateWithoutIncomesInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -977,9 +1051,11 @@ export type ClientCreateWithoutIncomesInput = {
 
 export type ClientUncheckedCreateWithoutIncomesInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1013,9 +1089,11 @@ export type ClientUpdateToOneWithWhereWithoutIncomesInput = {
 
 export type ClientUpdateWithoutIncomesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1033,9 +1111,11 @@ export type ClientUpdateWithoutIncomesInput = {
 
 export type ClientUncheckedUpdateWithoutIncomesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1053,9 +1133,11 @@ export type ClientUncheckedUpdateWithoutIncomesInput = {
 
 export type ClientCreateWithoutAssetsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -1073,9 +1155,11 @@ export type ClientCreateWithoutAssetsInput = {
 
 export type ClientUncheckedCreateWithoutAssetsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1109,9 +1193,11 @@ export type ClientUpdateToOneWithWhereWithoutAssetsInput = {
 
 export type ClientUpdateWithoutAssetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1129,9 +1215,11 @@ export type ClientUpdateWithoutAssetsInput = {
 
 export type ClientUncheckedUpdateWithoutAssetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1149,9 +1237,11 @@ export type ClientUncheckedUpdateWithoutAssetsInput = {
 
 export type ClientCreateWithoutLiabilitiesInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -1169,9 +1259,11 @@ export type ClientCreateWithoutLiabilitiesInput = {
 
 export type ClientUncheckedCreateWithoutLiabilitiesInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1205,9 +1297,11 @@ export type ClientUpdateToOneWithWhereWithoutLiabilitiesInput = {
 
 export type ClientUpdateWithoutLiabilitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1225,9 +1319,11 @@ export type ClientUpdateWithoutLiabilitiesInput = {
 
 export type ClientUncheckedUpdateWithoutLiabilitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1245,9 +1341,11 @@ export type ClientUncheckedUpdateWithoutLiabilitiesInput = {
 
 export type ClientCreateWithoutApplicationsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -1265,9 +1363,11 @@ export type ClientCreateWithoutApplicationsInput = {
 
 export type ClientUncheckedCreateWithoutApplicationsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1301,9 +1401,11 @@ export type ClientUpdateToOneWithWhereWithoutApplicationsInput = {
 
 export type ClientUpdateWithoutApplicationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1321,9 +1423,11 @@ export type ClientUpdateWithoutApplicationsInput = {
 
 export type ClientUncheckedUpdateWithoutApplicationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1341,9 +1445,11 @@ export type ClientUncheckedUpdateWithoutApplicationsInput = {
 
 export type ClientCreateWithoutDocumentsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -1361,9 +1467,11 @@ export type ClientCreateWithoutDocumentsInput = {
 
 export type ClientUncheckedCreateWithoutDocumentsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1397,9 +1505,11 @@ export type ClientUpdateToOneWithWhereWithoutDocumentsInput = {
 
 export type ClientUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1417,9 +1527,11 @@ export type ClientUpdateWithoutDocumentsInput = {
 
 export type ClientUncheckedUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1437,9 +1549,11 @@ export type ClientUncheckedUpdateWithoutDocumentsInput = {
 
 export type ClientCreateWithoutNotesInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -1457,9 +1571,11 @@ export type ClientCreateWithoutNotesInput = {
 
 export type ClientUncheckedCreateWithoutNotesInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1493,9 +1609,11 @@ export type ClientUpdateToOneWithWhereWithoutNotesInput = {
 
 export type ClientUpdateWithoutNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1513,9 +1631,11 @@ export type ClientUpdateWithoutNotesInput = {
 
 export type ClientUncheckedUpdateWithoutNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1533,9 +1653,11 @@ export type ClientUncheckedUpdateWithoutNotesInput = {
 
 export type ClientCreateWithoutTasksInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -1553,9 +1675,11 @@ export type ClientCreateWithoutTasksInput = {
 
 export type ClientUncheckedCreateWithoutTasksInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1589,9 +1713,11 @@ export type ClientUpdateToOneWithWhereWithoutTasksInput = {
 
 export type ClientUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1609,9 +1735,11 @@ export type ClientUpdateWithoutTasksInput = {
 
 export type ClientUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1629,9 +1757,11 @@ export type ClientUncheckedUpdateWithoutTasksInput = {
 
 export type ClientCreateWithoutInvitationsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -1649,9 +1779,11 @@ export type ClientCreateWithoutInvitationsInput = {
 
 export type ClientUncheckedCreateWithoutInvitationsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1685,9 +1817,11 @@ export type ClientUpdateToOneWithWhereWithoutInvitationsInput = {
 
 export type ClientUpdateWithoutInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1705,9 +1839,11 @@ export type ClientUpdateWithoutInvitationsInput = {
 
 export type ClientUncheckedUpdateWithoutInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1725,9 +1861,11 @@ export type ClientUncheckedUpdateWithoutInvitationsInput = {
 
 export type ClientCreateWithoutIntegrationsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   broker: Prisma.UserCreateNestedOneWithoutBrokerClientsInput
@@ -1745,9 +1883,11 @@ export type ClientCreateWithoutIntegrationsInput = {
 
 export type ClientUncheckedCreateWithoutIntegrationsInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   brokerId: string
   userId?: string | null
   createdAt?: Date | string
@@ -1781,9 +1921,11 @@ export type ClientUpdateToOneWithWhereWithoutIntegrationsInput = {
 
 export type ClientUpdateWithoutIntegrationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broker?: Prisma.UserUpdateOneRequiredWithoutBrokerClientsNestedInput
@@ -1801,9 +1943,11 @@ export type ClientUpdateWithoutIntegrationsInput = {
 
 export type ClientUncheckedUpdateWithoutIntegrationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brokerId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1821,9 +1965,11 @@ export type ClientUncheckedUpdateWithoutIntegrationsInput = {
 
 export type ClientCreateManyBrokerInput = {
   id?: string
+  tenantId?: string
   name: string
   email: string
   phone?: string | null
+  taxNumberEnc?: string | null
   userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1831,9 +1977,11 @@ export type ClientCreateManyBrokerInput = {
 
 export type ClientUpdateWithoutBrokerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutClientProfileNestedInput
@@ -1851,9 +1999,11 @@ export type ClientUpdateWithoutBrokerInput = {
 
 export type ClientUncheckedUpdateWithoutBrokerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1871,9 +2021,11 @@ export type ClientUncheckedUpdateWithoutBrokerInput = {
 
 export type ClientUncheckedUpdateManyWithoutBrokerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumberEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1993,9 +2145,11 @@ export type ClientCountOutputTypeCountIntegrationsArgs<ExtArgs extends runtime.T
 
 export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   name?: boolean
   email?: boolean
   phone?: boolean
+  taxNumberEnc?: boolean
   brokerId?: boolean
   userId?: boolean
   createdAt?: boolean
@@ -2017,9 +2171,11 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 
 export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   name?: boolean
   email?: boolean
   phone?: boolean
+  taxNumberEnc?: boolean
   brokerId?: boolean
   userId?: boolean
   createdAt?: boolean
@@ -2030,9 +2186,11 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
 
 export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   name?: boolean
   email?: boolean
   phone?: boolean
+  taxNumberEnc?: boolean
   brokerId?: boolean
   userId?: boolean
   createdAt?: boolean
@@ -2043,16 +2201,18 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 
 export type ClientSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   name?: boolean
   email?: boolean
   phone?: boolean
+  taxNumberEnc?: boolean
   brokerId?: boolean
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "brokerId" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "name" | "email" | "phone" | "taxNumberEnc" | "brokerId" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   broker?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   user?: boolean | Prisma.Client$userArgs<ExtArgs>
@@ -2095,9 +2255,11 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     name: string
     email: string
     phone: string | null
+    taxNumberEnc: string | null
     brokerId: string
     userId: string | null
     createdAt: Date
@@ -2538,9 +2700,11 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface ClientFieldRefs {
   readonly id: Prisma.FieldRef<"Client", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Client", 'String'>
   readonly name: Prisma.FieldRef<"Client", 'String'>
   readonly email: Prisma.FieldRef<"Client", 'String'>
   readonly phone: Prisma.FieldRef<"Client", 'String'>
+  readonly taxNumberEnc: Prisma.FieldRef<"Client", 'String'>
   readonly brokerId: Prisma.FieldRef<"Client", 'String'>
   readonly userId: Prisma.FieldRef<"Client", 'String'>
   readonly createdAt: Prisma.FieldRef<"Client", 'DateTime'>

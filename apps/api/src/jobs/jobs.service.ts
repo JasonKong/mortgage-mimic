@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Queue, type JobsOptions } from 'bullmq';
 import { QUEUE_NAME } from '@mimic/shared';
+import { requestContext } from '../prisma/tenant-context';
 
 export const redisConnection = () => ({
   host: process.env.REDIS_HOST ?? 'localhost',
@@ -28,7 +29,10 @@ export class JobsService implements OnModuleDestroy {
    */
   async enqueue<T extends object>(name: string, data: T, opts?: JobsOptions): Promise<void> {
     try {
-      await this.queue.add(name, data, opts);
+      // 任务带上租户和请求 id：worker 在同样的租户下处理，日志可以串起来
+      const { tenantId, requestId } = requestContext.getStore() ?? {};
+      // 字段名用 traceId：任务自己的数据里可能已经有 requestId（SendIntegrationJob），不能覆盖
+      await this.queue.add(name, { ...data, tenantId, traceId: requestId }, opts);
     } catch (e) {
       this.log.error(`Failed to enqueue "${name}": ${(e as Error).message}`);
     }

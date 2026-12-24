@@ -42,6 +42,7 @@ export type ApplicationSumAggregateOutputType = {
 
 export type ApplicationMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   status: $Enums.ApplicationStatus | null
   purpose: $Enums.ApplicationPurpose | null
@@ -59,6 +60,7 @@ export type ApplicationMinAggregateOutputType = {
 
 export type ApplicationMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   status: $Enums.ApplicationStatus | null
   purpose: $Enums.ApplicationPurpose | null
@@ -76,6 +78,7 @@ export type ApplicationMaxAggregateOutputType = {
 
 export type ApplicationCountAggregateOutputType = {
   id: number
+  tenantId: number
   clientId: number
   status: number
   purpose: number
@@ -109,6 +112,7 @@ export type ApplicationSumAggregateInputType = {
 
 export type ApplicationMinAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   status?: true
   purpose?: true
@@ -126,6 +130,7 @@ export type ApplicationMinAggregateInputType = {
 
 export type ApplicationMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   status?: true
   purpose?: true
@@ -143,6 +148,7 @@ export type ApplicationMaxAggregateInputType = {
 
 export type ApplicationCountAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   status?: true
   purpose?: true
@@ -247,6 +253,7 @@ export type ApplicationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type ApplicationGroupByOutputType = {
   id: string
+  tenantId: string
   clientId: string
   status: $Enums.ApplicationStatus
   purpose: $Enums.ApplicationPurpose | null
@@ -287,6 +294,7 @@ export type ApplicationWhereInput = {
   OR?: Prisma.ApplicationWhereInput[]
   NOT?: Prisma.ApplicationWhereInput | Prisma.ApplicationWhereInput[]
   id?: Prisma.StringFilter<"Application"> | string
+  tenantId?: Prisma.StringFilter<"Application"> | string
   clientId?: Prisma.StringFilter<"Application"> | string
   status?: Prisma.EnumApplicationStatusFilter<"Application"> | $Enums.ApplicationStatus
   purpose?: Prisma.EnumApplicationPurposeNullableFilter<"Application"> | $Enums.ApplicationPurpose | null
@@ -309,6 +317,7 @@ export type ApplicationWhereInput = {
 
 export type ApplicationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   purpose?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -334,6 +343,7 @@ export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ApplicationWhereInput | Prisma.ApplicationWhereInput[]
   OR?: Prisma.ApplicationWhereInput[]
   NOT?: Prisma.ApplicationWhereInput | Prisma.ApplicationWhereInput[]
+  tenantId?: Prisma.StringFilter<"Application"> | string
   clientId?: Prisma.StringFilter<"Application"> | string
   status?: Prisma.EnumApplicationStatusFilter<"Application"> | $Enums.ApplicationStatus
   purpose?: Prisma.EnumApplicationPurposeNullableFilter<"Application"> | $Enums.ApplicationPurpose | null
@@ -356,6 +366,7 @@ export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
 
 export type ApplicationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   purpose?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -381,6 +392,7 @@ export type ApplicationScalarWhereWithAggregatesInput = {
   OR?: Prisma.ApplicationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ApplicationScalarWhereWithAggregatesInput | Prisma.ApplicationScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Application"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Application"> | string
   clientId?: Prisma.StringWithAggregatesFilter<"Application"> | string
   status?: Prisma.EnumApplicationStatusWithAggregatesFilter<"Application"> | $Enums.ApplicationStatus
   purpose?: Prisma.EnumApplicationPurposeNullableWithAggregatesFilter<"Application"> | $Enums.ApplicationPurpose | null
@@ -398,6 +410,7 @@ export type ApplicationScalarWhereWithAggregatesInput = {
 
 export type ApplicationCreateInput = {
   id?: string
+  tenantId?: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
   propertyAddress?: string | null
@@ -418,6 +431,7 @@ export type ApplicationCreateInput = {
 
 export type ApplicationUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   clientId: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
@@ -438,6 +452,7 @@ export type ApplicationUncheckedCreateInput = {
 
 export type ApplicationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -458,6 +473,7 @@ export type ApplicationUpdateInput = {
 
 export type ApplicationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
@@ -478,6 +494,7 @@ export type ApplicationUncheckedUpdateInput = {
 
 export type ApplicationCreateManyInput = {
   id?: string
+  tenantId?: string
   clientId: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
@@ -495,6 +512,7 @@ export type ApplicationCreateManyInput = {
 
 export type ApplicationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -510,6 +528,7 @@ export type ApplicationUpdateManyMutationInput = {
 
 export type ApplicationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
@@ -537,6 +556,7 @@ export type ApplicationOrderByRelationAggregateInput = {
 
 export type ApplicationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
@@ -561,6 +581,7 @@ export type ApplicationAvgOrderByAggregateInput = {
 
 export type ApplicationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
@@ -578,6 +599,7 @@ export type ApplicationMaxOrderByAggregateInput = {
 
 export type ApplicationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
@@ -747,6 +769,7 @@ export type ApplicationUncheckedUpdateManyWithoutProductNestedInput = {
 
 export type ApplicationCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
   propertyAddress?: string | null
@@ -766,6 +789,7 @@ export type ApplicationCreateWithoutClientInput = {
 
 export type ApplicationUncheckedCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
   propertyAddress?: string | null
@@ -814,6 +838,7 @@ export type ApplicationScalarWhereInput = {
   OR?: Prisma.ApplicationScalarWhereInput[]
   NOT?: Prisma.ApplicationScalarWhereInput | Prisma.ApplicationScalarWhereInput[]
   id?: Prisma.StringFilter<"Application"> | string
+  tenantId?: Prisma.StringFilter<"Application"> | string
   clientId?: Prisma.StringFilter<"Application"> | string
   status?: Prisma.EnumApplicationStatusFilter<"Application"> | $Enums.ApplicationStatus
   purpose?: Prisma.EnumApplicationPurposeNullableFilter<"Application"> | $Enums.ApplicationPurpose | null
@@ -831,6 +856,7 @@ export type ApplicationScalarWhereInput = {
 
 export type ApplicationCreateWithoutDocumentsInput = {
   id?: string
+  tenantId?: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
   propertyAddress?: string | null
@@ -850,6 +876,7 @@ export type ApplicationCreateWithoutDocumentsInput = {
 
 export type ApplicationUncheckedCreateWithoutDocumentsInput = {
   id?: string
+  tenantId?: string
   clientId: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
@@ -885,6 +912,7 @@ export type ApplicationUpdateToOneWithWhereWithoutDocumentsInput = {
 
 export type ApplicationUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -904,6 +932,7 @@ export type ApplicationUpdateWithoutDocumentsInput = {
 
 export type ApplicationUncheckedUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
@@ -923,6 +952,7 @@ export type ApplicationUncheckedUpdateWithoutDocumentsInput = {
 
 export type ApplicationCreateWithoutInternalNotesInput = {
   id?: string
+  tenantId?: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
   propertyAddress?: string | null
@@ -942,6 +972,7 @@ export type ApplicationCreateWithoutInternalNotesInput = {
 
 export type ApplicationUncheckedCreateWithoutInternalNotesInput = {
   id?: string
+  tenantId?: string
   clientId: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
@@ -977,6 +1008,7 @@ export type ApplicationUpdateToOneWithWhereWithoutInternalNotesInput = {
 
 export type ApplicationUpdateWithoutInternalNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -996,6 +1028,7 @@ export type ApplicationUpdateWithoutInternalNotesInput = {
 
 export type ApplicationUncheckedUpdateWithoutInternalNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
@@ -1015,6 +1048,7 @@ export type ApplicationUncheckedUpdateWithoutInternalNotesInput = {
 
 export type ApplicationCreateWithoutTasksInput = {
   id?: string
+  tenantId?: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
   propertyAddress?: string | null
@@ -1034,6 +1068,7 @@ export type ApplicationCreateWithoutTasksInput = {
 
 export type ApplicationUncheckedCreateWithoutTasksInput = {
   id?: string
+  tenantId?: string
   clientId: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
@@ -1069,6 +1104,7 @@ export type ApplicationUpdateToOneWithWhereWithoutTasksInput = {
 
 export type ApplicationUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1088,6 +1124,7 @@ export type ApplicationUpdateWithoutTasksInput = {
 
 export type ApplicationUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
@@ -1107,6 +1144,7 @@ export type ApplicationUncheckedUpdateWithoutTasksInput = {
 
 export type ApplicationCreateWithoutProductInput = {
   id?: string
+  tenantId?: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
   propertyAddress?: string | null
@@ -1126,6 +1164,7 @@ export type ApplicationCreateWithoutProductInput = {
 
 export type ApplicationUncheckedCreateWithoutProductInput = {
   id?: string
+  tenantId?: string
   clientId: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
@@ -1171,6 +1210,7 @@ export type ApplicationUpdateManyWithWhereWithoutProductInput = {
 
 export type ApplicationCreateManyClientInput = {
   id?: string
+  tenantId?: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
   propertyAddress?: string | null
@@ -1187,6 +1227,7 @@ export type ApplicationCreateManyClientInput = {
 
 export type ApplicationUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1206,6 +1247,7 @@ export type ApplicationUpdateWithoutClientInput = {
 
 export type ApplicationUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1225,6 +1267,7 @@ export type ApplicationUncheckedUpdateWithoutClientInput = {
 
 export type ApplicationUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1241,6 +1284,7 @@ export type ApplicationUncheckedUpdateManyWithoutClientInput = {
 
 export type ApplicationCreateManyProductInput = {
   id?: string
+  tenantId?: string
   clientId: string
   status?: $Enums.ApplicationStatus
   purpose?: $Enums.ApplicationPurpose | null
@@ -1257,6 +1301,7 @@ export type ApplicationCreateManyProductInput = {
 
 export type ApplicationUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1276,6 +1321,7 @@ export type ApplicationUpdateWithoutProductInput = {
 
 export type ApplicationUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
@@ -1295,6 +1341,7 @@ export type ApplicationUncheckedUpdateWithoutProductInput = {
 
 export type ApplicationUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
@@ -1360,6 +1407,7 @@ export type ApplicationCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Typ
 
 export type ApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   status?: boolean
   purpose?: boolean
@@ -1383,6 +1431,7 @@ export type ApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type ApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   status?: boolean
   purpose?: boolean
@@ -1402,6 +1451,7 @@ export type ApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
 
 export type ApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   status?: boolean
   purpose?: boolean
@@ -1421,6 +1471,7 @@ export type ApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 
 export type ApplicationSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   status?: boolean
   purpose?: boolean
@@ -1436,7 +1487,7 @@ export type ApplicationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "status" | "purpose" | "propertyAddress" | "propertyValueCents" | "depositCents" | "loanAmountCents" | "termYears" | "notes" | "submittedAt" | "productId" | "createdAt" | "updatedAt", ExtArgs["result"]["application"]>
+export type ApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clientId" | "status" | "purpose" | "propertyAddress" | "propertyValueCents" | "depositCents" | "loanAmountCents" | "termYears" | "notes" | "submittedAt" | "productId" | "createdAt" | "updatedAt", ExtArgs["result"]["application"]>
 export type ApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   documents?: boolean | Prisma.Application$documentsArgs<ExtArgs>
@@ -1465,6 +1516,7 @@ export type $ApplicationPayload<ExtArgs extends runtime.Types.Extensions.Interna
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     clientId: string
     status: $Enums.ApplicationStatus
     purpose: $Enums.ApplicationPurpose | null
@@ -1907,6 +1959,7 @@ export interface Prisma__ApplicationClient<T, Null = never, ExtArgs extends runt
  */
 export interface ApplicationFieldRefs {
   readonly id: Prisma.FieldRef<"Application", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Application", 'String'>
   readonly clientId: Prisma.FieldRef<"Application", 'String'>
   readonly status: Prisma.FieldRef<"Application", 'ApplicationStatus'>
   readonly purpose: Prisma.FieldRef<"Application", 'ApplicationPurpose'>

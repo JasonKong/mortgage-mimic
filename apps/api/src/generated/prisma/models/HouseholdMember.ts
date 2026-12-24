@@ -26,6 +26,7 @@ export type AggregateHouseholdMember = {
 
 export type HouseholdMemberMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   name: string | null
   relationship: $Enums.Relationship | null
@@ -35,6 +36,7 @@ export type HouseholdMemberMinAggregateOutputType = {
 
 export type HouseholdMemberMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   name: string | null
   relationship: $Enums.Relationship | null
@@ -44,6 +46,7 @@ export type HouseholdMemberMaxAggregateOutputType = {
 
 export type HouseholdMemberCountAggregateOutputType = {
   id: number
+  tenantId: number
   clientId: number
   name: number
   relationship: number
@@ -55,6 +58,7 @@ export type HouseholdMemberCountAggregateOutputType = {
 
 export type HouseholdMemberMinAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   name?: true
   relationship?: true
@@ -64,6 +68,7 @@ export type HouseholdMemberMinAggregateInputType = {
 
 export type HouseholdMemberMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   name?: true
   relationship?: true
@@ -73,6 +78,7 @@ export type HouseholdMemberMaxAggregateInputType = {
 
 export type HouseholdMemberCountAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   name?: true
   relationship?: true
@@ -155,6 +161,7 @@ export type HouseholdMemberGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 
 export type HouseholdMemberGroupByOutputType = {
   id: string
+  tenantId: string
   clientId: string
   name: string
   relationship: $Enums.Relationship
@@ -185,6 +192,7 @@ export type HouseholdMemberWhereInput = {
   OR?: Prisma.HouseholdMemberWhereInput[]
   NOT?: Prisma.HouseholdMemberWhereInput | Prisma.HouseholdMemberWhereInput[]
   id?: Prisma.StringFilter<"HouseholdMember"> | string
+  tenantId?: Prisma.StringFilter<"HouseholdMember"> | string
   clientId?: Prisma.StringFilter<"HouseholdMember"> | string
   name?: Prisma.StringFilter<"HouseholdMember"> | string
   relationship?: Prisma.EnumRelationshipFilter<"HouseholdMember"> | $Enums.Relationship
@@ -195,6 +203,7 @@ export type HouseholdMemberWhereInput = {
 
 export type HouseholdMemberOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   relationship?: Prisma.SortOrder
@@ -208,6 +217,7 @@ export type HouseholdMemberWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.HouseholdMemberWhereInput | Prisma.HouseholdMemberWhereInput[]
   OR?: Prisma.HouseholdMemberWhereInput[]
   NOT?: Prisma.HouseholdMemberWhereInput | Prisma.HouseholdMemberWhereInput[]
+  tenantId?: Prisma.StringFilter<"HouseholdMember"> | string
   clientId?: Prisma.StringFilter<"HouseholdMember"> | string
   name?: Prisma.StringFilter<"HouseholdMember"> | string
   relationship?: Prisma.EnumRelationshipFilter<"HouseholdMember"> | $Enums.Relationship
@@ -218,6 +228,7 @@ export type HouseholdMemberWhereUniqueInput = Prisma.AtLeast<{
 
 export type HouseholdMemberOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   relationship?: Prisma.SortOrder
@@ -233,6 +244,7 @@ export type HouseholdMemberScalarWhereWithAggregatesInput = {
   OR?: Prisma.HouseholdMemberScalarWhereWithAggregatesInput[]
   NOT?: Prisma.HouseholdMemberScalarWhereWithAggregatesInput | Prisma.HouseholdMemberScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"HouseholdMember"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"HouseholdMember"> | string
   clientId?: Prisma.StringWithAggregatesFilter<"HouseholdMember"> | string
   name?: Prisma.StringWithAggregatesFilter<"HouseholdMember"> | string
   relationship?: Prisma.EnumRelationshipWithAggregatesFilter<"HouseholdMember"> | $Enums.Relationship
@@ -242,6 +254,7 @@ export type HouseholdMemberScalarWhereWithAggregatesInput = {
 
 export type HouseholdMemberCreateInput = {
   id?: string
+  tenantId?: string
   name: string
   relationship: $Enums.Relationship
   dateOfBirth?: Date | string | null
@@ -251,6 +264,7 @@ export type HouseholdMemberCreateInput = {
 
 export type HouseholdMemberUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   clientId: string
   name: string
   relationship: $Enums.Relationship
@@ -260,6 +274,7 @@ export type HouseholdMemberUncheckedCreateInput = {
 
 export type HouseholdMemberUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   relationship?: Prisma.EnumRelationshipFieldUpdateOperationsInput | $Enums.Relationship
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -269,6 +284,7 @@ export type HouseholdMemberUpdateInput = {
 
 export type HouseholdMemberUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   relationship?: Prisma.EnumRelationshipFieldUpdateOperationsInput | $Enums.Relationship
@@ -278,6 +294,7 @@ export type HouseholdMemberUncheckedUpdateInput = {
 
 export type HouseholdMemberCreateManyInput = {
   id?: string
+  tenantId?: string
   clientId: string
   name: string
   relationship: $Enums.Relationship
@@ -287,6 +304,7 @@ export type HouseholdMemberCreateManyInput = {
 
 export type HouseholdMemberUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   relationship?: Prisma.EnumRelationshipFieldUpdateOperationsInput | $Enums.Relationship
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -295,6 +313,7 @@ export type HouseholdMemberUpdateManyMutationInput = {
 
 export type HouseholdMemberUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   relationship?: Prisma.EnumRelationshipFieldUpdateOperationsInput | $Enums.Relationship
@@ -314,6 +333,7 @@ export type HouseholdMemberOrderByRelationAggregateInput = {
 
 export type HouseholdMemberCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   relationship?: Prisma.SortOrder
@@ -323,6 +343,7 @@ export type HouseholdMemberCountOrderByAggregateInput = {
 
 export type HouseholdMemberMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   relationship?: Prisma.SortOrder
@@ -332,6 +353,7 @@ export type HouseholdMemberMaxOrderByAggregateInput = {
 
 export type HouseholdMemberMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   relationship?: Prisma.SortOrder
@@ -389,12 +411,9 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type HouseholdMemberCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   name: string
   relationship: $Enums.Relationship
   dateOfBirth?: Date | string | null
@@ -403,6 +422,7 @@ export type HouseholdMemberCreateWithoutClientInput = {
 
 export type HouseholdMemberUncheckedCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   name: string
   relationship: $Enums.Relationship
   dateOfBirth?: Date | string | null
@@ -440,6 +460,7 @@ export type HouseholdMemberScalarWhereInput = {
   OR?: Prisma.HouseholdMemberScalarWhereInput[]
   NOT?: Prisma.HouseholdMemberScalarWhereInput | Prisma.HouseholdMemberScalarWhereInput[]
   id?: Prisma.StringFilter<"HouseholdMember"> | string
+  tenantId?: Prisma.StringFilter<"HouseholdMember"> | string
   clientId?: Prisma.StringFilter<"HouseholdMember"> | string
   name?: Prisma.StringFilter<"HouseholdMember"> | string
   relationship?: Prisma.EnumRelationshipFilter<"HouseholdMember"> | $Enums.Relationship
@@ -449,6 +470,7 @@ export type HouseholdMemberScalarWhereInput = {
 
 export type HouseholdMemberCreateManyClientInput = {
   id?: string
+  tenantId?: string
   name: string
   relationship: $Enums.Relationship
   dateOfBirth?: Date | string | null
@@ -457,6 +479,7 @@ export type HouseholdMemberCreateManyClientInput = {
 
 export type HouseholdMemberUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   relationship?: Prisma.EnumRelationshipFieldUpdateOperationsInput | $Enums.Relationship
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -465,6 +488,7 @@ export type HouseholdMemberUpdateWithoutClientInput = {
 
 export type HouseholdMemberUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   relationship?: Prisma.EnumRelationshipFieldUpdateOperationsInput | $Enums.Relationship
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -473,6 +497,7 @@ export type HouseholdMemberUncheckedUpdateWithoutClientInput = {
 
 export type HouseholdMemberUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   relationship?: Prisma.EnumRelationshipFieldUpdateOperationsInput | $Enums.Relationship
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -483,6 +508,7 @@ export type HouseholdMemberUncheckedUpdateManyWithoutClientInput = {
 
 export type HouseholdMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   name?: boolean
   relationship?: boolean
@@ -493,6 +519,7 @@ export type HouseholdMemberSelect<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type HouseholdMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   name?: boolean
   relationship?: boolean
@@ -503,6 +530,7 @@ export type HouseholdMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 
 export type HouseholdMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   name?: boolean
   relationship?: boolean
@@ -513,6 +541,7 @@ export type HouseholdMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 
 export type HouseholdMemberSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   name?: boolean
   relationship?: boolean
@@ -520,7 +549,7 @@ export type HouseholdMemberSelectScalar = {
   isDependant?: boolean
 }
 
-export type HouseholdMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "name" | "relationship" | "dateOfBirth" | "isDependant", ExtArgs["result"]["householdMember"]>
+export type HouseholdMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clientId" | "name" | "relationship" | "dateOfBirth" | "isDependant", ExtArgs["result"]["householdMember"]>
 export type HouseholdMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
@@ -538,6 +567,7 @@ export type $HouseholdMemberPayload<ExtArgs extends runtime.Types.Extensions.Int
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     clientId: string
     name: string
     relationship: $Enums.Relationship
@@ -968,6 +998,7 @@ export interface Prisma__HouseholdMemberClient<T, Null = never, ExtArgs extends 
  */
 export interface HouseholdMemberFieldRefs {
   readonly id: Prisma.FieldRef<"HouseholdMember", 'String'>
+  readonly tenantId: Prisma.FieldRef<"HouseholdMember", 'String'>
   readonly clientId: Prisma.FieldRef<"HouseholdMember", 'String'>
   readonly name: Prisma.FieldRef<"HouseholdMember", 'String'>
   readonly relationship: Prisma.FieldRef<"HouseholdMember", 'Relationship'>

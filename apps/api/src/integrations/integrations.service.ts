@@ -12,6 +12,7 @@ import { ClientsService } from '../clients/clients.service';
 import { Prisma, type IntegrationKind, type IntegrationRequest } from '../generated/prisma/client';
 import { JobsService } from '../jobs/jobs.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { runInTenant } from '../prisma/tenant-context';
 import { ProductsService } from '../products/products.service';
 import { HttpESignProvider, HttpKycProvider, HttpLenderGateway } from './adapters';
 import type { ProviderEvent } from './ports';
@@ -134,6 +135,13 @@ export class IntegrationsService {
       throw new BadRequestException('Malformed webhook payload');
     }
 
+    // 回调没有登录态：按请求引用找到所属租户，再在该租户下处理
+    const tenantId = await this.prisma.tenantOfIntegrationRequest(event.requestRef);
+    if (!tenantId) throw new NotFoundException('Unknown request reference');
+    return runInTenant(tenantId, () => this.applyEvent(provider, event));
+  }
+
+  private async applyEvent(provider: ProviderName, event: ProviderEvent<string>) {
     let outcome: { status: 'applied' | 'ignored'; jobs: ApplicationStatusChangedJob[] };
     try {
       // 「记下事件」和「产生效果」同一事务：要么都成功，要么对方重投时再处理一次

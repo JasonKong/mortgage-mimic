@@ -90,10 +90,12 @@ enum DocumentStatus {
 // 登录账号：管理员 / 经纪人 / 客户（客户门户）
 model User {
   id           String   @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   email        String   @unique
   name         String
   passwordHash String
   role         Role
+  platformAdmin Boolean @default(false) // 能改全平台共享的产品目录
   createdAt    DateTime @default(now())
 
   brokerClients Client[] @relation("BrokerClients") // 作为经纪人名下的客户
@@ -108,9 +110,11 @@ model User {
 // 客户档案：金额一律存「整数分」
 model Client {
   id        String   @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   name      String
-  email     String   @unique
+  email     String
   phone     String?
+  taxNumberEnc String? // 税号：应用层 AES-256-GCM 密文，见 crypto/field-crypto.ts
   brokerId  String
   userId    String?  @unique
   createdAt DateTime @default(now())
@@ -129,12 +133,14 @@ model Client {
   invitations  Invitation[]
   integrations IntegrationRequest[]
 
+  @@unique([tenantId, email])
   @@index([brokerId])
   @@map("clients")
 }
 
 model HouseholdMember {
   id           String       @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId     String
   name         String
   relationship Relationship
@@ -148,6 +154,7 @@ model HouseholdMember {
 
 model Income {
   id          String     @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId    String
   type        IncomeType
   description String
@@ -161,6 +168,7 @@ model Income {
 
 model Asset {
   id          String    @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId    String
   type        AssetType
   description String
@@ -173,6 +181,7 @@ model Asset {
 
 model Liability {
   id                    String        @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId              String
   type                  LiabilityType
   description           String
@@ -188,6 +197,7 @@ model Liability {
 // 贷款申请：草稿阶段字段全部可空，提交时由 zod 校验必填项
 model Application {
   id                 String              @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId           String
   status             ApplicationStatus   @default(DRAFT)
   purpose            ApplicationPurpose?
@@ -216,6 +226,7 @@ model Application {
 // 文件元数据；文件本体在对象存储（S3 兼容）里，storageKey 指向它
 model Document {
   id            String         @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId      String
   applicationId String?
   kind          DocumentKind
@@ -242,6 +253,7 @@ model Document {
 // actorId / clientId / entityId 刻意不加外键：用户或客户被删除后，审计记录必须仍然保留。
 model AuditEvent {
   id         String   @id @default(uuid())
+  tenantId String? @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   at         DateTime @default(now())
   actorId    String? // null = 系统（后台任务）或未登录（如登录失败）
   action     String // 如 application.transition
@@ -260,6 +272,7 @@ model AuditEvent {
 // 内部备注：只有经纪人/管理员可见，客户看不到
 model Note {
   id            String       @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId      String
   applicationId String?
   authorId      String
@@ -276,6 +289,7 @@ model Note {
 
 model Task {
   id            String       @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId      String
   applicationId String?
   assigneeId    String
@@ -296,6 +310,7 @@ model Task {
 
 model Notification {
   id        String           @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   userId    String
   kind      NotificationKind
   title     String
@@ -313,6 +328,7 @@ model Notification {
 // 邀请客户开通登录：库里只存令牌的哈希，原始令牌只出现在邮件链接里
 model Invitation {
   id          String    @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   clientId    String
   tokenHash   String    @unique
   expiresAt   DateTime
@@ -394,6 +410,7 @@ enum CommissionStatus {
 // 一次对外部系统的请求。id 同时是发给对方的幂等键。
 model IntegrationRequest {
   id            String            @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   kind          IntegrationKind
   clientId      String
   applicationId String?
@@ -437,6 +454,7 @@ model CommissionRule {
 // 财务记录：保存当时的快照，刻意不加外键 —— 产品改价、客户删除后历史佣金仍然保留
 model Commission {
   id               String           @id @default(uuid())
+  tenantId String  @default(dbgenerated("current_setting('app.tenant_id'::text, true)"))
   applicationId    String           @unique
   clientId         String
   clientName       String
@@ -457,4 +475,14 @@ model Commission {
 
   @@index([brokerId, status])
   @@map("commissions")
+}
+
+// 租户 = 一家经纪公司。业务表都带 tenantId，由 Postgres 行级安全（RLS）强制隔离。
+// 放款机构 / 产品 / 佣金规则是全平台共享目录，不分租户。
+model Tenant {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  @@map("tenants")
 }

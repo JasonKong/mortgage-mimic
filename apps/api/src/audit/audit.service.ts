@@ -34,7 +34,8 @@ export class AuditService {
 
   /** 单独写一条审计（不伴随业务写入，如登录成功/失败） */
   write(db: Tx | PrismaService, e: AuditEntry) {
-    return db.auditEvent.create({
+    // createMany 不带 RETURNING：没有租户上下文时写得进去、读不回来
+    return db.auditEvent.createMany({
       data: {
         actorId: e.actorId,
         action: e.action,

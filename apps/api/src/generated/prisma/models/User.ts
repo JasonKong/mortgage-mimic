@@ -26,28 +26,34 @@ export type AggregateUser = {
 
 export type UserMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   email: string | null
   name: string | null
   passwordHash: string | null
   role: $Enums.Role | null
+  platformAdmin: boolean | null
   createdAt: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   email: string | null
   name: string | null
   passwordHash: string | null
   role: $Enums.Role | null
+  platformAdmin: boolean | null
   createdAt: Date | null
 }
 
 export type UserCountAggregateOutputType = {
   id: number
+  tenantId: number
   email: number
   name: number
   passwordHash: number
   role: number
+  platformAdmin: number
   createdAt: number
   _all: number
 }
@@ -55,28 +61,34 @@ export type UserCountAggregateOutputType = {
 
 export type UserMinAggregateInputType = {
   id?: true
+  tenantId?: true
   email?: true
   name?: true
   passwordHash?: true
   role?: true
+  platformAdmin?: true
   createdAt?: true
 }
 
 export type UserMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   email?: true
   name?: true
   passwordHash?: true
   role?: true
+  platformAdmin?: true
   createdAt?: true
 }
 
 export type UserCountAggregateInputType = {
   id?: true
+  tenantId?: true
   email?: true
   name?: true
   passwordHash?: true
   role?: true
+  platformAdmin?: true
   createdAt?: true
   _all?: true
 }
@@ -155,10 +167,12 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type UserGroupByOutputType = {
   id: string
+  tenantId: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin: boolean
   createdAt: Date
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
@@ -185,10 +199,12 @@ export type UserWhereInput = {
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
+  tenantId?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   name?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
+  platformAdmin?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   brokerClients?: Prisma.ClientListRelationFilter
   clientProfile?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
@@ -199,10 +215,12 @@ export type UserWhereInput = {
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  platformAdmin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   brokerClients?: Prisma.ClientOrderByRelationAggregateInput
   clientProfile?: Prisma.ClientOrderByWithRelationInput
@@ -217,9 +235,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  tenantId?: Prisma.StringFilter<"User"> | string
   name?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
+  platformAdmin?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   brokerClients?: Prisma.ClientListRelationFilter
   clientProfile?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
@@ -230,10 +250,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  platformAdmin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -245,19 +267,23 @@ export type UserScalarWhereWithAggregatesInput = {
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
+  platformAdmin?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
 export type UserCreateInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientCreateNestedManyWithoutBrokerInput
   clientProfile?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -268,10 +294,12 @@ export type UserCreateInput = {
 
 export type UserUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientUncheckedCreateNestedManyWithoutBrokerInput
   clientProfile?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -282,10 +310,12 @@ export type UserUncheckedCreateInput = {
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUpdateManyWithoutBrokerNestedInput
   clientProfile?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -296,10 +326,12 @@ export type UserUpdateInput = {
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUncheckedUpdateManyWithoutBrokerNestedInput
   clientProfile?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -310,55 +342,67 @@ export type UserUncheckedUpdateInput = {
 
 export type UserCreateManyInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
 }
 
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  platformAdmin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  platformAdmin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  platformAdmin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -378,6 +422,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -458,10 +506,12 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
 
 export type UserCreateWithoutBrokerClientsInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   clientProfile?: Prisma.ClientCreateNestedOneWithoutUserInput
   notes?: Prisma.NoteCreateNestedManyWithoutAuthorInput
@@ -471,10 +521,12 @@ export type UserCreateWithoutBrokerClientsInput = {
 
 export type UserUncheckedCreateWithoutBrokerClientsInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   clientProfile?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutAuthorInput
@@ -489,10 +541,12 @@ export type UserCreateOrConnectWithoutBrokerClientsInput = {
 
 export type UserCreateWithoutClientProfileInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientCreateNestedManyWithoutBrokerInput
   notes?: Prisma.NoteCreateNestedManyWithoutAuthorInput
@@ -502,10 +556,12 @@ export type UserCreateWithoutClientProfileInput = {
 
 export type UserUncheckedCreateWithoutClientProfileInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientUncheckedCreateNestedManyWithoutBrokerInput
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutAuthorInput
@@ -531,10 +587,12 @@ export type UserUpdateToOneWithWhereWithoutBrokerClientsInput = {
 
 export type UserUpdateWithoutBrokerClientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientProfile?: Prisma.ClientUpdateOneWithoutUserNestedInput
   notes?: Prisma.NoteUpdateManyWithoutAuthorNestedInput
@@ -544,10 +602,12 @@ export type UserUpdateWithoutBrokerClientsInput = {
 
 export type UserUncheckedUpdateWithoutBrokerClientsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientProfile?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
   notes?: Prisma.NoteUncheckedUpdateManyWithoutAuthorNestedInput
@@ -568,10 +628,12 @@ export type UserUpdateToOneWithWhereWithoutClientProfileInput = {
 
 export type UserUpdateWithoutClientProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUpdateManyWithoutBrokerNestedInput
   notes?: Prisma.NoteUpdateManyWithoutAuthorNestedInput
@@ -581,10 +643,12 @@ export type UserUpdateWithoutClientProfileInput = {
 
 export type UserUncheckedUpdateWithoutClientProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUncheckedUpdateManyWithoutBrokerNestedInput
   notes?: Prisma.NoteUncheckedUpdateManyWithoutAuthorNestedInput
@@ -594,10 +658,12 @@ export type UserUncheckedUpdateWithoutClientProfileInput = {
 
 export type UserCreateWithoutNotesInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientCreateNestedManyWithoutBrokerInput
   clientProfile?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -607,10 +673,12 @@ export type UserCreateWithoutNotesInput = {
 
 export type UserUncheckedCreateWithoutNotesInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientUncheckedCreateNestedManyWithoutBrokerInput
   clientProfile?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -636,10 +704,12 @@ export type UserUpdateToOneWithWhereWithoutNotesInput = {
 
 export type UserUpdateWithoutNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUpdateManyWithoutBrokerNestedInput
   clientProfile?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -649,10 +719,12 @@ export type UserUpdateWithoutNotesInput = {
 
 export type UserUncheckedUpdateWithoutNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUncheckedUpdateManyWithoutBrokerNestedInput
   clientProfile?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -662,10 +734,12 @@ export type UserUncheckedUpdateWithoutNotesInput = {
 
 export type UserCreateWithoutTasksInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientCreateNestedManyWithoutBrokerInput
   clientProfile?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -675,10 +749,12 @@ export type UserCreateWithoutTasksInput = {
 
 export type UserUncheckedCreateWithoutTasksInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientUncheckedCreateNestedManyWithoutBrokerInput
   clientProfile?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -704,10 +780,12 @@ export type UserUpdateToOneWithWhereWithoutTasksInput = {
 
 export type UserUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUpdateManyWithoutBrokerNestedInput
   clientProfile?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -717,10 +795,12 @@ export type UserUpdateWithoutTasksInput = {
 
 export type UserUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUncheckedUpdateManyWithoutBrokerNestedInput
   clientProfile?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -730,10 +810,12 @@ export type UserUncheckedUpdateWithoutTasksInput = {
 
 export type UserCreateWithoutNotificationsInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientCreateNestedManyWithoutBrokerInput
   clientProfile?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -743,10 +825,12 @@ export type UserCreateWithoutNotificationsInput = {
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
   id?: string
+  tenantId?: string
   email: string
   name: string
   passwordHash: string
   role: $Enums.Role
+  platformAdmin?: boolean
   createdAt?: Date | string
   brokerClients?: Prisma.ClientUncheckedCreateNestedManyWithoutBrokerInput
   clientProfile?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -772,10 +856,12 @@ export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
 
 export type UserUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUpdateManyWithoutBrokerNestedInput
   clientProfile?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -785,10 +871,12 @@ export type UserUpdateWithoutNotificationsInput = {
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  platformAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   brokerClients?: Prisma.ClientUncheckedUpdateManyWithoutBrokerNestedInput
   clientProfile?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -856,10 +944,12 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   email?: boolean
   name?: boolean
   passwordHash?: boolean
   role?: boolean
+  platformAdmin?: boolean
   createdAt?: boolean
   brokerClients?: boolean | Prisma.User$brokerClientsArgs<ExtArgs>
   clientProfile?: boolean | Prisma.User$clientProfileArgs<ExtArgs>
@@ -871,32 +961,38 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   email?: boolean
   name?: boolean
   passwordHash?: boolean
   role?: boolean
+  platformAdmin?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   email?: boolean
   name?: boolean
   passwordHash?: boolean
   role?: boolean
+  platformAdmin?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   email?: boolean
   name?: boolean
   passwordHash?: boolean
   role?: boolean
+  platformAdmin?: boolean
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "role" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "email" | "name" | "passwordHash" | "role" | "platformAdmin" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   brokerClients?: boolean | Prisma.User$brokerClientsArgs<ExtArgs>
   clientProfile?: boolean | Prisma.User$clientProfileArgs<ExtArgs>
@@ -919,10 +1015,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     email: string
     name: string
     passwordHash: string
     role: $Enums.Role
+    platformAdmin: boolean
     createdAt: Date
   }, ExtArgs["result"]["user"]>
   composites: {}
@@ -1353,10 +1451,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
+  readonly tenantId: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'Role'>
+  readonly platformAdmin: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     

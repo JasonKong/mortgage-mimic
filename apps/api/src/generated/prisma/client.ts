@@ -134,3 +134,8 @@ export type CommissionRule = Prisma.CommissionRuleModel
  * 
  */
 export type Commission = Prisma.CommissionModel
+/**
+ * Model Tenant
+ * 
+ */
+export type Tenant = Prisma.TenantModel

@@ -36,6 +36,7 @@ export type DocumentSumAggregateOutputType = {
 
 export type DocumentMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   applicationId: string | null
   kind: $Enums.DocumentKind | null
@@ -53,6 +54,7 @@ export type DocumentMinAggregateOutputType = {
 
 export type DocumentMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   applicationId: string | null
   kind: $Enums.DocumentKind | null
@@ -70,6 +72,7 @@ export type DocumentMaxAggregateOutputType = {
 
 export type DocumentCountAggregateOutputType = {
   id: number
+  tenantId: number
   clientId: number
   applicationId: number
   kind: number
@@ -97,6 +100,7 @@ export type DocumentSumAggregateInputType = {
 
 export type DocumentMinAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   applicationId?: true
   kind?: true
@@ -114,6 +118,7 @@ export type DocumentMinAggregateInputType = {
 
 export type DocumentMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   applicationId?: true
   kind?: true
@@ -131,6 +136,7 @@ export type DocumentMaxAggregateInputType = {
 
 export type DocumentCountAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   applicationId?: true
   kind?: true
@@ -235,6 +241,7 @@ export type DocumentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type DocumentGroupByOutputType = {
   id: string
+  tenantId: string
   clientId: string
   applicationId: string | null
   kind: $Enums.DocumentKind
@@ -275,6 +282,7 @@ export type DocumentWhereInput = {
   OR?: Prisma.DocumentWhereInput[]
   NOT?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
   id?: Prisma.StringFilter<"Document"> | string
+  tenantId?: Prisma.StringFilter<"Document"> | string
   clientId?: Prisma.StringFilter<"Document"> | string
   applicationId?: Prisma.StringNullableFilter<"Document"> | string | null
   kind?: Prisma.EnumDocumentKindFilter<"Document"> | $Enums.DocumentKind
@@ -294,6 +302,7 @@ export type DocumentWhereInput = {
 
 export type DocumentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrderInput | Prisma.SortOrder
   kind?: Prisma.SortOrder
@@ -317,6 +326,7 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
   OR?: Prisma.DocumentWhereInput[]
   NOT?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
+  tenantId?: Prisma.StringFilter<"Document"> | string
   clientId?: Prisma.StringFilter<"Document"> | string
   applicationId?: Prisma.StringNullableFilter<"Document"> | string | null
   kind?: Prisma.EnumDocumentKindFilter<"Document"> | $Enums.DocumentKind
@@ -335,6 +345,7 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
 
 export type DocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrderInput | Prisma.SortOrder
   kind?: Prisma.SortOrder
@@ -360,6 +371,7 @@ export type DocumentScalarWhereWithAggregatesInput = {
   OR?: Prisma.DocumentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.DocumentScalarWhereWithAggregatesInput | Prisma.DocumentScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Document"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Document"> | string
   clientId?: Prisma.StringWithAggregatesFilter<"Document"> | string
   applicationId?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   kind?: Prisma.EnumDocumentKindWithAggregatesFilter<"Document"> | $Enums.DocumentKind
@@ -377,6 +389,7 @@ export type DocumentScalarWhereWithAggregatesInput = {
 
 export type DocumentCreateInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.DocumentKind
   filename: string
   contentType: string
@@ -394,6 +407,7 @@ export type DocumentCreateInput = {
 
 export type DocumentUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   clientId: string
   applicationId?: string | null
   kind: $Enums.DocumentKind
@@ -411,6 +425,7 @@ export type DocumentUncheckedCreateInput = {
 
 export type DocumentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
   filename?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -428,6 +443,7 @@ export type DocumentUpdateInput = {
 
 export type DocumentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
@@ -445,6 +461,7 @@ export type DocumentUncheckedUpdateInput = {
 
 export type DocumentCreateManyInput = {
   id?: string
+  tenantId?: string
   clientId: string
   applicationId?: string | null
   kind: $Enums.DocumentKind
@@ -462,6 +479,7 @@ export type DocumentCreateManyInput = {
 
 export type DocumentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
   filename?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -477,6 +495,7 @@ export type DocumentUpdateManyMutationInput = {
 
 export type DocumentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
@@ -504,6 +523,7 @@ export type DocumentOrderByRelationAggregateInput = {
 
 export type DocumentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
@@ -525,6 +545,7 @@ export type DocumentAvgOrderByAggregateInput = {
 
 export type DocumentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
@@ -542,6 +563,7 @@ export type DocumentMaxOrderByAggregateInput = {
 
 export type DocumentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   kind?: Prisma.SortOrder
@@ -659,6 +681,7 @@ export type NullableBoolFieldUpdateOperationsInput = {
 
 export type DocumentCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.DocumentKind
   filename: string
   contentType: string
@@ -675,6 +698,7 @@ export type DocumentCreateWithoutClientInput = {
 
 export type DocumentUncheckedCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   applicationId?: string | null
   kind: $Enums.DocumentKind
   filename: string
@@ -720,6 +744,7 @@ export type DocumentScalarWhereInput = {
   OR?: Prisma.DocumentScalarWhereInput[]
   NOT?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
   id?: Prisma.StringFilter<"Document"> | string
+  tenantId?: Prisma.StringFilter<"Document"> | string
   clientId?: Prisma.StringFilter<"Document"> | string
   applicationId?: Prisma.StringNullableFilter<"Document"> | string | null
   kind?: Prisma.EnumDocumentKindFilter<"Document"> | $Enums.DocumentKind
@@ -737,6 +762,7 @@ export type DocumentScalarWhereInput = {
 
 export type DocumentCreateWithoutApplicationInput = {
   id?: string
+  tenantId?: string
   kind: $Enums.DocumentKind
   filename: string
   contentType: string
@@ -753,6 +779,7 @@ export type DocumentCreateWithoutApplicationInput = {
 
 export type DocumentUncheckedCreateWithoutApplicationInput = {
   id?: string
+  tenantId?: string
   clientId: string
   kind: $Enums.DocumentKind
   filename: string
@@ -795,6 +822,7 @@ export type DocumentUpdateManyWithWhereWithoutApplicationInput = {
 
 export type DocumentCreateManyClientInput = {
   id?: string
+  tenantId?: string
   applicationId?: string | null
   kind: $Enums.DocumentKind
   filename: string
@@ -811,6 +839,7 @@ export type DocumentCreateManyClientInput = {
 
 export type DocumentUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
   filename?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -827,6 +856,7 @@ export type DocumentUpdateWithoutClientInput = {
 
 export type DocumentUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
   filename?: Prisma.StringFieldUpdateOperationsInput | string
@@ -843,6 +873,7 @@ export type DocumentUncheckedUpdateWithoutClientInput = {
 
 export type DocumentUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
   filename?: Prisma.StringFieldUpdateOperationsInput | string
@@ -859,6 +890,7 @@ export type DocumentUncheckedUpdateManyWithoutClientInput = {
 
 export type DocumentCreateManyApplicationInput = {
   id?: string
+  tenantId?: string
   clientId: string
   kind: $Enums.DocumentKind
   filename: string
@@ -875,6 +907,7 @@ export type DocumentCreateManyApplicationInput = {
 
 export type DocumentUpdateWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
   filename?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -891,6 +924,7 @@ export type DocumentUpdateWithoutApplicationInput = {
 
 export type DocumentUncheckedUpdateWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
   filename?: Prisma.StringFieldUpdateOperationsInput | string
@@ -907,6 +941,7 @@ export type DocumentUncheckedUpdateWithoutApplicationInput = {
 
 export type DocumentUncheckedUpdateManyWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
   filename?: Prisma.StringFieldUpdateOperationsInput | string
@@ -925,6 +960,7 @@ export type DocumentUncheckedUpdateManyWithoutApplicationInput = {
 
 export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   applicationId?: boolean
   kind?: boolean
@@ -944,6 +980,7 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 
 export type DocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   applicationId?: boolean
   kind?: boolean
@@ -963,6 +1000,7 @@ export type DocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 
 export type DocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   applicationId?: boolean
   kind?: boolean
@@ -982,6 +1020,7 @@ export type DocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 
 export type DocumentSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   applicationId?: boolean
   kind?: boolean
@@ -997,7 +1036,7 @@ export type DocumentSelectScalar = {
   processedAt?: boolean
 }
 
-export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "applicationId" | "kind" | "filename" | "contentType" | "sizeBytes" | "storageKey" | "status" | "uploadedById" | "createdAt" | "sha256" | "contentVerified" | "processedAt", ExtArgs["result"]["document"]>
+export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clientId" | "applicationId" | "kind" | "filename" | "contentType" | "sizeBytes" | "storageKey" | "status" | "uploadedById" | "createdAt" | "sha256" | "contentVerified" | "processedAt", ExtArgs["result"]["document"]>
 export type DocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   application?: boolean | Prisma.Document$applicationArgs<ExtArgs>
@@ -1019,6 +1058,7 @@ export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     clientId: string
     applicationId: string | null
     kind: $Enums.DocumentKind
@@ -1458,6 +1498,7 @@ export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends runtime
  */
 export interface DocumentFieldRefs {
   readonly id: Prisma.FieldRef<"Document", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Document", 'String'>
   readonly clientId: Prisma.FieldRef<"Document", 'String'>
   readonly applicationId: Prisma.FieldRef<"Document", 'String'>
   readonly kind: Prisma.FieldRef<"Document", 'DocumentKind'>

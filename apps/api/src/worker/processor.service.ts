@@ -9,6 +9,7 @@ import { matchesContentType } from '../documents/magic';
 import { redisConnection } from '../jobs/jobs.service';
 import { DispatchService } from '../integrations/dispatch.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { requestContext, runInTenant } from '../prisma/tenant-context';
 import { StorageService } from '../storage/storage.service';
 import { MailerService } from './mailer.service';
 
@@ -29,7 +30,10 @@ export class ProcessorService implements OnApplicationBootstrap, OnApplicationSh
   ) {}
 
   async onApplicationBootstrap() {
-    this.worker = new Worker(QUEUE_NAME, (job) => this.handle(job), { connection: redisConnection(), concurrency: 5 });
+    this.worker = new Worker(QUEUE_NAME, (job) => {
+      const { tenantId, traceId } = job.data as { tenantId?: string; traceId?: string };
+      return requestContext.run({ tenantId, requestId: traceId }, async () => await this.handle(job));
+    }, { connection: redisConnection(), concurrency: 5 });
     this.worker.on('failed', (job, err) => this.log.warn(`${job?.name} #${job?.id} failed (attempt ${job?.attemptsMade}): ${err.message}`));
     this.worker.on('completed', (job) => this.log.log(`${job.name} #${job.id} done`));
     // 定时任务：upsert 是幂等的，worker 重启不会重复注册
@@ -98,7 +102,14 @@ export class ProcessorService implements OnApplicationBootstrap, OnApplicationSh
     return this.mailer.send(to, '邀请您开通 mortgage-mimic 账号', `${clientName} 您好，\n\n您的经纪人邀请您开通账号，请在 7 天内点击下面的链接设置密码：\n${link}\n\n— mortgage-mimic`);
   }
 
+  // 定时任务没有租户：逐个租户处理，每次仍然受 RLS 约束
   private async remindDueTasks() {
+    for (const tenantId of await this.prisma.allTenantIds()) {
+      await runInTenant(tenantId, () => this.remindDueTasksInTenant());
+    }
+  }
+
+  private async remindDueTasksInTenant() {
     const due = await this.prisma.task.findMany({
       where: { dueAt: { lte: new Date() }, doneAt: null, remindedAt: null }, include: { client: { select: { name: true } } }, take: 100,
     });

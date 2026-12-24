@@ -415,7 +415,8 @@ export const ModelName = {
   IntegrationRequest: 'IntegrationRequest',
   WebhookEvent: 'WebhookEvent',
   CommissionRule: 'CommissionRule',
-  Commission: 'Commission'
+  Commission: 'Commission',
+  Tenant: 'Tenant'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "client" | "householdMember" | "income" | "asset" | "liability" | "application" | "document" | "auditEvent" | "note" | "task" | "notification" | "invitation" | "lender" | "product" | "integrationRequest" | "webhookEvent" | "commissionRule" | "commission"
+    modelProps: "user" | "client" | "householdMember" | "income" | "asset" | "liability" | "application" | "document" | "auditEvent" | "note" | "task" | "notification" | "invitation" | "lender" | "product" | "integrationRequest" | "webhookEvent" | "commissionRule" | "commission" | "tenant"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1841,6 +1842,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Tenant: {
+      payload: Prisma.$TenantPayload<ExtArgs>
+      fields: Prisma.TenantFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TenantFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TenantFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>
+        }
+        findFirst: {
+          args: Prisma.TenantFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TenantFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>
+        }
+        findMany: {
+          args: Prisma.TenantFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>[]
+        }
+        create: {
+          args: Prisma.TenantCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>
+        }
+        createMany: {
+          args: Prisma.TenantCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TenantCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>[]
+        }
+        delete: {
+          args: Prisma.TenantDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>
+        }
+        update: {
+          args: Prisma.TenantUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>
+        }
+        deleteMany: {
+          args: Prisma.TenantDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TenantUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TenantUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>[]
+        }
+        upsert: {
+          args: Prisma.TenantUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TenantPayload>
+        }
+        aggregate: {
+          args: Prisma.TenantAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTenant>
+        }
+        groupBy: {
+          args: Prisma.TenantGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TenantGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TenantCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TenantCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1882,10 +1957,12 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   email: 'email',
   name: 'name',
   passwordHash: 'passwordHash',
   role: 'role',
+  platformAdmin: 'platformAdmin',
   createdAt: 'createdAt'
 } as const
 
@@ -1894,9 +1971,11 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 export const ClientScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   name: 'name',
   email: 'email',
   phone: 'phone',
+  taxNumberEnc: 'taxNumberEnc',
   brokerId: 'brokerId',
   userId: 'userId',
   createdAt: 'createdAt',
@@ -1908,6 +1987,7 @@ export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof 
 
 export const HouseholdMemberScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   name: 'name',
   relationship: 'relationship',
@@ -1920,6 +2000,7 @@ export type HouseholdMemberScalarFieldEnum = (typeof HouseholdMemberScalarFieldE
 
 export const IncomeScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   type: 'type',
   description: 'description',
@@ -1932,6 +2013,7 @@ export type IncomeScalarFieldEnum = (typeof IncomeScalarFieldEnum)[keyof typeof 
 
 export const AssetScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   type: 'type',
   description: 'description',
@@ -1943,6 +2025,7 @@ export type AssetScalarFieldEnum = (typeof AssetScalarFieldEnum)[keyof typeof As
 
 export const LiabilityScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   type: 'type',
   description: 'description',
@@ -1956,6 +2039,7 @@ export type LiabilityScalarFieldEnum = (typeof LiabilityScalarFieldEnum)[keyof t
 
 export const ApplicationScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   status: 'status',
   purpose: 'purpose',
@@ -1976,6 +2060,7 @@ export type ApplicationScalarFieldEnum = (typeof ApplicationScalarFieldEnum)[key
 
 export const DocumentScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   applicationId: 'applicationId',
   kind: 'kind',
@@ -1996,6 +2081,7 @@ export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typ
 
 export const AuditEventScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   at: 'at',
   actorId: 'actorId',
   action: 'action',
@@ -2012,6 +2098,7 @@ export type AuditEventScalarFieldEnum = (typeof AuditEventScalarFieldEnum)[keyof
 
 export const NoteScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   applicationId: 'applicationId',
   authorId: 'authorId',
@@ -2024,6 +2111,7 @@ export type NoteScalarFieldEnum = (typeof NoteScalarFieldEnum)[keyof typeof Note
 
 export const TaskScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   applicationId: 'applicationId',
   assigneeId: 'assigneeId',
@@ -2039,6 +2127,7 @@ export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof Task
 
 export const NotificationScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   userId: 'userId',
   kind: 'kind',
   title: 'title',
@@ -2053,6 +2142,7 @@ export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[k
 
 export const InvitationScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   clientId: 'clientId',
   tokenHash: 'tokenHash',
   expiresAt: 'expiresAt',
@@ -2095,6 +2185,7 @@ export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeo
 
 export const IntegrationRequestScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   kind: 'kind',
   clientId: 'clientId',
   applicationId: 'applicationId',
@@ -2132,6 +2223,7 @@ export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnu
 
 export const CommissionScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   applicationId: 'applicationId',
   clientId: 'clientId',
   clientName: 'clientName',
@@ -2152,6 +2244,15 @@ export const CommissionScalarFieldEnum = {
 } as const
 
 export type CommissionScalarFieldEnum = (typeof CommissionScalarFieldEnum)[keyof typeof CommissionScalarFieldEnum]
+
+
+export const TenantScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2237,6 +2338,13 @@ export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -2261,13 +2369,6 @@ export type EnumRelationshipFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'Relationship[]'
  */
 export type ListEnumRelationshipFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Relationship[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -2678,6 +2779,7 @@ export type GlobalOmitConfig = {
   webhookEvent?: Prisma.WebhookEventOmit
   commissionRule?: Prisma.CommissionRuleOmit
   commission?: Prisma.CommissionOmit
+  tenant?: Prisma.TenantOmit
 }
 
 /* Types for Logging */

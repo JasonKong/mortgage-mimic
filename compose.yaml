@@ -6,7 +6,12 @@ x-node: &node
   image: mortgage-mimic-node:22
   working_dir: /app
   environment: &node-env
-    DATABASE_URL: postgresql://mimic:mimic@db:5432/mimic?schema=public
+    # 应用连接：非 owner、非超级用户，受行级安全约束
+    DATABASE_URL: postgresql://mimic_app:mimic_app@db:5432/mimic?schema=public
+    # 迁移 / seed 连接：表的 owner
+    MIGRATION_DATABASE_URL: postgresql://mimic:mimic@db:5432/mimic?schema=public
+    # 字段加密密钥（32 字节 base64，仅开发用）
+    FIELD_ENCRYPTION_KEY: ZGV2LW9ubHktZmllbGQta2V5LTAxMjM0NTY3ODlhYmM=
     API_PORT: "3001"
     API_URL: http://api:3001
     # 仅限本地开发的密钥；生产环境必须来自密钥管理服务

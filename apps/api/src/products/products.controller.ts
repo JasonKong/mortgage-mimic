@@ -1,8 +1,9 @@
-import { BadRequestException, Body, Controller, Get, Param, ParseUUIDPipe, Patch, Query } from '@nestjs/common';
+import { BadRequestException, Body, Controller, ForbiddenException, Get, Param, ParseUUIDPipe, Patch, Query } from '@nestjs/common';
 import { productUpdateSchema, type AuthUser, type ProductUpdateInput } from '@mimic/shared';
 import { z } from 'zod';
 import { CurrentUser, Roles } from '../auth/decorators';
 import { ZodPipe, parseOrThrow } from '../common/zod.pipe';
+import { PrismaService } from '../prisma/prisma.service';
 import { ProductsService } from './products.service';
 
 const capacityQuery = z.object({
@@ -13,17 +14,19 @@ const capacityQuery = z.object({
 @Controller()
 @Roles('ADMIN', 'BROKER')
 export class ProductsController {
-  constructor(private readonly products: ProductsService) {}
+  constructor(private readonly products: ProductsService, private readonly prisma: PrismaService) {}
 
   @Get('products')
   list(@CurrentUser() user: AuthUser) {
     return this.products.list(user);
   }
 
-  // 只有管理员能改利率/上下架；改动会进审计日志
+  // 产品目录全平台共享：只有平台管理员能改利率/上下架（普通租户管理员不行）；改动会进审计日志
   @Patch('products/:id')
   @Roles('ADMIN')
-  update(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body(new ZodPipe(productUpdateSchema)) dto: ProductUpdateInput) {
+  async update(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body(new ZodPipe(productUpdateSchema)) dto: ProductUpdateInput) {
+    const me = await this.prisma.user.findUnique({ where: { id: user.id } });
+    if (!me?.platformAdmin) throw new ForbiddenException('Only the platform administrator can change the shared catalogue');
     if (Object.keys(dto).length === 0) throw new BadRequestException('Nothing to update');
     return this.products.update(user, id, dto);
   }

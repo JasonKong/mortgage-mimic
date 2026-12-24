@@ -26,6 +26,7 @@ export type AggregateNote = {
 
 export type NoteMinAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   applicationId: string | null
   authorId: string | null
@@ -35,6 +36,7 @@ export type NoteMinAggregateOutputType = {
 
 export type NoteMaxAggregateOutputType = {
   id: string | null
+  tenantId: string | null
   clientId: string | null
   applicationId: string | null
   authorId: string | null
@@ -44,6 +46,7 @@ export type NoteMaxAggregateOutputType = {
 
 export type NoteCountAggregateOutputType = {
   id: number
+  tenantId: number
   clientId: number
   applicationId: number
   authorId: number
@@ -55,6 +58,7 @@ export type NoteCountAggregateOutputType = {
 
 export type NoteMinAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   applicationId?: true
   authorId?: true
@@ -64,6 +68,7 @@ export type NoteMinAggregateInputType = {
 
 export type NoteMaxAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   applicationId?: true
   authorId?: true
@@ -73,6 +78,7 @@ export type NoteMaxAggregateInputType = {
 
 export type NoteCountAggregateInputType = {
   id?: true
+  tenantId?: true
   clientId?: true
   applicationId?: true
   authorId?: true
@@ -155,6 +161,7 @@ export type NoteGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type NoteGroupByOutputType = {
   id: string
+  tenantId: string
   clientId: string
   applicationId: string | null
   authorId: string
@@ -185,6 +192,7 @@ export type NoteWhereInput = {
   OR?: Prisma.NoteWhereInput[]
   NOT?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[]
   id?: Prisma.StringFilter<"Note"> | string
+  tenantId?: Prisma.StringFilter<"Note"> | string
   clientId?: Prisma.StringFilter<"Note"> | string
   applicationId?: Prisma.StringNullableFilter<"Note"> | string | null
   authorId?: Prisma.StringFilter<"Note"> | string
@@ -197,6 +205,7 @@ export type NoteWhereInput = {
 
 export type NoteOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrderInput | Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -212,6 +221,7 @@ export type NoteWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[]
   OR?: Prisma.NoteWhereInput[]
   NOT?: Prisma.NoteWhereInput | Prisma.NoteWhereInput[]
+  tenantId?: Prisma.StringFilter<"Note"> | string
   clientId?: Prisma.StringFilter<"Note"> | string
   applicationId?: Prisma.StringNullableFilter<"Note"> | string | null
   authorId?: Prisma.StringFilter<"Note"> | string
@@ -224,6 +234,7 @@ export type NoteWhereUniqueInput = Prisma.AtLeast<{
 
 export type NoteOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrderInput | Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -239,6 +250,7 @@ export type NoteScalarWhereWithAggregatesInput = {
   OR?: Prisma.NoteScalarWhereWithAggregatesInput[]
   NOT?: Prisma.NoteScalarWhereWithAggregatesInput | Prisma.NoteScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Note"> | string
+  tenantId?: Prisma.StringWithAggregatesFilter<"Note"> | string
   clientId?: Prisma.StringWithAggregatesFilter<"Note"> | string
   applicationId?: Prisma.StringNullableWithAggregatesFilter<"Note"> | string | null
   authorId?: Prisma.StringWithAggregatesFilter<"Note"> | string
@@ -248,6 +260,7 @@ export type NoteScalarWhereWithAggregatesInput = {
 
 export type NoteCreateInput = {
   id?: string
+  tenantId?: string
   body: string
   createdAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutNotesInput
@@ -257,6 +270,7 @@ export type NoteCreateInput = {
 
 export type NoteUncheckedCreateInput = {
   id?: string
+  tenantId?: string
   clientId: string
   applicationId?: string | null
   authorId: string
@@ -266,6 +280,7 @@ export type NoteUncheckedCreateInput = {
 
 export type NoteUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutNotesNestedInput
@@ -275,6 +290,7 @@ export type NoteUpdateInput = {
 
 export type NoteUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -284,6 +300,7 @@ export type NoteUncheckedUpdateInput = {
 
 export type NoteCreateManyInput = {
   id?: string
+  tenantId?: string
   clientId: string
   applicationId?: string | null
   authorId: string
@@ -293,12 +310,14 @@ export type NoteCreateManyInput = {
 
 export type NoteUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type NoteUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -318,6 +337,7 @@ export type NoteOrderByRelationAggregateInput = {
 
 export type NoteCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -327,6 +347,7 @@ export type NoteCountOrderByAggregateInput = {
 
 export type NoteMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -336,6 +357,7 @@ export type NoteMaxOrderByAggregateInput = {
 
 export type NoteMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
@@ -471,6 +493,7 @@ export type NoteUncheckedUpdateManyWithoutApplicationNestedInput = {
 
 export type NoteCreateWithoutAuthorInput = {
   id?: string
+  tenantId?: string
   body: string
   createdAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutNotesInput
@@ -479,6 +502,7 @@ export type NoteCreateWithoutAuthorInput = {
 
 export type NoteUncheckedCreateWithoutAuthorInput = {
   id?: string
+  tenantId?: string
   clientId: string
   applicationId?: string | null
   body: string
@@ -516,6 +540,7 @@ export type NoteScalarWhereInput = {
   OR?: Prisma.NoteScalarWhereInput[]
   NOT?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
   id?: Prisma.StringFilter<"Note"> | string
+  tenantId?: Prisma.StringFilter<"Note"> | string
   clientId?: Prisma.StringFilter<"Note"> | string
   applicationId?: Prisma.StringNullableFilter<"Note"> | string | null
   authorId?: Prisma.StringFilter<"Note"> | string
@@ -525,6 +550,7 @@ export type NoteScalarWhereInput = {
 
 export type NoteCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   body: string
   createdAt?: Date | string
   application?: Prisma.ApplicationCreateNestedOneWithoutInternalNotesInput
@@ -533,6 +559,7 @@ export type NoteCreateWithoutClientInput = {
 
 export type NoteUncheckedCreateWithoutClientInput = {
   id?: string
+  tenantId?: string
   applicationId?: string | null
   authorId: string
   body: string
@@ -567,6 +594,7 @@ export type NoteUpdateManyWithWhereWithoutClientInput = {
 
 export type NoteCreateWithoutApplicationInput = {
   id?: string
+  tenantId?: string
   body: string
   createdAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutNotesInput
@@ -575,6 +603,7 @@ export type NoteCreateWithoutApplicationInput = {
 
 export type NoteUncheckedCreateWithoutApplicationInput = {
   id?: string
+  tenantId?: string
   clientId: string
   authorId: string
   body: string
@@ -609,6 +638,7 @@ export type NoteUpdateManyWithWhereWithoutApplicationInput = {
 
 export type NoteCreateManyAuthorInput = {
   id?: string
+  tenantId?: string
   clientId: string
   applicationId?: string | null
   body: string
@@ -617,6 +647,7 @@ export type NoteCreateManyAuthorInput = {
 
 export type NoteUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutNotesNestedInput
@@ -625,6 +656,7 @@ export type NoteUpdateWithoutAuthorInput = {
 
 export type NoteUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -633,6 +665,7 @@ export type NoteUncheckedUpdateWithoutAuthorInput = {
 
 export type NoteUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -641,6 +674,7 @@ export type NoteUncheckedUpdateManyWithoutAuthorInput = {
 
 export type NoteCreateManyClientInput = {
   id?: string
+  tenantId?: string
   applicationId?: string | null
   authorId: string
   body: string
@@ -649,6 +683,7 @@ export type NoteCreateManyClientInput = {
 
 export type NoteUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   application?: Prisma.ApplicationUpdateOneWithoutInternalNotesNestedInput
@@ -657,6 +692,7 @@ export type NoteUpdateWithoutClientInput = {
 
 export type NoteUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -665,6 +701,7 @@ export type NoteUncheckedUpdateWithoutClientInput = {
 
 export type NoteUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -673,6 +710,7 @@ export type NoteUncheckedUpdateManyWithoutClientInput = {
 
 export type NoteCreateManyApplicationInput = {
   id?: string
+  tenantId?: string
   clientId: string
   authorId: string
   body: string
@@ -681,6 +719,7 @@ export type NoteCreateManyApplicationInput = {
 
 export type NoteUpdateWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutNotesNestedInput
@@ -689,6 +728,7 @@ export type NoteUpdateWithoutApplicationInput = {
 
 export type NoteUncheckedUpdateWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -697,6 +737,7 @@ export type NoteUncheckedUpdateWithoutApplicationInput = {
 
 export type NoteUncheckedUpdateManyWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -707,6 +748,7 @@ export type NoteUncheckedUpdateManyWithoutApplicationInput = {
 
 export type NoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   applicationId?: boolean
   authorId?: boolean
@@ -719,6 +761,7 @@ export type NoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type NoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   applicationId?: boolean
   authorId?: boolean
@@ -731,6 +774,7 @@ export type NoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type NoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   applicationId?: boolean
   authorId?: boolean
@@ -743,6 +787,7 @@ export type NoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type NoteSelectScalar = {
   id?: boolean
+  tenantId?: boolean
   clientId?: boolean
   applicationId?: boolean
   authorId?: boolean
@@ -750,7 +795,7 @@ export type NoteSelectScalar = {
   createdAt?: boolean
 }
 
-export type NoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "applicationId" | "authorId" | "body" | "createdAt", ExtArgs["result"]["note"]>
+export type NoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clientId" | "applicationId" | "authorId" | "body" | "createdAt", ExtArgs["result"]["note"]>
 export type NoteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   application?: boolean | Prisma.Note$applicationArgs<ExtArgs>
@@ -776,6 +821,7 @@ export type $NotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    tenantId: string
     clientId: string
     applicationId: string | null
     authorId: string
@@ -1208,6 +1254,7 @@ export interface Prisma__NoteClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface NoteFieldRefs {
   readonly id: Prisma.FieldRef<"Note", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Note", 'String'>
   readonly clientId: Prisma.FieldRef<"Note", 'String'>
   readonly applicationId: Prisma.FieldRef<"Note", 'String'>
   readonly authorId: Prisma.FieldRef<"Note", 'String'>
