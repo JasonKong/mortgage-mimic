@@ -114,3 +114,23 @@ export type Lender = Prisma.LenderModel
  * 
  */
 export type Product = Prisma.ProductModel
+/**
+ * Model IntegrationRequest
+ * 
+ */
+export type IntegrationRequest = Prisma.IntegrationRequestModel
+/**
+ * Model WebhookEvent
+ * 
+ */
+export type WebhookEvent = Prisma.WebhookEventModel
+/**
+ * Model CommissionRule
+ * 
+ */
+export type CommissionRule = Prisma.CommissionRuleModel
+/**
+ * Model Commission
+ * 
+ */
+export type Commission = Prisma.CommissionModel

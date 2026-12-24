@@ -394,5 +394,122 @@ call GET "/clients/$ALICE/capacity" "$B1"; expect "缺少利率参数 400" 400
 call GET "/clients/$ALICE/capacity?rateBps=649" "$B2"; expect "其他经纪人 → 404" 404
 call GET "/clients/$ALICE/capacity?rateBps=649" "$SAM"; expect "客户不能查可贷额 403" 403
 
+echo "# 阶段 4：回调安全"
+PROVIDERS="${PROVIDERS:-http://localhost:4010}"
+control() { curl -s -X PUT "$PROVIDERS/_control" -d "$1" >/dev/null; }
+provider_requests() { curl -s "$PROVIDERS/_control" | json "d['requests']"; }
+# 用 openssl 独立计算签名（不复用应用代码）
+hook() { # hook 提供方 请求体 [密钥] [时间戳]
+  local body="$2" key="${3:-dev-webhook-$1}" ts="${4:-$(date +%s)}" sig
+  sig=$(printf '%s.%s' "$ts" "$body" | openssl dgst -sha256 -hmac "$key" | awk '{print $NF}')
+  STATUS=$(curl -s -o /tmp/smoke_body -w '%{http_code}' -X POST "$API/webhooks/$1" -H 'content-type: application/json' \
+    -H "x-timestamp: $ts" -H "x-signature: $sig" --data-binary "$body"); BODY_OUT=$(cat /tmp/smoke_body)
+}
+FAKE_EVENT='{"eventId":"e-unknown","caseId":"c","externalRef":"00000000-0000-4000-8000-000000000000","outcome":"APPROVE"}'
+call POST /webhooks/lender "" "$FAKE_EVENT"; expect "没有签名 401" 401
+hook lender "$FAKE_EVENT" wrong-secret; expect "密钥错误 401" 401
+hook lender "$FAKE_EVENT" dev-webhook-kyc; expect "拿别的提供方的密钥 401" 401
+hook lender "$FAKE_EVENT" dev-webhook-lender $(($(date +%s)-600)); expect "过期时间戳（重放）401" 401
+hook nobody "$FAKE_EVENT"; expect "未知提供方 404" 404
+hook lender '{"hello":1}'; expect "签名正确但内容不合法 400" 400
+hook lender "$FAKE_EVENT"; expect "引用不存在的请求 404" 404
+expect_eq "处理失败的事件没有被记成已处理" "$("${DB_EXEC[@]}" -c "select count(*) from webhook_events where \"eventId\"='e-unknown'")" 0
+
+echo "# KYC"
+control '{"latencyMinMs":0,"latencyMaxMs":50,"failureRate":0,"callbackDelayMs":2000}'
+status_of() { call GET "/clients/$1/integrations" "$B1"; echo "$BODY_OUT" | json "[r['status'] for r in d if r['id']=='$2'][0]"; }
+app_status() { call GET "/applications/$1" "$B1"; echo "$BODY_OUT" | json "d['status']"; }
+new_app() { # → NAPP：一个处于「材料审核中」的完整申请
+  call POST "/clients/$ALICE/applications" "$B1" '{"purpose":"PURCHASE","propertyAddress":"4 Lender Lane","propertyValueCents":80000000,"loanAmountCents":40000000,"termYears":30}'
+  NAPP=$(echo "$BODY_OUT" | json "d['id']")
+  call POST "/applications/$NAPP/submit" "$B1"; call POST "/applications/$NAPP/transition" "$B1" '{"to":"DOCUMENT_REVIEW"}'
+}
+call GET /products "$B1"; KIWI2=$(echo "$BODY_OUT" | json "[p['id'] for p in d if p['name']=='2 年固定'][0]"); HIGH=$(echo "$BODY_OUT" | json "[p['id'] for p in d if p['name']=='高端套餐'][0]")
+new_app; A1=$NAPP
+call POST "/applications/$A1/lender-submission" "$B1" "{\"productId\":\"$KIWI2\"}"; expect "身份核验通过前不能递交放款机构 422" 422
+call POST "/clients/$ALICE/kyc" "$SAM"; expect "客户不能发起核验 403" 403
+call POST "/clients/$ALICE/kyc" "$B2"; expect "其他经纪人 → 404" 404
+call POST "/clients/$ALICE/kyc" "$B1"; expect "发起核验，立即返回 202" 202; KYC=$(echo "$BODY_OUT" | json "d['id']")
+call POST "/clients/$ALICE/kyc" "$B1"; expect "进行中不能重复发起 409" 409
+wait_for "回调到达后核验通过" 20 '[ "$(status_of $ALICE $KYC)" = SUCCEEDED ]'
+
+echo "# 放款机构递交 → 审批 → 佣金"
+call POST "/clients/$ALICE/applications" "$B1" '{}'; DRAFTAPP=$(echo "$BODY_OUT" | json "d['id']")
+call POST "/applications/$DRAFTAPP/lender-submission" "$B1" "{\"productId\":\"$KIWI2\"}"; expect "草稿不能递交 409" 409
+call POST "/applications/$A1/lender-submission" "$B1" '{"productId":"00000000-0000-4000-8000-000000000000"}'; expect "不存在的产品 400" 400
+call POST "/applications/$A1/lender-submission" "$B1" "{\"productId\":\"$HIGH\"}"; expect "不合格的产品 422" 422
+call POST "/applications/$A1/lender-submission" "$B2" "{\"productId\":\"$KIWI2\"}"; expect "其他经纪人递交 → 404" 404
+call POST "/applications/$A1/lender-submission" "$B1" "{\"productId\":\"$KIWI2\"}"; expect "递交放款机构 202" 202; LREQ=$(echo "$BODY_OUT" | json "d['id']")
+wait_for "回调把申请推进到已批准" 30 '[ "$(app_status $A1)" = APPROVED ]'
+expect_eq "递交请求成功" "$(status_of $ALICE $LREQ)" SUCCEEDED
+call GET "/applications/$A1/history" "$B1"
+expect_eq "依次经过：已递交 → 有条件批准 → 批准" "$(echo "$BODY_OUT" | json "[e['after']['status'] for e in sorted(d,key=lambda e:e['at']) if e['action']=='application.transition'][-3:]")" "['SUBMITTED_TO_LENDER', 'CONDITIONALLY_APPROVED', 'APPROVED']"
+expect_eq "外部回调触发的变更，操作人是系统" "$(echo "$BODY_OUT" | json "[e['actorId'] for e in d if e['after'] and e['after'].get('status')=='APPROVED'][0]")" None
+commission() { call GET /commissions "$B1"; echo "$BODY_OUT" | json "[c['$2'] for c in d if c['applicationId']=='$1'][0]"; }
+expect_eq "批准后计提预计佣金" "$(commission $A1 status)" EXPECTED
+expect_eq "一次性佣金 = 40 万 × 0.65%" "$(commission $A1 upfrontCents)" 260000
+expect_eq "经纪人分成 70%" "$(commission $A1 brokerCents)" 182000
+expect_eq "年尾随佣金 0.15%" "$(commission $A1 trailAnnualCents)" 60000
+CID=$(commission $A1 id)
+call GET /commissions "$B2"; expect_eq "其他经纪人看不到" "$(echo "$BODY_OUT" | json "any(c['applicationId']=='$A1' for c in d)")" False
+call GET /commissions "$SAM"; expect "客户不能看佣金 403" 403
+call POST "/commissions/$CID/pay" "$B1"; expect "经纪人不能标记付款 403" 403
+call POST "/commissions/$CID/pay" "$ADMIN"; expect "放款前不能付款 409" 409
+
+echo "# 电子签名与放款"
+call POST "/applications/$DRAFTAPP/esign" "$B1"; expect "未批准不能发起签署 409" 409
+call POST "/applications/$A1/esign" "$B1"; expect "发起电子签名 202" 202; EREQ=$(echo "$BODY_OUT" | json "d['id']")
+wait_for "签署完成回调" 20 '[ "$(status_of $ALICE $EREQ)" = SUCCEEDED ]'
+call POST "/applications/$A1/transition" "$B1" '{"to":"SETTLED"}'; expect "放款" 200
+expect_eq "放款后佣金应付" "$(commission $A1 status)" PAYABLE
+call POST "/commissions/$CID/pay" "$ADMIN"; expect "管理员标记付款" 200
+call POST "/commissions/$CID/pay" "$ADMIN"; expect "不能重复付款 409" 409
+
+echo "# 回调去重与乱序"
+control '{"latencyMinMs":0,"latencyMaxMs":50,"failureRate":0,"autoCallback":false}'
+new_app; A2=$NAPP
+call POST "/applications/$A2/lender-submission" "$B1" "{\"productId\":\"$KIWI2\"}"; R2=$(echo "$BODY_OUT" | json "d['id']")
+wait_for "对方受理后状态变为已递交" 20 '[ "$(app_status $A2)" = SUBMITTED_TO_LENDER ]'
+EV="{\"eventId\":\"$R2-approve\",\"caseId\":\"c2\",\"externalRef\":\"$R2\",\"outcome\":\"APPROVE\"}"
+hook lender "$EV"; expect "批准回调" 200; expect_eq "已应用" "$(echo "$BODY_OUT" | json "d['status']")" applied
+hook lender "$EV"; expect "同一事件重投仍返回 200" 200; expect_eq "识别为重复" "$(echo "$BODY_OUT" | json "d['status']")" duplicate
+expect_eq "重复投递没有重复计提佣金" "$("${DB_EXEC[@]}" -c "select count(*) from commissions where \"applicationId\"='$A2'")" 1
+hook lender "{\"eventId\":\"$R2-late\",\"caseId\":\"c2\",\"externalRef\":\"$R2\",\"outcome\":\"COND_APPROVE\"}"
+expect_eq "迟到的旧状态被忽略" "$(echo "$BODY_OUT" | json "d['status']")" ignored
+expect_eq "状态没有倒退" "$(app_status $A2)" APPROVED
+call POST "/applications/$A2/transition" "$B1" '{"to":"DECLINED"}'; expect "批准后撤销" 200
+expect_eq "佣金随之取消" "$(commission $A2 status)" CANCELLED
+
+new_app; A3=$NAPP
+call POST "/applications/$A3/lender-submission" "$B1" "{\"productId\":\"$KIWI2\"}"; R3=$(echo "$BODY_OUT" | json "d['id']")
+wait_for "已递交" 20 '[ "$(app_status $A3)" = SUBMITTED_TO_LENDER ]'
+hook lender "{\"eventId\":\"$R3-no\",\"caseId\":\"c3\",\"externalRef\":\"$R3\",\"outcome\":\"DECLINE\"}"; expect "拒绝回调" 200
+expect_eq "申请变为已拒绝" "$(app_status $A3)" DECLINED
+expect_eq "请求记为被拒" "$(status_of $ALICE $R3)" REJECTED
+expect_eq "被拒没有佣金" "$("${DB_EXEC[@]}" -c "select count(*) from commissions where \"applicationId\"='$A3'")" 0
+
+echo "# 失败、重试、幂等"
+call POST /clients "$B1" "{\"name\":\"Retry Rita\",\"email\":\"rita-$(date +%s)@example.test\"}"; RITA=$(echo "$BODY_OUT" | json "d['id']")
+control '{"latencyMinMs":0,"latencyMaxMs":50,"failureRate":0,"failNext":1,"callbackDelayMs":300}'
+REQ0=$(provider_requests)
+call POST "/clients/$RITA/kyc" "$B1"; K1=$(echo "$BODY_OUT" | json "d['id']")
+wait_for "一次 503 之后自动重试成功" 20 '[ "$(status_of $RITA $K1)" = SUCCEEDED ]'
+expect_eq "对方共收到 2 次请求" "$(($(provider_requests)-REQ0))" 2
+control '{"latencyMinMs":0,"latencyMaxMs":10,"failureRate":1}'
+call POST "/clients/$RITA/kyc" "$B1"; expect "对方全挂时发起请求仍立即返回 202" 202; K2=$(echo "$BODY_OUT" | json "d['id']")
+wait_for "重试耗尽后标记为失败" 60 '[ "$(status_of $RITA $K2)" = FAILED ]'
+call GET "/clients/$RITA/integrations" "$B1"
+expect_eq "记录了队列层的尝试次数" "$(echo "$BODY_OUT" | json "[r['attempts'] for r in d if r['id']=='$K2'][0]")" 4
+expect_eq "记录了错误原因" "$(echo "$BODY_OUT" | json "'503' in [r['lastError'] for r in d if r['id']=='$K2'][0]")" True
+call GET /notifications "$B1"; expect_eq "经纪人收到失败通知" "$(echo "$BODY_OUT" | json "any('发送失败' in n['title'] and 'Retry Rita' in n['title'] for n in d)")" True
+control '{"latencyMinMs":0,"latencyMaxMs":50,"failureRate":0,"callbackDelayMs":300}'
+call POST "/clients/$RITA/kyc" "$B1"; expect "失败后可以重新发起" 202; K3=$(echo "$BODY_OUT" | json "d['id']")
+wait_for "恢复后成功" 20 '[ "$(status_of $RITA $K3)" = SUCCEEDED ]'
+call PATCH "/clients/$RITA" "$B1" '{"name":"KYCFAIL Rita"}'
+call POST "/clients/$RITA/kyc" "$B1"; K4=$(echo "$BODY_OUT" | json "d['id']")
+wait_for "核验不通过记为被拒" 20 '[ "$(status_of $RITA $K4)" = REJECTED ]'
+call DELETE "/clients/$RITA" "$B1"
+control '{}'
+
 echo
 if [ "$fails" -eq 0 ]; then echo "ALL PASSED ($total checks)"; else echo "$fails of $total FAILED"; exit 1; fi

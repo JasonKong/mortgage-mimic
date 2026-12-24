@@ -7,6 +7,7 @@ export const JOBS = {
   applicationStatusChanged: 'application-status-changed',
   processDocument: 'process-document',
   sendInvitation: 'send-invitation',
+  sendIntegration: 'send-integration',
   remindDueTasks: 'remind-due-tasks', // 定时任务，无载荷
 } as const;
 
@@ -15,7 +16,8 @@ export interface ApplicationStatusChangedJob {
   from: ApplicationStatus;
   to: ApplicationStatus;
   note: string | null;
-  actorId: string;
+  actorId: string | null; // null = 外部系统回调触发
 }
+export interface SendIntegrationJob { requestId: string }
 export interface ProcessDocumentJob { documentId: string }
 export interface SendInvitationJob { to: string; clientName: string; link: string }

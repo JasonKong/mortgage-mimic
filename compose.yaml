@@ -24,6 +24,12 @@ x-node: &node
     SMTP_PORT: "1025"
     MAIL_FROM: mortgage-mimic <no-reply@mimic.test>
     WEB_ORIGIN: http://localhost:3000     # 邀请邮件里的链接前缀
+    # 模拟的外部系统与回调签名密钥（仅开发用）
+    PROVIDERS_URL: http://providers:4010
+    CALLBACK_BASE: http://api:3001
+    WEBHOOK_SECRET_KYC: dev-webhook-kyc
+    WEBHOOK_SECRET_LENDER: dev-webhook-lender
+    WEBHOOK_SECRET_ESIGN: dev-webhook-esign
     REMINDER_CRON: "* * * * *"           # 待办到期提醒的检查频率（开发环境每分钟）
   volumes: &node-volumes
     - .:/app
@@ -103,6 +109,14 @@ services:
       mailpit: { condition: service_started }
       api: { condition: service_started }
     command: sh -c "until [ -f apps/api/dist/src/worker/worker.main.js ]; do sleep 2; done; cd apps/api && node --watch --enable-source-maps dist/src/worker/worker.main.js"
+
+  # 模拟的外部系统（KYC / 放款机构 / 电子签名）。控制接口只对本机开放。
+  providers:
+    <<: *node
+    depends_on:
+      api: { condition: service_started }
+    command: sh -c "until [ -f apps/api/dist/src/mock-providers/main.js ]; do sleep 2; done; cd apps/api && node --watch dist/src/mock-providers/main.js"
+    ports: ["127.0.0.1:4010:4010"]
 
   web:
     <<: *node

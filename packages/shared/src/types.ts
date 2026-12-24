@@ -1,7 +1,7 @@
 // API 响应的形状（后端返回、前端消费）。日期在 JSON 里是 ISO 字符串。
 import type {
   ApplicationPurpose, ApplicationStatus, AssetType, DocumentKind, DocumentStatus, Frequency,
-  IncomeType, LiabilityType, NotificationKind, Relationship, Role,
+  CommissionStatus, IncomeType, IntegrationKind, IntegrationStatus, LiabilityType, NotificationKind, Relationship, Role,
 } from './enums';
 
 export interface AuthUser { id: string; email: string; name: string; role: Role }
@@ -76,3 +76,13 @@ export interface MatchScenarioDto {
   hasSelfEmployedIncome: boolean;
 }
 export interface ProductMatchesDto { scenario: MatchScenarioDto; matches: ProductMatchDto[] }
+
+export interface IntegrationRequestDto {
+  id: string; kind: IntegrationKind; clientId: string; applicationId: string | null; status: IntegrationStatus;
+  providerRef: string | null; attempts: number; lastError: string | null; createdAt: string; updatedAt: string;
+}
+export interface CommissionDto {
+  id: string; applicationId: string; clientName: string; brokerId: string; lenderName: string; productName: string;
+  loanCents: number; upfrontCents: number; brokerCents: number; trailAnnualCents: number; status: CommissionStatus;
+  accruedAt: string; payableAt: string | null; paidAt: string | null;
+}

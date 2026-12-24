@@ -2,11 +2,12 @@ import { Injectable, Logger, OnApplicationBootstrap, OnApplicationShutdown } fro
 import { Job, Queue, Worker } from 'bullmq';
 import {
   APPLICATION_STATUS_LABELS, JOBS, QUEUE_NAME,
-  type ApplicationStatusChangedJob, type ProcessDocumentJob, type SendInvitationJob,
+  type ApplicationStatusChangedJob, type ProcessDocumentJob, type SendIntegrationJob, type SendInvitationJob,
 } from '@mimic/shared';
 import { AuditService } from '../audit/audit.service';
 import { matchesContentType } from '../documents/magic';
 import { redisConnection } from '../jobs/jobs.service';
+import { DispatchService } from '../integrations/dispatch.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { MailerService } from './mailer.service';
@@ -24,6 +25,7 @@ export class ProcessorService implements OnApplicationBootstrap, OnApplicationSh
     private readonly audit: AuditService,
     private readonly storage: StorageService,
     private readonly mailer: MailerService,
+    private readonly dispatch: DispatchService,
   ) {}
 
   async onApplicationBootstrap() {
@@ -48,6 +50,8 @@ export class ProcessorService implements OnApplicationBootstrap, OnApplicationSh
       case JOBS.applicationStatusChanged: return this.statusChanged(job as Job<ApplicationStatusChangedJob>);
       case JOBS.processDocument: return this.processDocument(job.data as ProcessDocumentJob);
       case JOBS.sendInvitation: return this.sendInvitation(job.data as SendInvitationJob);
+      case JOBS.sendIntegration:
+        return this.dispatch.send((job.data as SendIntegrationJob).requestId, job.attemptsMade + 1 >= (job.opts.attempts ?? 1));
       case JOBS.remindDueTasks: return this.remindDueTasks();
       default: throw new Error(`Unknown job: ${job.name}`);
     }

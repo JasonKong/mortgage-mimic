@@ -301,6 +301,7 @@ export type ProductWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   lender?: Prisma.XOR<Prisma.LenderScalarRelationFilter, Prisma.LenderWhereInput>
+  applications?: Prisma.ApplicationListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
@@ -319,6 +320,7 @@ export type ProductOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lender?: Prisma.LenderOrderByWithRelationInput
+  applications?: Prisma.ApplicationOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -340,6 +342,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   lender?: Prisma.XOR<Prisma.LenderScalarRelationFilter, Prisma.LenderWhereInput>
+  applications?: Prisma.ApplicationListRelationFilter
 }, "id">
 
 export type ProductOrderByWithAggregationInput = {
@@ -399,6 +402,7 @@ export type ProductCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lender: Prisma.LenderCreateNestedOneWithoutProductsInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
@@ -416,6 +420,7 @@ export type ProductUncheckedCreateInput = {
   rules: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
@@ -433,6 +438,7 @@ export type ProductUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lender?: Prisma.LenderUpdateOneRequiredWithoutProductsNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
@@ -450,6 +456,7 @@ export type ProductUncheckedUpdateInput = {
   rules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
@@ -500,6 +507,11 @@ export type ProductUncheckedUpdateManyInput = {
   rules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductNullableScalarRelationFilter = {
+  is?: Prisma.ProductWhereInput | null
+  isNot?: Prisma.ProductWhereInput | null
 }
 
 export type ProductListRelationFilter = {
@@ -577,6 +589,22 @@ export type ProductSumOrderByAggregateInput = {
   annualFeeCents?: Prisma.SortOrder
 }
 
+export type ProductCreateNestedOneWithoutApplicationsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutApplicationsInput, Prisma.ProductUncheckedCreateWithoutApplicationsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutApplicationsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneWithoutApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutApplicationsInput, Prisma.ProductUncheckedCreateWithoutApplicationsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutApplicationsInput
+  upsert?: Prisma.ProductUpsertWithoutApplicationsInput
+  disconnect?: Prisma.ProductWhereInput | boolean
+  delete?: Prisma.ProductWhereInput | boolean
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutApplicationsInput, Prisma.ProductUpdateWithoutApplicationsInput>, Prisma.ProductUncheckedUpdateWithoutApplicationsInput>
+}
+
 export type ProductCreateNestedManyWithoutLenderInput = {
   create?: Prisma.XOR<Prisma.ProductCreateWithoutLenderInput, Prisma.ProductUncheckedCreateWithoutLenderInput> | Prisma.ProductCreateWithoutLenderInput[] | Prisma.ProductUncheckedCreateWithoutLenderInput[]
   connectOrCreate?: Prisma.ProductCreateOrConnectWithoutLenderInput | Prisma.ProductCreateOrConnectWithoutLenderInput[]
@@ -627,6 +655,90 @@ export type EnumRepaymentTypeFieldUpdateOperationsInput = {
   set?: $Enums.RepaymentType
 }
 
+export type ProductCreateWithoutApplicationsInput = {
+  id?: string
+  name: string
+  rateType: $Enums.RateType
+  fixedTermYears?: number | null
+  repayment: $Enums.RepaymentType
+  rateBps: number
+  comparisonRateBps: number
+  upfrontFeeCents?: number
+  annualFeeCents?: number
+  active?: boolean
+  rules: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lender: Prisma.LenderCreateNestedOneWithoutProductsInput
+}
+
+export type ProductUncheckedCreateWithoutApplicationsInput = {
+  id?: string
+  lenderId: string
+  name: string
+  rateType: $Enums.RateType
+  fixedTermYears?: number | null
+  repayment: $Enums.RepaymentType
+  rateBps: number
+  comparisonRateBps: number
+  upfrontFeeCents?: number
+  annualFeeCents?: number
+  active?: boolean
+  rules: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProductCreateOrConnectWithoutApplicationsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutApplicationsInput, Prisma.ProductUncheckedCreateWithoutApplicationsInput>
+}
+
+export type ProductUpsertWithoutApplicationsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutApplicationsInput, Prisma.ProductUncheckedUpdateWithoutApplicationsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutApplicationsInput, Prisma.ProductUncheckedCreateWithoutApplicationsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutApplicationsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutApplicationsInput, Prisma.ProductUncheckedUpdateWithoutApplicationsInput>
+}
+
+export type ProductUpdateWithoutApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  rateType?: Prisma.EnumRateTypeFieldUpdateOperationsInput | $Enums.RateType
+  fixedTermYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  repayment?: Prisma.EnumRepaymentTypeFieldUpdateOperationsInput | $Enums.RepaymentType
+  rateBps?: Prisma.IntFieldUpdateOperationsInput | number
+  comparisonRateBps?: Prisma.IntFieldUpdateOperationsInput | number
+  upfrontFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
+  annualFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lender?: Prisma.LenderUpdateOneRequiredWithoutProductsNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lenderId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  rateType?: Prisma.EnumRateTypeFieldUpdateOperationsInput | $Enums.RateType
+  fixedTermYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  repayment?: Prisma.EnumRepaymentTypeFieldUpdateOperationsInput | $Enums.RepaymentType
+  rateBps?: Prisma.IntFieldUpdateOperationsInput | number
+  comparisonRateBps?: Prisma.IntFieldUpdateOperationsInput | number
+  upfrontFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
+  annualFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type ProductCreateWithoutLenderInput = {
   id?: string
   name: string
@@ -641,6 +753,7 @@ export type ProductCreateWithoutLenderInput = {
   rules: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  applications?: Prisma.ApplicationCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutLenderInput = {
@@ -657,6 +770,7 @@ export type ProductUncheckedCreateWithoutLenderInput = {
   rules: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutLenderInput = {
@@ -735,6 +849,7 @@ export type ProductUpdateWithoutLenderInput = {
   rules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applications?: Prisma.ApplicationUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutLenderInput = {
@@ -751,6 +866,7 @@ export type ProductUncheckedUpdateWithoutLenderInput = {
   rules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutLenderInput = {
@@ -770,6 +886,35 @@ export type ProductUncheckedUpdateManyWithoutLenderInput = {
 }
 
 
+/**
+ * Count Type ProductCountOutputType
+ */
+
+export type ProductCountOutputType = {
+  applications: number
+}
+
+export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  applications?: boolean | ProductCountOutputTypeCountApplicationsArgs
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductCountOutputType
+   */
+  select?: Prisma.ProductCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApplicationWhereInput
+}
+
 
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -787,6 +932,8 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   lender?: boolean | Prisma.LenderDefaultArgs<ExtArgs>
+  applications?: boolean | Prisma.Product$applicationsArgs<ExtArgs>
+  _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -845,6 +992,8 @@ export type ProductSelectScalar = {
 export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lenderId" | "name" | "rateType" | "fixedTermYears" | "repayment" | "rateBps" | "comparisonRateBps" | "upfrontFeeCents" | "annualFeeCents" | "active" | "rules" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lender?: boolean | Prisma.LenderDefaultArgs<ExtArgs>
+  applications?: boolean | Prisma.Product$applicationsArgs<ExtArgs>
+  _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lender?: boolean | Prisma.LenderDefaultArgs<ExtArgs>
@@ -857,6 +1006,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Product"
   objects: {
     lender: Prisma.$LenderPayload<ExtArgs>
+    applications: Prisma.$ApplicationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1268,6 +1418,7 @@ readonly fields: ProductFieldRefs;
 export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   lender<T extends Prisma.LenderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LenderDefaultArgs<ExtArgs>>): Prisma.Prisma__LenderClient<runtime.Types.Result.GetResult<Prisma.$LenderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  applications<T extends Prisma.Product$applicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1709,6 +1860,30 @@ export type ProductDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Products to delete.
    */
   limit?: number
+}
+
+/**
+ * Product.applications
+ */
+export type Product$applicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Application
+   */
+  select?: Prisma.ApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Application
+   */
+  omit?: Prisma.ApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationInclude<ExtArgs> | null
+  where?: Prisma.ApplicationWhereInput
+  orderBy?: Prisma.ApplicationOrderByWithRelationInput | Prisma.ApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationScalarFieldEnum | Prisma.ApplicationScalarFieldEnum[]
 }
 
 /**

@@ -129,6 +129,9 @@ export const calcScenarioSchema = z.object({
   annualRateBps: z.number().int().min(0).max(10_000), repayment: z.enum(['PI', 'IO']).default('PI'),
 });
 
+// ---- 外部集成 ----
+export const lenderSubmissionSchema = z.object({ productId: z.uuid() });
+
 // ---- 文档 ----
 export const documentCreateSchema = z.object({
   kind: z.enum(DOCUMENT_KINDS),
@@ -150,6 +153,7 @@ export type ApplicationDraftInput = z.infer<typeof applicationDraftSchema>;
 export type ApplicationSubmitInput = z.infer<typeof applicationSubmitSchema>;
 export type DocumentCreateInput = z.infer<typeof documentCreateSchema>;
 export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;
+export type LenderSubmissionInput = z.infer<typeof lenderSubmissionSchema>;
 export type TransitionInput = z.infer<typeof transitionSchema>;
 export type ApplicationListQuery = z.infer<typeof applicationListQuerySchema>;
 export type NoteCreateInput = z.infer<typeof noteCreateSchema>;

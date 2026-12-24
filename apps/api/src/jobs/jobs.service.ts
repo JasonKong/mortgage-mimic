@@ -1,5 +1,5 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
-import { Queue } from 'bullmq';
+import { Queue, type JobsOptions } from 'bullmq';
 import { QUEUE_NAME } from '@mimic/shared';
 
 export const redisConnection = () => ({
@@ -26,9 +26,9 @@ export class JobsService implements OnModuleDestroy {
    * 已知取舍（双写问题）：极端情况下数据已提交但任务丢失。生产环境用「事务性发件箱」解决，
    * 见阶段 2 报告。
    */
-  async enqueue<T extends object>(name: string, data: T): Promise<void> {
+  async enqueue<T extends object>(name: string, data: T, opts?: JobsOptions): Promise<void> {
     try {
-      await this.queue.add(name, data);
+      await this.queue.add(name, data, opts);
     } catch (e) {
       this.log.error(`Failed to enqueue "${name}": ${(e as Error).message}`);
     }

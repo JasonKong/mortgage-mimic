@@ -14,6 +14,9 @@ export const APPLICATION_STATUSES = [
   'CONDITIONALLY_APPROVED', 'APPROVED', 'DECLINED', 'SETTLED',
 ] as const;
 export const NOTIFICATION_KINDS = ['APPLICATION_STATUS', 'TASK_DUE', 'SYSTEM'] as const;
+export const INTEGRATION_KINDS = ['KYC', 'LENDER', 'ESIGN'] as const;
+export const INTEGRATION_STATUSES = ['PENDING', 'SENT', 'SUCCEEDED', 'REJECTED', 'FAILED'] as const;
+export const COMMISSION_STATUSES = ['EXPECTED', 'PAYABLE', 'PAID', 'CANCELLED'] as const;
 export const DOCUMENT_KINDS = ['ID', 'PAYSLIP', 'BANK_STATEMENT', 'OTHER'] as const;
 export const DOCUMENT_STATUSES = ['PENDING_UPLOAD', 'UPLOADED'] as const;
 
@@ -29,5 +32,8 @@ export type LiabilityType = (typeof LIABILITY_TYPES)[number];
 export type ApplicationPurpose = (typeof APPLICATION_PURPOSES)[number];
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
+export type IntegrationKind = (typeof INTEGRATION_KINDS)[number];
+export type IntegrationStatus = (typeof INTEGRATION_STATUSES)[number];
+export type CommissionStatus = (typeof COMMISSION_STATUSES)[number];
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];

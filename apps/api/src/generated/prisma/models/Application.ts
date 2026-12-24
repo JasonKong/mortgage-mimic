@@ -52,6 +52,7 @@ export type ApplicationMinAggregateOutputType = {
   termYears: number | null
   notes: string | null
   submittedAt: Date | null
+  productId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +69,7 @@ export type ApplicationMaxAggregateOutputType = {
   termYears: number | null
   notes: string | null
   submittedAt: Date | null
+  productId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -84,6 +86,7 @@ export type ApplicationCountAggregateOutputType = {
   termYears: number
   notes: number
   submittedAt: number
+  productId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -116,6 +119,7 @@ export type ApplicationMinAggregateInputType = {
   termYears?: true
   notes?: true
   submittedAt?: true
+  productId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -132,6 +136,7 @@ export type ApplicationMaxAggregateInputType = {
   termYears?: true
   notes?: true
   submittedAt?: true
+  productId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -148,6 +153,7 @@ export type ApplicationCountAggregateInputType = {
   termYears?: true
   notes?: true
   submittedAt?: true
+  productId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -251,6 +257,7 @@ export type ApplicationGroupByOutputType = {
   termYears: number | null
   notes: string | null
   submittedAt: Date | null
+  productId: string | null
   createdAt: Date
   updatedAt: Date
   _count: ApplicationCountAggregateOutputType | null
@@ -290,12 +297,14 @@ export type ApplicationWhereInput = {
   termYears?: Prisma.IntNullableFilter<"Application"> | number | null
   notes?: Prisma.StringNullableFilter<"Application"> | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"Application"> | Date | string | null
+  productId?: Prisma.StringNullableFilter<"Application"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   documents?: Prisma.DocumentListRelationFilter
   internalNotes?: Prisma.NoteListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
+  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
 }
 
 export type ApplicationOrderByWithRelationInput = {
@@ -310,12 +319,14 @@ export type ApplicationOrderByWithRelationInput = {
   termYears?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  productId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
   internalNotes?: Prisma.NoteOrderByRelationAggregateInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
+  product?: Prisma.ProductOrderByWithRelationInput
 }
 
 export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
@@ -333,12 +344,14 @@ export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
   termYears?: Prisma.IntNullableFilter<"Application"> | number | null
   notes?: Prisma.StringNullableFilter<"Application"> | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"Application"> | Date | string | null
+  productId?: Prisma.StringNullableFilter<"Application"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   documents?: Prisma.DocumentListRelationFilter
   internalNotes?: Prisma.NoteListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
+  product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
 }, "id">
 
 export type ApplicationOrderByWithAggregationInput = {
@@ -353,6 +366,7 @@ export type ApplicationOrderByWithAggregationInput = {
   termYears?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  productId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ApplicationCountOrderByAggregateInput
@@ -377,6 +391,7 @@ export type ApplicationScalarWhereWithAggregatesInput = {
   termYears?: Prisma.IntNullableWithAggregatesFilter<"Application"> | number | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Application"> | string | null
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Application"> | Date | string | null
+  productId?: Prisma.StringNullableWithAggregatesFilter<"Application"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Application"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Application"> | Date | string
 }
@@ -398,6 +413,7 @@ export type ApplicationCreateInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutApplicationInput
   internalNotes?: Prisma.NoteCreateNestedManyWithoutApplicationInput
   tasks?: Prisma.TaskCreateNestedManyWithoutApplicationInput
+  product?: Prisma.ProductCreateNestedOneWithoutApplicationsInput
 }
 
 export type ApplicationUncheckedCreateInput = {
@@ -412,6 +428,7 @@ export type ApplicationUncheckedCreateInput = {
   termYears?: number | null
   notes?: string | null
   submittedAt?: Date | string | null
+  productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutApplicationInput
@@ -436,6 +453,7 @@ export type ApplicationUpdateInput = {
   documents?: Prisma.DocumentUpdateManyWithoutApplicationNestedInput
   internalNotes?: Prisma.NoteUpdateManyWithoutApplicationNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutApplicationNestedInput
+  product?: Prisma.ProductUpdateOneWithoutApplicationsNestedInput
 }
 
 export type ApplicationUncheckedUpdateInput = {
@@ -450,6 +468,7 @@ export type ApplicationUncheckedUpdateInput = {
   termYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutApplicationNestedInput
@@ -469,6 +488,7 @@ export type ApplicationCreateManyInput = {
   termYears?: number | null
   notes?: string | null
   submittedAt?: Date | string | null
+  productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -500,6 +520,7 @@ export type ApplicationUncheckedUpdateManyInput = {
   termYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -526,6 +547,7 @@ export type ApplicationCountOrderByAggregateInput = {
   termYears?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -549,6 +571,7 @@ export type ApplicationMaxOrderByAggregateInput = {
   termYears?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -565,6 +588,7 @@ export type ApplicationMinOrderByAggregateInput = {
   termYears?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -679,6 +703,48 @@ export type ApplicationUpdateOneWithoutTasksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ApplicationUpdateToOneWithWhereWithoutTasksInput, Prisma.ApplicationUpdateWithoutTasksInput>, Prisma.ApplicationUncheckedUpdateWithoutTasksInput>
 }
 
+export type ApplicationCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCreateWithoutProductInput, Prisma.ApplicationUncheckedCreateWithoutProductInput> | Prisma.ApplicationCreateWithoutProductInput[] | Prisma.ApplicationUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.ApplicationCreateOrConnectWithoutProductInput | Prisma.ApplicationCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.ApplicationCreateManyProductInputEnvelope
+  connect?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+}
+
+export type ApplicationUncheckedCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCreateWithoutProductInput, Prisma.ApplicationUncheckedCreateWithoutProductInput> | Prisma.ApplicationCreateWithoutProductInput[] | Prisma.ApplicationUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.ApplicationCreateOrConnectWithoutProductInput | Prisma.ApplicationCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.ApplicationCreateManyProductInputEnvelope
+  connect?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+}
+
+export type ApplicationUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCreateWithoutProductInput, Prisma.ApplicationUncheckedCreateWithoutProductInput> | Prisma.ApplicationCreateWithoutProductInput[] | Prisma.ApplicationUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.ApplicationCreateOrConnectWithoutProductInput | Prisma.ApplicationCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.ApplicationUpsertWithWhereUniqueWithoutProductInput | Prisma.ApplicationUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.ApplicationCreateManyProductInputEnvelope
+  set?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+  disconnect?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+  delete?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+  connect?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+  update?: Prisma.ApplicationUpdateWithWhereUniqueWithoutProductInput | Prisma.ApplicationUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.ApplicationUpdateManyWithWhereWithoutProductInput | Prisma.ApplicationUpdateManyWithWhereWithoutProductInput[]
+  deleteMany?: Prisma.ApplicationScalarWhereInput | Prisma.ApplicationScalarWhereInput[]
+}
+
+export type ApplicationUncheckedUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCreateWithoutProductInput, Prisma.ApplicationUncheckedCreateWithoutProductInput> | Prisma.ApplicationCreateWithoutProductInput[] | Prisma.ApplicationUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.ApplicationCreateOrConnectWithoutProductInput | Prisma.ApplicationCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.ApplicationUpsertWithWhereUniqueWithoutProductInput | Prisma.ApplicationUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.ApplicationCreateManyProductInputEnvelope
+  set?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+  disconnect?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+  delete?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+  connect?: Prisma.ApplicationWhereUniqueInput | Prisma.ApplicationWhereUniqueInput[]
+  update?: Prisma.ApplicationUpdateWithWhereUniqueWithoutProductInput | Prisma.ApplicationUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.ApplicationUpdateManyWithWhereWithoutProductInput | Prisma.ApplicationUpdateManyWithWhereWithoutProductInput[]
+  deleteMany?: Prisma.ApplicationScalarWhereInput | Prisma.ApplicationScalarWhereInput[]
+}
+
 export type ApplicationCreateWithoutClientInput = {
   id?: string
   status?: $Enums.ApplicationStatus
@@ -695,6 +761,7 @@ export type ApplicationCreateWithoutClientInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutApplicationInput
   internalNotes?: Prisma.NoteCreateNestedManyWithoutApplicationInput
   tasks?: Prisma.TaskCreateNestedManyWithoutApplicationInput
+  product?: Prisma.ProductCreateNestedOneWithoutApplicationsInput
 }
 
 export type ApplicationUncheckedCreateWithoutClientInput = {
@@ -708,6 +775,7 @@ export type ApplicationUncheckedCreateWithoutClientInput = {
   termYears?: number | null
   notes?: string | null
   submittedAt?: Date | string | null
+  productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutApplicationInput
@@ -756,6 +824,7 @@ export type ApplicationScalarWhereInput = {
   termYears?: Prisma.IntNullableFilter<"Application"> | number | null
   notes?: Prisma.StringNullableFilter<"Application"> | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"Application"> | Date | string | null
+  productId?: Prisma.StringNullableFilter<"Application"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Application"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Application"> | Date | string
 }
@@ -776,6 +845,7 @@ export type ApplicationCreateWithoutDocumentsInput = {
   client: Prisma.ClientCreateNestedOneWithoutApplicationsInput
   internalNotes?: Prisma.NoteCreateNestedManyWithoutApplicationInput
   tasks?: Prisma.TaskCreateNestedManyWithoutApplicationInput
+  product?: Prisma.ProductCreateNestedOneWithoutApplicationsInput
 }
 
 export type ApplicationUncheckedCreateWithoutDocumentsInput = {
@@ -790,6 +860,7 @@ export type ApplicationUncheckedCreateWithoutDocumentsInput = {
   termYears?: number | null
   notes?: string | null
   submittedAt?: Date | string | null
+  productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   internalNotes?: Prisma.NoteUncheckedCreateNestedManyWithoutApplicationInput
@@ -828,6 +899,7 @@ export type ApplicationUpdateWithoutDocumentsInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutApplicationsNestedInput
   internalNotes?: Prisma.NoteUpdateManyWithoutApplicationNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutApplicationNestedInput
+  product?: Prisma.ProductUpdateOneWithoutApplicationsNestedInput
 }
 
 export type ApplicationUncheckedUpdateWithoutDocumentsInput = {
@@ -842,6 +914,7 @@ export type ApplicationUncheckedUpdateWithoutDocumentsInput = {
   termYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   internalNotes?: Prisma.NoteUncheckedUpdateManyWithoutApplicationNestedInput
@@ -864,6 +937,7 @@ export type ApplicationCreateWithoutInternalNotesInput = {
   client: Prisma.ClientCreateNestedOneWithoutApplicationsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutApplicationInput
   tasks?: Prisma.TaskCreateNestedManyWithoutApplicationInput
+  product?: Prisma.ProductCreateNestedOneWithoutApplicationsInput
 }
 
 export type ApplicationUncheckedCreateWithoutInternalNotesInput = {
@@ -878,6 +952,7 @@ export type ApplicationUncheckedCreateWithoutInternalNotesInput = {
   termYears?: number | null
   notes?: string | null
   submittedAt?: Date | string | null
+  productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutApplicationInput
@@ -916,6 +991,7 @@ export type ApplicationUpdateWithoutInternalNotesInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutApplicationsNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutApplicationNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutApplicationNestedInput
+  product?: Prisma.ProductUpdateOneWithoutApplicationsNestedInput
 }
 
 export type ApplicationUncheckedUpdateWithoutInternalNotesInput = {
@@ -930,6 +1006,7 @@ export type ApplicationUncheckedUpdateWithoutInternalNotesInput = {
   termYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutApplicationNestedInput
@@ -952,6 +1029,7 @@ export type ApplicationCreateWithoutTasksInput = {
   client: Prisma.ClientCreateNestedOneWithoutApplicationsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutApplicationInput
   internalNotes?: Prisma.NoteCreateNestedManyWithoutApplicationInput
+  product?: Prisma.ProductCreateNestedOneWithoutApplicationsInput
 }
 
 export type ApplicationUncheckedCreateWithoutTasksInput = {
@@ -966,6 +1044,7 @@ export type ApplicationUncheckedCreateWithoutTasksInput = {
   termYears?: number | null
   notes?: string | null
   submittedAt?: Date | string | null
+  productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutApplicationInput
@@ -1004,6 +1083,7 @@ export type ApplicationUpdateWithoutTasksInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutApplicationsNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutApplicationNestedInput
   internalNotes?: Prisma.NoteUpdateManyWithoutApplicationNestedInput
+  product?: Prisma.ProductUpdateOneWithoutApplicationsNestedInput
 }
 
 export type ApplicationUncheckedUpdateWithoutTasksInput = {
@@ -1018,10 +1098,75 @@ export type ApplicationUncheckedUpdateWithoutTasksInput = {
   termYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutApplicationNestedInput
   internalNotes?: Prisma.NoteUncheckedUpdateManyWithoutApplicationNestedInput
+}
+
+export type ApplicationCreateWithoutProductInput = {
+  id?: string
+  status?: $Enums.ApplicationStatus
+  purpose?: $Enums.ApplicationPurpose | null
+  propertyAddress?: string | null
+  propertyValueCents?: number | null
+  depositCents?: number | null
+  loanAmountCents?: number | null
+  termYears?: number | null
+  notes?: string | null
+  submittedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutApplicationsInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutApplicationInput
+  internalNotes?: Prisma.NoteCreateNestedManyWithoutApplicationInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutApplicationInput
+}
+
+export type ApplicationUncheckedCreateWithoutProductInput = {
+  id?: string
+  clientId: string
+  status?: $Enums.ApplicationStatus
+  purpose?: $Enums.ApplicationPurpose | null
+  propertyAddress?: string | null
+  propertyValueCents?: number | null
+  depositCents?: number | null
+  loanAmountCents?: number | null
+  termYears?: number | null
+  notes?: string | null
+  submittedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutApplicationInput
+  internalNotes?: Prisma.NoteUncheckedCreateNestedManyWithoutApplicationInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutApplicationInput
+}
+
+export type ApplicationCreateOrConnectWithoutProductInput = {
+  where: Prisma.ApplicationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ApplicationCreateWithoutProductInput, Prisma.ApplicationUncheckedCreateWithoutProductInput>
+}
+
+export type ApplicationCreateManyProductInputEnvelope = {
+  data: Prisma.ApplicationCreateManyProductInput | Prisma.ApplicationCreateManyProductInput[]
+  skipDuplicates?: boolean
+}
+
+export type ApplicationUpsertWithWhereUniqueWithoutProductInput = {
+  where: Prisma.ApplicationWhereUniqueInput
+  update: Prisma.XOR<Prisma.ApplicationUpdateWithoutProductInput, Prisma.ApplicationUncheckedUpdateWithoutProductInput>
+  create: Prisma.XOR<Prisma.ApplicationCreateWithoutProductInput, Prisma.ApplicationUncheckedCreateWithoutProductInput>
+}
+
+export type ApplicationUpdateWithWhereUniqueWithoutProductInput = {
+  where: Prisma.ApplicationWhereUniqueInput
+  data: Prisma.XOR<Prisma.ApplicationUpdateWithoutProductInput, Prisma.ApplicationUncheckedUpdateWithoutProductInput>
+}
+
+export type ApplicationUpdateManyWithWhereWithoutProductInput = {
+  where: Prisma.ApplicationScalarWhereInput
+  data: Prisma.XOR<Prisma.ApplicationUpdateManyMutationInput, Prisma.ApplicationUncheckedUpdateManyWithoutProductInput>
 }
 
 export type ApplicationCreateManyClientInput = {
@@ -1035,6 +1180,7 @@ export type ApplicationCreateManyClientInput = {
   termYears?: number | null
   notes?: string | null
   submittedAt?: Date | string | null
+  productId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1055,10 +1201,82 @@ export type ApplicationUpdateWithoutClientInput = {
   documents?: Prisma.DocumentUpdateManyWithoutApplicationNestedInput
   internalNotes?: Prisma.NoteUpdateManyWithoutApplicationNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutApplicationNestedInput
+  product?: Prisma.ProductUpdateOneWithoutApplicationsNestedInput
 }
 
 export type ApplicationUncheckedUpdateWithoutClientInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
+  propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyValueCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  depositCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  loanAmountCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  termYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutApplicationNestedInput
+  internalNotes?: Prisma.NoteUncheckedUpdateManyWithoutApplicationNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutApplicationNestedInput
+}
+
+export type ApplicationUncheckedUpdateManyWithoutClientInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
+  propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyValueCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  depositCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  loanAmountCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  termYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ApplicationCreateManyProductInput = {
+  id?: string
+  clientId: string
+  status?: $Enums.ApplicationStatus
+  purpose?: $Enums.ApplicationPurpose | null
+  propertyAddress?: string | null
+  propertyValueCents?: number | null
+  depositCents?: number | null
+  loanAmountCents?: number | null
+  termYears?: number | null
+  notes?: string | null
+  submittedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApplicationUpdateWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
+  propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyValueCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  depositCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  loanAmountCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  termYears?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutApplicationsNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutApplicationNestedInput
+  internalNotes?: Prisma.NoteUpdateManyWithoutApplicationNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutApplicationNestedInput
+}
+
+export type ApplicationUncheckedUpdateWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1075,8 +1293,9 @@ export type ApplicationUncheckedUpdateWithoutClientInput = {
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
-export type ApplicationUncheckedUpdateManyWithoutClientInput = {
+export type ApplicationUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
   purpose?: Prisma.NullableEnumApplicationPurposeFieldUpdateOperationsInput | $Enums.ApplicationPurpose | null
   propertyAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1151,12 +1370,14 @@ export type ApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   termYears?: boolean
   notes?: boolean
   submittedAt?: boolean
+  productId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   documents?: boolean | Prisma.Application$documentsArgs<ExtArgs>
   internalNotes?: boolean | Prisma.Application$internalNotesArgs<ExtArgs>
   tasks?: boolean | Prisma.Application$tasksArgs<ExtArgs>
+  product?: boolean | Prisma.Application$productArgs<ExtArgs>
   _count?: boolean | Prisma.ApplicationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["application"]>
 
@@ -1172,9 +1393,11 @@ export type ApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   termYears?: boolean
   notes?: boolean
   submittedAt?: boolean
+  productId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.Application$productArgs<ExtArgs>
 }, ExtArgs["result"]["application"]>
 
 export type ApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1189,9 +1412,11 @@ export type ApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   termYears?: boolean
   notes?: boolean
   submittedAt?: boolean
+  productId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.Application$productArgs<ExtArgs>
 }, ExtArgs["result"]["application"]>
 
 export type ApplicationSelectScalar = {
@@ -1206,23 +1431,27 @@ export type ApplicationSelectScalar = {
   termYears?: boolean
   notes?: boolean
   submittedAt?: boolean
+  productId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "status" | "purpose" | "propertyAddress" | "propertyValueCents" | "depositCents" | "loanAmountCents" | "termYears" | "notes" | "submittedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["application"]>
+export type ApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "status" | "purpose" | "propertyAddress" | "propertyValueCents" | "depositCents" | "loanAmountCents" | "termYears" | "notes" | "submittedAt" | "productId" | "createdAt" | "updatedAt", ExtArgs["result"]["application"]>
 export type ApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   documents?: boolean | Prisma.Application$documentsArgs<ExtArgs>
   internalNotes?: boolean | Prisma.Application$internalNotesArgs<ExtArgs>
   tasks?: boolean | Prisma.Application$tasksArgs<ExtArgs>
+  product?: boolean | Prisma.Application$productArgs<ExtArgs>
   _count?: boolean | Prisma.ApplicationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ApplicationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.Application$productArgs<ExtArgs>
 }
 export type ApplicationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.Application$productArgs<ExtArgs>
 }
 
 export type $ApplicationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1232,6 +1461,7 @@ export type $ApplicationPayload<ExtArgs extends runtime.Types.Extensions.Interna
     documents: Prisma.$DocumentPayload<ExtArgs>[]
     internalNotes: Prisma.$NotePayload<ExtArgs>[]
     tasks: Prisma.$TaskPayload<ExtArgs>[]
+    product: Prisma.$ProductPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1245,6 +1475,7 @@ export type $ApplicationPayload<ExtArgs extends runtime.Types.Extensions.Interna
     termYears: number | null
     notes: string | null
     submittedAt: Date | null
+    productId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["application"]>
@@ -1645,6 +1876,7 @@ export interface Prisma__ApplicationClient<T, Null = never, ExtArgs extends runt
   documents<T extends Prisma.Application$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Application$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   internalNotes<T extends Prisma.Application$internalNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Application$internalNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.Application$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Application$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  product<T extends Prisma.Application$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Application$productArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1685,6 +1917,7 @@ export interface ApplicationFieldRefs {
   readonly termYears: Prisma.FieldRef<"Application", 'Int'>
   readonly notes: Prisma.FieldRef<"Application", 'String'>
   readonly submittedAt: Prisma.FieldRef<"Application", 'DateTime'>
+  readonly productId: Prisma.FieldRef<"Application", 'String'>
   readonly createdAt: Prisma.FieldRef<"Application", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Application", 'DateTime'>
 }
@@ -2157,6 +2390,25 @@ export type Application$tasksArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * Application.product
+ */
+export type Application$productArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Product
+   */
+  select?: Prisma.ProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Product
+   */
+  omit?: Prisma.ProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductInclude<ExtArgs> | null
+  where?: Prisma.ProductWhereInput
 }
 
 /**

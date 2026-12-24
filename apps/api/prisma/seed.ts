@@ -43,6 +43,7 @@ async function main() {
     prisma.application.deleteMany({ where }),
     prisma.note.deleteMany({ where }),
     prisma.task.deleteMany({ where }),
+    prisma.integrationRequest.deleteMany({ where }),
     prisma.householdMember.create({ data: { clientId: alice.id, name: 'Adam Anderson', relationship: 'SPOUSE' } }),
     prisma.householdMember.create({
       data: {
@@ -103,8 +104,15 @@ async function main() {
     },
   ];
   await prisma.product.deleteMany();
+  // 佣金规则（演示数值）：一次性 / 尾随 / 经纪人分成，单位基点
+  const commission: Record<string, [number, number, number]> = {
+    'Kiwi Bank': [65, 15, 7000], 'Harbour Lending': [70, 20, 7000], 'Regional Credit Union': [55, 10, 6000],
+  };
   for (const c of catalogue) {
     const lender = await prisma.lender.upsert({ where: { name: c.lender }, update: {}, create: { name: c.lender } });
+    const [upfrontBps, trailBps, brokerShareBps] = commission[c.lender];
+    const terms = { upfrontBps, trailBps, brokerShareBps };
+    await prisma.commissionRule.upsert({ where: { lenderId: lender.id }, update: terms, create: { lenderId: lender.id, ...terms } });
     for (const pr of c.products) {
       await prisma.product.create({ data: { ...pr, lenderId: lender.id, rateType: pr.rateType as 'FIXED' | 'VARIABLE', repayment: pr.repayment as 'PI' | 'IO' } });
     }

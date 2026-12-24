@@ -65,7 +65,11 @@ export const ModelName = {
   Notification: 'Notification',
   Invitation: 'Invitation',
   Lender: 'Lender',
-  Product: 'Product'
+  Product: 'Product',
+  IntegrationRequest: 'IntegrationRequest',
+  WebhookEvent: 'WebhookEvent',
+  CommissionRule: 'CommissionRule',
+  Commission: 'Commission'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -170,6 +174,7 @@ export const ApplicationScalarFieldEnum = {
   termYears: 'termYears',
   notes: 'notes',
   submittedAt: 'submittedAt',
+  productId: 'productId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -294,6 +299,67 @@ export const ProductScalarFieldEnum = {
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const IntegrationRequestScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  clientId: 'clientId',
+  applicationId: 'applicationId',
+  status: 'status',
+  providerRef: 'providerRef',
+  activeKey: 'activeKey',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IntegrationRequestScalarFieldEnum = (typeof IntegrationRequestScalarFieldEnum)[keyof typeof IntegrationRequestScalarFieldEnum]
+
+
+export const WebhookEventScalarFieldEnum = {
+  provider: 'provider',
+  eventId: 'eventId',
+  receivedAt: 'receivedAt'
+} as const
+
+export type WebhookEventScalarFieldEnum = (typeof WebhookEventScalarFieldEnum)[keyof typeof WebhookEventScalarFieldEnum]
+
+
+export const CommissionRuleScalarFieldEnum = {
+  lenderId: 'lenderId',
+  upfrontBps: 'upfrontBps',
+  trailBps: 'trailBps',
+  brokerShareBps: 'brokerShareBps'
+} as const
+
+export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnum)[keyof typeof CommissionRuleScalarFieldEnum]
+
+
+export const CommissionScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  clientId: 'clientId',
+  clientName: 'clientName',
+  brokerId: 'brokerId',
+  lenderName: 'lenderName',
+  productName: 'productName',
+  loanCents: 'loanCents',
+  upfrontBps: 'upfrontBps',
+  trailBps: 'trailBps',
+  brokerShareBps: 'brokerShareBps',
+  upfrontCents: 'upfrontCents',
+  brokerCents: 'brokerCents',
+  trailAnnualCents: 'trailAnnualCents',
+  status: 'status',
+  accruedAt: 'accruedAt',
+  payableAt: 'payableAt',
+  paidAt: 'paidAt'
+} as const
+
+export type CommissionScalarFieldEnum = (typeof CommissionScalarFieldEnum)[keyof typeof CommissionScalarFieldEnum]
 
 
 export const SortOrder = {

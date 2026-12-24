@@ -127,6 +127,7 @@ model Client {
   notes        Note[]
   tasks        Task[]
   invitations  Invitation[]
+  integrations IntegrationRequest[]
 
   @@index([brokerId])
   @@map("clients")
@@ -197,6 +198,7 @@ model Application {
   termYears          Int?
   notes              String?
   submittedAt        DateTime?
+  productId          String? // 递交放款机构时选定的产品
   createdAt          DateTime            @default(now())
   updatedAt          DateTime            @updatedAt
 
@@ -204,6 +206,7 @@ model Application {
   documents     Document[]
   internalNotes Note[] // 注意：notes 是申请人备注字段，这里是经纪人的内部备注
   tasks         Task[]
+  product       Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@index([clientId])
   @@index([status])
@@ -336,7 +339,8 @@ model Lender {
   id        String    @id @default(uuid())
   name      String    @unique
   createdAt DateTime  @default(now())
-  products  Product[]
+  products       Product[]
+  commissionRule CommissionRule?
 
   @@map("lenders")
 }
@@ -359,8 +363,98 @@ model Product {
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
-  lender Lender @relation(fields: [lenderId], references: [id], onDelete: Cascade)
+  lender       Lender        @relation(fields: [lenderId], references: [id], onDelete: Cascade)
+  applications Application[]
 
   @@index([lenderId])
   @@map("products")
+}
+
+enum IntegrationKind {
+  KYC
+  LENDER
+  ESIGN
+}
+
+enum IntegrationStatus {
+  PENDING
+  SENT
+  SUCCEEDED
+  REJECTED
+  FAILED
+}
+
+enum CommissionStatus {
+  EXPECTED
+  PAYABLE
+  PAID
+  CANCELLED
+}
+
+// 一次对外部系统的请求。id 同时是发给对方的幂等键。
+model IntegrationRequest {
+  id            String            @id @default(uuid())
+  kind          IntegrationKind
+  clientId      String
+  applicationId String?
+  status        IntegrationStatus @default(PENDING)
+  providerRef   String?
+  // 进行中时非空且唯一：同一对象同一类型同时只能有一个请求（数据库保证，不靠先查后写）
+  activeKey     String?           @unique
+  attempts      Int               @default(0)
+  lastError     String?
+  createdById   String
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId, kind, createdAt])
+  @@map("integration_requests")
+}
+
+// 已处理过的回调事件：(provider, eventId) 唯一，重复投递只生效一次
+model WebhookEvent {
+  provider   String
+  eventId    String
+  receivedAt DateTime @default(now())
+
+  @@id([provider, eventId])
+  @@map("webhook_events")
+}
+
+model CommissionRule {
+  lenderId       String @id
+  upfrontBps     Int
+  trailBps       Int
+  brokerShareBps Int
+
+  lender Lender @relation(fields: [lenderId], references: [id], onDelete: Cascade)
+
+  @@map("commission_rules")
+}
+
+// 财务记录：保存当时的快照，刻意不加外键 —— 产品改价、客户删除后历史佣金仍然保留
+model Commission {
+  id               String           @id @default(uuid())
+  applicationId    String           @unique
+  clientId         String
+  clientName       String
+  brokerId         String
+  lenderName       String
+  productName      String
+  loanCents        Int
+  upfrontBps       Int
+  trailBps         Int
+  brokerShareBps   Int
+  upfrontCents     Int
+  brokerCents      Int
+  trailAnnualCents Int
+  status           CommissionStatus @default(EXPECTED)
+  accruedAt        DateTime         @default(now())
+  payableAt        DateTime?
+  paidAt           DateTime?
+
+  @@index([brokerId, status])
+  @@map("commissions")
 }

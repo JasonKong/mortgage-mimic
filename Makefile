@@ -10,7 +10,7 @@ install:         ## 在容器里安装依赖
 	$(TOOLS) pnpm install
 
 up:              ## 启动 db + api + web
-	docker compose up -d db api web
+	docker compose up -d db api worker providers web
 
 down:            ## 停止所有服务（保留数据）
 	docker compose down

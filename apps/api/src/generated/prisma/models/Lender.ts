@@ -167,6 +167,7 @@ export type LenderWhereInput = {
   name?: Prisma.StringFilter<"Lender"> | string
   createdAt?: Prisma.DateTimeFilter<"Lender"> | Date | string
   products?: Prisma.ProductListRelationFilter
+  commissionRule?: Prisma.XOR<Prisma.CommissionRuleNullableScalarRelationFilter, Prisma.CommissionRuleWhereInput> | null
 }
 
 export type LenderOrderByWithRelationInput = {
@@ -174,6 +175,7 @@ export type LenderOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   products?: Prisma.ProductOrderByRelationAggregateInput
+  commissionRule?: Prisma.CommissionRuleOrderByWithRelationInput
 }
 
 export type LenderWhereUniqueInput = Prisma.AtLeast<{
@@ -184,6 +186,7 @@ export type LenderWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.LenderWhereInput | Prisma.LenderWhereInput[]
   createdAt?: Prisma.DateTimeFilter<"Lender"> | Date | string
   products?: Prisma.ProductListRelationFilter
+  commissionRule?: Prisma.XOR<Prisma.CommissionRuleNullableScalarRelationFilter, Prisma.CommissionRuleWhereInput> | null
 }, "id" | "name">
 
 export type LenderOrderByWithAggregationInput = {
@@ -209,6 +212,7 @@ export type LenderCreateInput = {
   name: string
   createdAt?: Date | string
   products?: Prisma.ProductCreateNestedManyWithoutLenderInput
+  commissionRule?: Prisma.CommissionRuleCreateNestedOneWithoutLenderInput
 }
 
 export type LenderUncheckedCreateInput = {
@@ -216,6 +220,7 @@ export type LenderUncheckedCreateInput = {
   name: string
   createdAt?: Date | string
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutLenderInput
+  commissionRule?: Prisma.CommissionRuleUncheckedCreateNestedOneWithoutLenderInput
 }
 
 export type LenderUpdateInput = {
@@ -223,6 +228,7 @@ export type LenderUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUpdateManyWithoutLenderNestedInput
+  commissionRule?: Prisma.CommissionRuleUpdateOneWithoutLenderNestedInput
 }
 
 export type LenderUncheckedUpdateInput = {
@@ -230,6 +236,7 @@ export type LenderUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUncheckedUpdateManyWithoutLenderNestedInput
+  commissionRule?: Prisma.CommissionRuleUncheckedUpdateOneWithoutLenderNestedInput
 }
 
 export type LenderCreateManyInput = {
@@ -287,16 +294,32 @@ export type LenderUpdateOneRequiredWithoutProductsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LenderUpdateToOneWithWhereWithoutProductsInput, Prisma.LenderUpdateWithoutProductsInput>, Prisma.LenderUncheckedUpdateWithoutProductsInput>
 }
 
+export type LenderCreateNestedOneWithoutCommissionRuleInput = {
+  create?: Prisma.XOR<Prisma.LenderCreateWithoutCommissionRuleInput, Prisma.LenderUncheckedCreateWithoutCommissionRuleInput>
+  connectOrCreate?: Prisma.LenderCreateOrConnectWithoutCommissionRuleInput
+  connect?: Prisma.LenderWhereUniqueInput
+}
+
+export type LenderUpdateOneRequiredWithoutCommissionRuleNestedInput = {
+  create?: Prisma.XOR<Prisma.LenderCreateWithoutCommissionRuleInput, Prisma.LenderUncheckedCreateWithoutCommissionRuleInput>
+  connectOrCreate?: Prisma.LenderCreateOrConnectWithoutCommissionRuleInput
+  upsert?: Prisma.LenderUpsertWithoutCommissionRuleInput
+  connect?: Prisma.LenderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LenderUpdateToOneWithWhereWithoutCommissionRuleInput, Prisma.LenderUpdateWithoutCommissionRuleInput>, Prisma.LenderUncheckedUpdateWithoutCommissionRuleInput>
+}
+
 export type LenderCreateWithoutProductsInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  commissionRule?: Prisma.CommissionRuleCreateNestedOneWithoutLenderInput
 }
 
 export type LenderUncheckedCreateWithoutProductsInput = {
   id?: string
   name: string
   createdAt?: Date | string
+  commissionRule?: Prisma.CommissionRuleUncheckedCreateNestedOneWithoutLenderInput
 }
 
 export type LenderCreateOrConnectWithoutProductsInput = {
@@ -319,12 +342,58 @@ export type LenderUpdateWithoutProductsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  commissionRule?: Prisma.CommissionRuleUpdateOneWithoutLenderNestedInput
 }
 
 export type LenderUncheckedUpdateWithoutProductsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  commissionRule?: Prisma.CommissionRuleUncheckedUpdateOneWithoutLenderNestedInput
+}
+
+export type LenderCreateWithoutCommissionRuleInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  products?: Prisma.ProductCreateNestedManyWithoutLenderInput
+}
+
+export type LenderUncheckedCreateWithoutCommissionRuleInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutLenderInput
+}
+
+export type LenderCreateOrConnectWithoutCommissionRuleInput = {
+  where: Prisma.LenderWhereUniqueInput
+  create: Prisma.XOR<Prisma.LenderCreateWithoutCommissionRuleInput, Prisma.LenderUncheckedCreateWithoutCommissionRuleInput>
+}
+
+export type LenderUpsertWithoutCommissionRuleInput = {
+  update: Prisma.XOR<Prisma.LenderUpdateWithoutCommissionRuleInput, Prisma.LenderUncheckedUpdateWithoutCommissionRuleInput>
+  create: Prisma.XOR<Prisma.LenderCreateWithoutCommissionRuleInput, Prisma.LenderUncheckedCreateWithoutCommissionRuleInput>
+  where?: Prisma.LenderWhereInput
+}
+
+export type LenderUpdateToOneWithWhereWithoutCommissionRuleInput = {
+  where?: Prisma.LenderWhereInput
+  data: Prisma.XOR<Prisma.LenderUpdateWithoutCommissionRuleInput, Prisma.LenderUncheckedUpdateWithoutCommissionRuleInput>
+}
+
+export type LenderUpdateWithoutCommissionRuleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  products?: Prisma.ProductUpdateManyWithoutLenderNestedInput
+}
+
+export type LenderUncheckedUpdateWithoutCommissionRuleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  products?: Prisma.ProductUncheckedUpdateManyWithoutLenderNestedInput
 }
 
 
@@ -363,6 +432,7 @@ export type LenderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name?: boolean
   createdAt?: boolean
   products?: boolean | Prisma.Lender$productsArgs<ExtArgs>
+  commissionRule?: boolean | Prisma.Lender$commissionRuleArgs<ExtArgs>
   _count?: boolean | Prisma.LenderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lender"]>
 
@@ -387,6 +457,7 @@ export type LenderSelectScalar = {
 export type LenderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt", ExtArgs["result"]["lender"]>
 export type LenderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   products?: boolean | Prisma.Lender$productsArgs<ExtArgs>
+  commissionRule?: boolean | Prisma.Lender$commissionRuleArgs<ExtArgs>
   _count?: boolean | Prisma.LenderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LenderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -396,6 +467,7 @@ export type $LenderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Lender"
   objects: {
     products: Prisma.$ProductPayload<ExtArgs>[]
+    commissionRule: Prisma.$CommissionRulePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -796,6 +868,7 @@ readonly fields: LenderFieldRefs;
 export interface Prisma__LenderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   products<T extends Prisma.Lender$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lender$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionRule<T extends Prisma.Lender$commissionRuleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lender$commissionRuleArgs<ExtArgs>>): Prisma.Prisma__CommissionRuleClient<runtime.Types.Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1242,6 +1315,25 @@ export type Lender$productsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
+}
+
+/**
+ * Lender.commissionRule
+ */
+export type Lender$commissionRuleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionRule
+   */
+  select?: Prisma.CommissionRuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionRule
+   */
+  omit?: Prisma.CommissionRuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionRuleInclude<ExtArgs> | null
+  where?: Prisma.CommissionRuleWhereInput
 }
 
 /**

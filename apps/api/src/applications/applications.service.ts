@@ -1,13 +1,13 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import {
-  JOBS, applicationSubmitSchema, canTransition, type ApplicationDraftInput, type ApplicationListQuery,
-  type ApplicationStatus, type ApplicationStatusChangedJob, type AuthUser, type TransitionInput,
+  applicationSubmitSchema, canTransition, type ApplicationDraftInput, type ApplicationListQuery,
+  type ApplicationStatus, type AuthUser, type TransitionInput,
 } from '@mimic/shared';
 import { AuditService } from '../audit/audit.service';
 import { clientScope } from '../common/access';
 import { parseOrThrow } from '../common/zod.pipe';
 import { ClientsService } from '../clients/clients.service';
-import { JobsService } from '../jobs/jobs.service';
+import { ApplicationStateService } from './application-state.service';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
@@ -16,7 +16,7 @@ export class ApplicationsService {
     private readonly prisma: PrismaService,
     private readonly clients: ClientsService,
     private readonly audit: AuditService,
-    private readonly jobs: JobsService,
+    private readonly state: ApplicationStateService,
   ) {}
 
   /** 申请本身没有 brokerId，权限通过它所属的客户判定 */
@@ -118,11 +118,6 @@ export class ApplicationsService {
     });
   }
 
-  /**
-   * 状态变更的唯一出口。
-   * - 乐观并发：updateMany 带上 `status: from`，如果别人刚刚改过状态，count 为 0，我们返回 409，而不是覆盖对方。
-   * - 状态变更 + 审计在同一事务；事务提交后再入队通知任务。
-   */
   private async move(
     user: AuthUser,
     app: { id: string; clientId: string; status: ApplicationStatus },
@@ -130,21 +125,11 @@ export class ApplicationsService {
     note: string | null,
     action: string,
   ) {
-    const from = app.status;
-    const updated = await this.audit.run(async (tx, log) => {
-      const res = await tx.application.updateMany({
-        where: { id: app.id, status: from },
-        data: { status: to, ...(from === 'DRAFT' ? { submittedAt: new Date() } : {}) },
-      });
-      if (res.count !== 1) throw new ConflictException('The application status was changed by someone else; reload and retry');
-      await log({
-        actorId: user.id, action, entityType: 'Application', entityId: app.id, clientId: app.clientId,
-        before: { status: from }, after: { status: to }, meta: note ? { note } : undefined,
-      });
-      return tx.application.findUniqueOrThrow({ where: { id: app.id } });
+    const { updated, job } = await this.audit.run(async (tx, log) => {
+      const job = await this.state.moveTx(tx, log, app, to, { actorId: user.id, note, action });
+      return { updated: await tx.application.findUniqueOrThrow({ where: { id: app.id } }), job };
     });
-    const job: ApplicationStatusChangedJob = { applicationId: app.id, from, to, note, actorId: user.id };
-    await this.jobs.enqueue(JOBS.applicationStatusChanged, job);
+    await this.state.notify(job);
     return updated;
   }
 }

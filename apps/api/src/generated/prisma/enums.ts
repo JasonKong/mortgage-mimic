@@ -134,3 +134,33 @@ export const RepaymentType = {
 } as const
 
 export type RepaymentType = (typeof RepaymentType)[keyof typeof RepaymentType]
+
+
+export const IntegrationKind = {
+  KYC: 'KYC',
+  LENDER: 'LENDER',
+  ESIGN: 'ESIGN'
+} as const
+
+export type IntegrationKind = (typeof IntegrationKind)[keyof typeof IntegrationKind]
+
+
+export const IntegrationStatus = {
+  PENDING: 'PENDING',
+  SENT: 'SENT',
+  SUCCEEDED: 'SUCCEEDED',
+  REJECTED: 'REJECTED',
+  FAILED: 'FAILED'
+} as const
+
+export type IntegrationStatus = (typeof IntegrationStatus)[keyof typeof IntegrationStatus]
+
+
+export const CommissionStatus = {
+  EXPECTED: 'EXPECTED',
+  PAYABLE: 'PAYABLE',
+  PAID: 'PAID',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type CommissionStatus = (typeof CommissionStatus)[keyof typeof CommissionStatus]
