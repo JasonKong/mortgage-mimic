@@ -8,6 +8,7 @@ export const JOBS = {
   processDocument: 'process-document',
   sendInvitation: 'send-invitation',
   sendIntegration: 'send-integration',
+  retention: 'retention',
   remindDueTasks: 'remind-due-tasks', // 定时任务，无载荷
 } as const;
 

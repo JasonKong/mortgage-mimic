@@ -7,6 +7,7 @@ import { CapacityCard } from '@/components/capacity-card';
 import { ClientDeleteButton } from '@/components/client-delete-button';
 import { ClientDetails } from '@/components/client-details';
 import { KycPanel } from '@/components/integrations-panel';
+import { TaxNumber } from '@/components/tax-number';
 import { InviteButton } from '@/components/invite-button';
 import { NotesSection } from '@/components/notes-section';
 import { TasksList } from '@/components/tasks-list';
@@ -49,6 +50,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
       <ProfileSection clientId={id} kind="incomes" items={profile.incomes} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="assets" items={profile.assets} canEdit={canEdit} />
       <ProfileSection clientId={id} kind="liabilities" items={profile.liabilities} canEdit={canEdit} />
+      {canEdit && <TaxNumber clientId={id} />}
       {canEdit && <KycPanel clientId={id} requests={integrations} />}
       {canEdit && <CapacityCard clientId={id} />}
       <ApplicationsSection clientId={id} applications={applications} canEdit={canEdit} />

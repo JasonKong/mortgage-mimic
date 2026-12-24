@@ -7,6 +7,7 @@ import { CommissionAccrualService } from '../commissions/commission-accrual.serv
 import { HttpESignProvider, HttpKycProvider, HttpLenderGateway } from '../integrations/adapters';
 import { DispatchService } from '../integrations/dispatch.service';
 import { JobsModule } from '../jobs/jobs.module';
+import { RetentionService } from '../retention/retention.service';
 import { MailerService } from './mailer.service';
 import { ProcessorService } from './processor.service';
 
@@ -14,7 +15,7 @@ import { ProcessorService } from './processor.service';
 @Module({
   imports: [PrismaModule, AuditModule, StorageModule, JobsModule],
   providers: [
-    MailerService, ProcessorService, DispatchService, ApplicationStateService, CommissionAccrualService,
+    MailerService, ProcessorService, RetentionService, DispatchService, ApplicationStateService, CommissionAccrualService,
     HttpKycProvider, HttpLenderGateway, HttpESignProvider,
   ],
 })

@@ -160,3 +160,8 @@ export type NoteCreateInput = z.infer<typeof noteCreateSchema>;
 export type TaskCreateInput = z.infer<typeof taskCreateSchema>;
 export type TaskUpdateInput = z.infer<typeof taskUpdateSchema>;
 export type AcceptInviteInput = z.infer<typeof acceptInviteSchema>;
+
+export const taxNumberSchema = z.object({
+  taxNumber: z.string().regex(/^\d{8,9}$/, 'Tax number must be 8 or 9 digits').nullable(),
+});
+export type TaxNumberInput = z.infer<typeof taxNumberSchema>;

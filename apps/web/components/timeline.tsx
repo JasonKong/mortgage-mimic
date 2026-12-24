@@ -13,6 +13,7 @@ const ACTIONS: Record<string, string> = {
   'integration.request': '发起外部请求', 'integration.sent': '外部系统已受理', 'integration.callback': '收到外部回调',
   'integration.failed': '外部请求失败', 'integration.event_ignored': '忽略过期回调',
   'commission.accrue': '计提佣金', 'commission.payable': '佣金转应付', 'commission.cancel': '佣金取消', 'commission.pay': '佣金已付',
+  'client.set_tax_number': '登记税号', 'client.clear_tax_number': '清除税号', 'client.reveal_tax_number': '查看税号',
   'client.create': '创建客户', 'client.update': '修改客户', 'client.invite': '发出邀请', 'invitation.accept': '客户接受邀请',
   'profile.create': '新增档案条目', 'profile.update': '修改档案条目', 'profile.delete': '删除档案条目',
 };

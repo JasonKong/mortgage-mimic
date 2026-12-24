@@ -11,6 +11,7 @@ import { DispatchService } from '../integrations/dispatch.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { requestContext, runInTenant } from '../prisma/tenant-context';
 import { StorageService } from '../storage/storage.service';
+import { RetentionService } from '../retention/retention.service';
 import { MailerService } from './mailer.service';
 
 // 消费者：在独立进程里处理 api 放进队列的任务。
@@ -27,6 +28,7 @@ export class ProcessorService implements OnApplicationBootstrap, OnApplicationSh
     private readonly storage: StorageService,
     private readonly mailer: MailerService,
     private readonly dispatch: DispatchService,
+    private readonly retention: RetentionService,
   ) {}
 
   async onApplicationBootstrap() {
@@ -40,6 +42,9 @@ export class ProcessorService implements OnApplicationBootstrap, OnApplicationSh
     this.queue = new Queue(QUEUE_NAME, { connection: redisConnection() });
     await this.queue.upsertJobScheduler(
       JOBS.remindDueTasks, { pattern: process.env.REMINDER_CRON ?? '* * * * *' }, { name: JOBS.remindDueTasks },
+    );
+    await this.queue.upsertJobScheduler(
+      JOBS.retention, { pattern: process.env.RETENTION_CRON ?? '15 3 * * *' }, { name: JOBS.retention },
     );
     this.log.log('worker started');
   }
@@ -56,6 +61,7 @@ export class ProcessorService implements OnApplicationBootstrap, OnApplicationSh
       case JOBS.sendInvitation: return this.sendInvitation(job.data as SendInvitationJob);
       case JOBS.sendIntegration:
         return this.dispatch.send((job.data as SendIntegrationJob).requestId, job.attemptsMade + 1 >= (job.opts.attempts ?? 1));
+      case JOBS.retention: return this.retention.run();
       case JOBS.remindDueTasks: return this.remindDueTasks();
       default: throw new Error(`Unknown job: ${job.name}`);
     }

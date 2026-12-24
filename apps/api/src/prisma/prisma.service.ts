@@ -41,6 +41,7 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
       this.clients.delete(tenantId); // 重新插入 = 移到最近使用
     } else {
       client = new PrismaClient({
+        omit: { client: { taxNumberEnc: true } }, // 默认任何查询都不带出密文
         adapter: new PrismaPg({
           connectionString: process.env.DATABASE_URL, max: tenantId ? 3 : 5, idleTimeoutMillis: 10_000,
           ...(tenantId ? { options: `-c app.tenant_id=${tenantId}` } : {}),

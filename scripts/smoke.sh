@@ -550,5 +550,26 @@ expect_eq "漏斗计数 = 可见申请数" "$(echo "$BODY_OUT" | json "sum(f['co
 call GET /reports "$ADMIN"; expect_eq "管理员看到本公司全部经纪人（不含对手公司）" "$(echo "$BODY_OUT" | json "any(p['brokerName']=='Rob Rival' for p in d['performance'])")" False
 call GET /reports "$RIVAL"; expect_eq "对手公司佣金汇总为 0" "$(echo "$BODY_OUT" | json "sum(c['count'] for c in d['commission'])")" 0
 
+echo "# 字段加密"
+SINCE=$("${DB_EXEC[@]}" -c "select now() at time zone 'utc'")
+call PUT "/clients/$ALICE/tax-number" "$B1" '{"taxNumber":"12ab"}'; expect "格式不对 400" 400
+call PUT "/clients/$ALICE/tax-number" "$B1" '{"taxNumber":"123456789"}'; expect "登记税号" 200
+call GET "/clients/$ALICE" "$B1"; expect_eq "客户接口不带出税号字段" "$(echo "$BODY_OUT" | json "'taxNumberEnc' in d")" False
+expect_eq "库里是密文" "$("${DB_EXEC[@]}" -c "select \"taxNumberEnc\" like 'v1.%' and position('123456789' in \"taxNumberEnc\")=0 from clients where id='$ALICE'")" t
+call GET "/clients/$ALICE/tax-number" "$B1"; expect_eq "经纪人解密查看" "$(echo "$BODY_OUT" | json "d['taxNumber']")" 123456789
+call GET "/clients/$ALICE/tax-number" "$B2"; expect "其他经纪人 404" 404
+call GET "/clients/$ALICE/tax-number" "$RIVAL"; expect "其他公司 404" 404
+call GET "/clients/$ALICE/tax-number" "$SAM"; expect "客户角色 403" 403
+expect_eq "查看留痕" "$("${DB_EXEC[@]}" -c "select count(*)>0 from audit_events where action='client.reveal_tax_number' and \"clientId\"='$ALICE'")" t
+expect_eq "审计里没有明文和密文" "$("${DB_EXEC[@]}" -c "select count(*) from audit_events where at >= '$SINCE' and concat(before::text, after::text, meta::text) ~ '123456789|taxNumberEnc'")" 0
+
+echo "# 数据保留"
+"${DB_EXEC[@]}" -c "insert into webhook_events (provider,\"eventId\",\"receivedAt\") values ('t','old-$$',now()-interval '40 days'),('t','new-$$',now())" >/dev/null
+call POST /admin/retention "$RIVAL"; expect "租户管理员不能触发 403" 403
+call POST /admin/retention "$ADMIN"; expect "平台管理员触发清理" 202
+count_old() { "${DB_EXEC[@]}" -c "select count(*) from webhook_events where \"eventId\"='old-$$'"; }
+wait_for "过期回调记录被清理" 20 '[ "$(count_old)" = 0 ]'
+expect_eq "未过期的保留" "$("${DB_EXEC[@]}" -c "select count(*) from webhook_events where \"eventId\"='new-$$'")" 1
+
 echo
 if [ "$fails" -eq 0 ]; then echo "ALL PASSED ($total checks)"; else echo "$fails of $total FAILED"; exit 1; fi

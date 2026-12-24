@@ -1,8 +1,7 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put } from '@nestjs/common';
 import {
   clientCreateSchema, clientUpdateSchema,
-  type AuthUser, type ClientCreateInput, type ClientUpdateInput,
-} from '@mimic/shared';
+  type AuthUser, type ClientCreateInput, type ClientUpdateInput, taxNumberSchema, type TaxNumberInput } from '@mimic/shared';
 import { CurrentUser, Roles } from '../auth/decorators';
 import { ZodPipe } from '../common/zod.pipe';
 import { ClientsService } from './clients.service';
@@ -25,6 +24,21 @@ export class ClientsController {
   @Get(':id')
   findOne(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
     return this.clients.findOne(user, id);
+  }
+
+  @Get(':id/tax-number')
+  @Roles('ADMIN', 'BROKER')
+  revealTaxNumber(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    return this.clients.revealTaxNumber(user, id);
+  }
+
+  @Put(':id/tax-number')
+  @Roles('ADMIN', 'BROKER')
+  setTaxNumber(
+    @CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string,
+    @Body(new ZodPipe(taxNumberSchema)) dto: TaxNumberInput,
+  ) {
+    return this.clients.setTaxNumber(user, id, dto.taxNumber);
   }
 
   @Patch(':id')

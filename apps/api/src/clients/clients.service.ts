@@ -3,6 +3,7 @@ import type { AuthUser, ClientCreateInput, ClientUpdateInput } from '@mimic/shar
 import { AuditService } from '../audit/audit.service';
 import { Prisma } from '../generated/prisma/client';
 import { clientScope } from '../common/access';
+import { decryptField, encryptField } from '../crypto/field-crypto';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
@@ -76,6 +77,30 @@ export class ClientsService {
         entityId: id, clientId: id, before,
       });
     });
+  }
+
+  // ---- 税号：加密存储，查看要记审计，审计里不落明文也不落密文 ----
+  private context = (c: { tenantId: string; id: string }) => `${c.tenantId}:${c.id}:taxNumber`;
+
+  async setTaxNumber(user: AuthUser, id: string, taxNumber: string | null) {
+    const client = await this.getAccessible(user, id);
+    await this.audit.run(async (tx, log) => {
+      await tx.client.update({ where: { id }, data: { taxNumberEnc: taxNumber && encryptField(taxNumber, this.context(client)) } });
+      await log({
+        actorId: user.id, action: taxNumber ? 'client.set_tax_number' : 'client.clear_tax_number',
+        entityType: 'Client', entityId: id, clientId: id,
+      });
+    });
+    return { set: taxNumber !== null };
+  }
+
+  async revealTaxNumber(user: AuthUser, id: string) {
+    const client = await this.getAccessible(user, id);
+    const row = await this.prisma.client.findUniqueOrThrow({ where: { id }, omit: { taxNumberEnc: false } });
+    await this.audit.write(this.prisma, {
+      actorId: user.id, action: 'client.reveal_tax_number', entityType: 'Client', entityId: id, clientId: id,
+    });
+    return { taxNumber: row.taxNumberEnc ? decryptField(row.taxNumberEnc, this.context(client)) : null };
   }
 
   private mapError = (e: unknown): never => {

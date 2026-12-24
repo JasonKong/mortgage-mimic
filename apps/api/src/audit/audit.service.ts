@@ -18,7 +18,10 @@ export interface AuditEntry {
 }
 
 // 先转成纯 JSON：去掉 Date、Decimal 等对象，保证快照可序列化，也避免后续被引用修改
-const snap = (v: unknown) => (v === undefined ? undefined : (JSON.parse(JSON.stringify(v)) as Prisma.InputJsonValue));
+// 审计记录删不掉，敏感字段一旦写进去就永远留着：这里再过滤一道（查询层本来就默认不带出）
+const SECRET_KEYS = new Set(['passwordHash', 'taxNumberEnc', 'tokenHash']);
+const strip = (k: string, val: unknown) => (SECRET_KEYS.has(k) ? undefined : val);
+const snap = (v: unknown) => (v === undefined ? undefined : (JSON.parse(JSON.stringify(v, strip)) as Prisma.InputJsonValue));
 
 @Injectable()
 export class AuditService {
